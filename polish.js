@@ -182,12 +182,13 @@ function drawSceneryProp(d){
   ctx.restore();
 }
 
+const PLAYER_VISUAL_SCALE=2.6;
 const creatureCache=new Map();
 function creatureSprite(e){
   const kind=e.isBoss?'boss':e.typeId,key=kind+e.color;
   if(creatureCache.has(key))return creatureCache.get(key);
-  const sprite=document.createElement('canvas');sprite.width=144;sprite.height=144;
-  const c=sprite.getContext('2d');c.scale(2,2);c.translate(36,36);
+  const sprite=document.createElement('canvas');sprite.width=288;sprite.height=288;
+  const c=sprite.getContext('2d');c.scale(4,4);c.translate(36,36);
   const outline='#13202b',color=e.color||'#a99bcd';c.lineJoin='round';c.lineCap='round';
   const body=(points,fill=color)=>artPoly(c,points,fill,outline);
   if(kind==='bat'||kind==='batswarm'){
@@ -222,22 +223,38 @@ function creatureSprite(e){
     artCircle(c,-5,eyeY,2.9,outline);artCircle(c,5,eyeY,2.9,outline);
     artCircle(c,-5.5,eyeY-.6,1,kind==='boss'?'#f8a5b1':'#fff3d0');artCircle(c,4.5,eyeY-.6,1,kind==='boss'?'#f8a5b1':'#fff3d0');
   }
-  creatureCache.set(key,sprite);return sprite;
+  // Measure the painted silhouette once so transparent padding and wing shapes
+  // do not make different species look unintentionally tiny.
+  const pixels=c.getImageData(0,0,sprite.width,sprite.height).data;
+  let left=sprite.width,top=sprite.height,right=0,bottom=0;
+  for(let y=0;y<sprite.height;y++)for(let x=0;x<sprite.width;x++){
+    if(pixels[(y*sprite.width+x)*4+3]>16){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+  }
+  const art={image:sprite,x:left,y:top,width:right-left+1,height:bottom-top+1};
+  creatureCache.set(key,art);return art;
+}
+function creatureVisualSize(e,art){
+  const playerHeight=player.r*PLAYER_VISUAL_SCALE*PLAYER_IMG_H/PLAYER_IMG_W;
+  const size=playerHeight*(e.isBoss?3:e.isElite?1.45:1);
+  const scale=size/Math.max(art.width,art.height);
+  return {width:art.width*scale,height:art.height*scale};
 }
 function drawCreature(e){
   if(!e.alive)return;
+  const art=creatureSprite(e),size=creatureVisualSize(e,art);
   ctx.save();ctx.translate(e.x,e.y);
-  const r=Math.max(8,e.r*1.15),phase=shockRingTime*7+(e.breathOffset||0);
-  ctx.fillStyle='#07131c60';ctx.beginPath();ctx.ellipse(0,r*.8,r,r*.35,0,0,Math.PI*2);ctx.fill();
-  if(e.isElite||e.isBoss){ctx.strokeStyle=(e.glowColor||e.color)+'66';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,r*.6,r*1.3,r*.6,0,0,Math.PI*2);ctx.stroke();}
+  const phase=shockRingTime*7+(e.breathOffset||0),halfWidth=size.width/2,feet=size.height*.44;
+  ctx.fillStyle='#07131c60';ctx.beginPath();ctx.ellipse(0,feet,halfWidth*.9,Math.max(3,size.height*.12),0,0,Math.PI*2);ctx.fill();
+  if(e.isElite||e.isBoss){ctx.strokeStyle=(e.glowColor||e.color)+'66';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,feet,halfWidth*1.15,size.height*.2,0,0,Math.PI*2);ctx.stroke();}
   ctx.save();ctx.translate(0,Math.sin(phase)*1.1);ctx.rotate(Math.sin(phase)*.055);
   if(e.flashTimer>0){ctx.scale(1.12,.88);ctx.filter='brightness(1.9)';}
-  ctx.drawImage(creatureSprite(e),-r*1.8,-r*1.8,r*3.6,r*3.6);ctx.restore();
+  ctx.drawImage(art.image,art.x,art.y,art.width,art.height,-halfWidth,-size.height/2,size.width,size.height);ctx.restore();
+  const barY=-size.height/2-9;
   if(e.hp<e.maxHp||e.isBoss||e.isElite){
-    const width=r*2.3,pct=clamp(e.hp/e.maxHp,0,1);ctx.fillStyle='#0c1422';ctx.fillRect(-width/2,-r*1.9,width,3);
-    ctx.fillStyle=e.isBoss?'#efa0b3':e.isElite?'#d6b7ec':'#b0d6b0';ctx.fillRect(-width/2,-r*1.9,width*pct,2);
+    const width=Math.max(24,size.width),pct=clamp(e.hp/e.maxHp,0,1);ctx.fillStyle='#0c1422';ctx.fillRect(-width/2,barY,width,e.isBoss?5:3);
+    ctx.fillStyle=e.isBoss?'#efa0b3':e.isElite?'#d6b7ec':'#b0d6b0';ctx.fillRect(-width/2,barY,width*pct,e.isBoss?4:2);
   }
-  if(e.isElite||e.isBoss){ctx.font='8px sans-serif';ctx.textAlign='center';ctx.fillStyle=e.glowColor||'#edc3c8';ctx.fillText(e.isBoss?(e.isReaper?'终末死神':'荒野领主'):e.name,0,-r*1.9-5);}
+  if(e.isElite||e.isBoss){ctx.font='8px sans-serif';ctx.textAlign='center';ctx.fillStyle=e.glowColor||'#edc3c8';ctx.fillText(e.isBoss?(e.isReaper?'终末死神':'荒野领主'):e.name,0,barY-5);}
   ctx.restore();
 }
 function drawPlayerGround(){

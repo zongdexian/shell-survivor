@@ -1001,7 +1001,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="polish.js?v=nightfall-1"></script>
+<script src="polish.js?v=nightfall-2"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1746,7 +1746,7 @@ const WEAPON_DEFS={
 
   // 国王圣经：CD=3.0s，伤害15，1本，穿透无限，持续3.0s
   bible:     {id:'bible',     name:'国王圣经',  icon:'📖',type:'orbit',
-              cd:3.0,  fireRate:0,      damage:15, range:95,  count:1,
+              cd:3.0,  fireRate:0,      damage:15, range:58,  count:1,
               bulletColor:'#f9ca24',bulletR:15, pierce:-1, duration:3.0,
               desc:'圣经在玩家周围旋转，形成防御圈，带微弱击退',
               evolveWith:'spellbinder', evolveTo:'unholyvespers'},
@@ -4965,7 +4965,7 @@ function render(){
       // 视觉比例1:1：普通怪物r≈6~7，emoji显示约12~14px
       // 玩家图片高宽比122/80≈1.525，目标drawH≈14px → drawW≈9
       // 用 p.r * 1.6 → drawW=14.4，视觉与zombie基本持平
-      const drawW=p.r*2.6*bsX;
+      const drawW=p.r*PLAYER_VISUAL_SCALE*bsX;
       const drawH=(PLAYER_IMG_H/PLAYER_IMG_W)*drawW*bsY;
       const drawX=-drawW/2;
       const drawY=-drawH+p.r*0.5+breathY;

@@ -28,6 +28,7 @@ function migrateEquipmentSave(data){
     if(slot!==oldSlot||!eq.name) eq.name=EQUIP_NAMES[slot][{common:0,rare:1,epic:2,legend:3}[eq.rarity]];
     if(!Number.isSafeInteger(eq.uid)||usedIds.has(eq.uid)) eq.uid=++_equipUid;
     usedIds.add(eq.uid);
+    normalizeEquipmentProgression(eq);
     return eq;
   }
   // Keep an already equipped modern item in place; move a converted spare to the bag.
@@ -37,7 +38,11 @@ function migrateEquipmentSave(data){
     if(!equips[eq.slotType])equips[eq.slotType]=eq;else inventory.push(eq);
   }
   for(const item of oldInventory){const eq=normalize(item);if(eq)inventory.push(eq);}
-  data.equips=equips;data.inventory=inventory;data.equipmentVersion=3;
+  data.equips=equips;data.inventory=inventory;data.equipmentVersion=4;
+  data.gold=normalizeResourceCount(data.gold);
+  const materials=emptyUpgradeMaterials();
+  for(const slot in materials) materials[slot]=normalizeResourceCount(data.upgradeMaterials?.[slot]);
+  data.upgradeMaterials=materials;
   data.dungeonClears=Number.isFinite(data.dungeonClears)?Math.max(0,Math.floor(data.dungeonClears)):0;
   delete data.blueprints;
 }

@@ -726,7 +726,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
 <link rel="stylesheet" href="polish.css?v=loadout-1">
-<link rel="stylesheet" href="loadout.css?v=loadout-1">
+<link rel="stylesheet" href="loadout.css?v=forge-1">
+<link rel="stylesheet" href="smithy.css?v=forge-1">
 </head>
 <body>
 <div id="app">
@@ -737,6 +738,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   <div id="statusBar">
     <h1>弹壳特攻</h1>
     <div class="res-chips">
+      <div class="res-chip gold-chip" title="金币"><span aria-hidden="true">◉</span><span class="res-chip-val" id="resGold">0</span></div>
       <div class="res-chip">🔩<span class="res-chip-val" id="resFragments">0</span></div>
       <div class="res-chip">⭐<span class="res-chip-val" id="resTotalKills">0</span></div>
     </div>
@@ -815,11 +817,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         </div>
         <!-- 装备属性总览 -->
         <div class="equip-stats-bar" id="equipStatsBar"></div>
+        <details class="upgrade-materials" id="upgradeMaterialsPanel">
+          <summary><span>升级材料 <small>6 类装备图纸</small></span><span class="material-wallet">◉ <b id="materialGold">0</b> <i>⌄</i></span></summary>
+          <div class="material-grid" id="materialGrid"></div>
+          <p>击败敌人、Boss 和挑战副本可获得，结算时提取。</p>
+        </details>
         <!-- 背包 -->
         <div>
           <div class="inventory-header">
             <div class="inv-title">装备背包 <span>INVENTORY</span></div>
-            <div class="inv-count" id="invCount">0 件</div>
+            <button class="synthesis-entry" id="synthesisButton" onclick="openSynthesis()"><span>✦</span> 装备合成</button>
           </div>
           <div class="inventory-grid" id="inventoryGrid"></div>
           <p class="inventory-empty" id="inventoryEmpty" hidden>背包暂无装备，完成战役或挑战副本即可获得。</p>
@@ -847,7 +854,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <div class="dungeon-art" aria-hidden="true"><div class="portal-rings"></div><div class="portal-door"><span>✦</span></div><div class="portal-ground"></div><i class="portal-star star-one">✧</i><i class="portal-star star-two">✧</i><span class="portal-label">THE ECLIPSE VAULT</span></div>
         <div class="dungeon-copy"><div class="dungeon-kicker">01 / 装备试炼</div><h3>月蚀遗迹</h3><p>穿过星门，击败遗迹守卫，带回属于你的宝藏。</p>
           <div class="dungeon-facts"><span><b>5</b>挑战波次</span><span><b>2</b>守关 Boss</span><span><b>免费</b>不限次数</span></div>
-          <div class="dungeon-rewards"><span>通关额外奖励</span><strong>◈ 60 碎片</strong><strong class="rare-reward">稀有装备 × 1</strong></div>
+          <div class="dungeon-rewards"><span>通关额外奖励</span><strong>◈ 60 碎片</strong><strong>◉ 200 金币</strong><strong class="rare-reward">稀有装备 × 1</strong><strong class="rare-reward">六类图纸各 × 2</strong></div>
           <button class="btn-go" id="btnDungeon" onclick="startMission('dungeon')">进入副本 <span>↗</span></button>
           <p class="dungeon-record">已提取通关奖励 <b id="dungeonClearCount">0</b> 次</p>
         </div>
@@ -864,6 +871,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   </div>
 
   <div id="equipModal" role="dialog" aria-modal="true" aria-label="装备详情"><div class="modal-card" id="equipModalCard"></div></div>
+  <div id="synthesisModal" role="dialog" aria-modal="true" aria-labelledby="synthesisTitle" hidden><div class="modal-card synthesis-card" id="synthesisCard"></div></div>
 
   <!-- Bottom Nav -->
   <div id="bottomNav">
@@ -896,6 +904,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       </div>
       <div id="hudCenter"></div>
       <div id="hudRight">
+        <div class="rr-chip gold-chip"><span class="rr-chip-icon">◉</span><span id="irGold">0</span></div>
         <div class="rr-chip"><span class="rr-chip-icon">🔩</span><span id="irFragments">0</span></div>
       </div>
     </div>
@@ -981,7 +990,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /app -->
 
 <script src="polish.js?v=loadout-1"></script>
-<script src="loadout.js?v=loadout-1"></script>
+<script src="loadout.js?v=forge-1"></script>
+<script src="smithy.js?v=forge-1"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1008,7 +1018,7 @@ scaleFrame();
 const SAVE_KEY = 'shell_survivor_v2';
 function defaultSave(){
   return {
-    fragments:0, totalKills:0, dungeonClears:0, equipmentVersion:3,
+    fragments:0, gold:0, upgradeMaterials:emptyUpgradeMaterials(), totalKills:0, dungeonClears:0, equipmentVersion:4,
     agentStats:{
       maxHp:    {level:0,max:10},
       damage:   {level:0,max:10},
@@ -1075,6 +1085,7 @@ function generateEquip(slotType, rarity){
     slotType, rarity,
     name: nameList[Math.min(nameIdx, nameList.length-1)],
     icon: EQUIP_SLOTS[slotType].icon,
+    level:1, baseStats:{ [statKey]: finalVal },
     stats: { [statKey]: finalVal },
   };
 }
@@ -1159,6 +1170,7 @@ function renderCharacterTab(){
   renderEquipSlots();
   renderEquipStats();
   renderInventory();
+  renderUpgradeMaterials();
 }
 
 function renderEquipSlots(){
@@ -1172,7 +1184,7 @@ function renderEquipSlots(){
       el.className = `equip-slot filled rarity-${eq.rarity}`;
       el.innerHTML = `${equipmentIcon(slot)}<span class="equip-slot-lbl">${def.name}</span>`;
       el.style.setProperty('--rarity',EQUIP_RARITIES[eq.rarity].color);
-      el.setAttribute('aria-label',`${def.name}：${eq.name}，${EQUIP_RARITIES[eq.rarity].name}`);
+      el.setAttribute('aria-label',`${def.name}：${eq.name}，${EQUIP_RARITIES[eq.rarity].name}，等级 ${eq.level}`);
     } else {
       el.className = 'equip-slot';
       el.innerHTML = `${equipmentIcon(slot)}<span class="equip-slot-lbl">${def.name}</span>`;
@@ -1185,12 +1197,7 @@ function renderEquipSlots(){
 function renderEquipStats(){
   const b   = getEquipBonus();
   const bar = document.getElementById('equipStatsBar');
-  const fmt = (k,v)=>{
-    if(k==='damage'||k==='armor'||k==='speed') return `+${Math.round(v*100)}%`;
-    if(k==='maxHp')  return `+${Math.round(v)} HP`;
-    if(k==='regen')  return `+${v.toFixed(1)} HP/s`;
-    return `+${v}`;
-  };
+  const fmt = formatEquipmentStat;
   const rows = [
     {icon:'⚔️', label:'伤害加成', key:'damage'},
     {icon:'❤️', label:'生命值',   key:'maxHp'},
@@ -1209,7 +1216,6 @@ function renderEquipStats(){
 function renderInventory(){
   const grid = document.getElementById('inventoryGrid');
   const inv  = save.inventory;
-  document.getElementById('invCount').textContent = inv.length+' 件';
   document.getElementById('inventoryEmpty').hidden=inv.length>0;
   grid.innerHTML='';
   inv.forEach(eq=>{
@@ -1217,7 +1223,7 @@ function renderInventory(){
     const el=document.createElement('button');
     el.className=`inv-item rarity-${eq.rarity}`;
     el.style.setProperty('--rarity',rarDef.color);
-    el.setAttribute('aria-label',`${eq.name}，${rarDef.name}，${EQUIP_SLOTS[eq.slotType].name}`);
+    el.setAttribute('aria-label',`${eq.name}，${rarDef.name}，${EQUIP_SLOTS[eq.slotType].name}，等级 ${eq.level}`);
     el.innerHTML=equipmentIcon(eq.slotType);
     el.onclick=()=>openEquipDetail(eq);
     grid.appendChild(el);
@@ -1247,30 +1253,10 @@ function openEquipSelectForSlot(slot){
 }
 
 function openEquipDetail(eq){
+  eq=findOwnedEquipment(eq.uid);
+  if(!eq) return;
   _modalEquip = eq;
-  const rarDef   = EQUIP_RARITIES[eq.rarity];
-  const isEquipped= Object.values(save.equips).some(e=>e&&e.uid===eq.uid);
-  const statKey  = Object.keys(eq.stats)[0];
-  const statVal  = eq.stats[statKey];
-  const statTxt  = statKey==='maxHp'?`最大HP +${Math.round(statVal)}`
-    :statKey==='regen'?`生命回复 +${statVal.toFixed(1)} HP/s`
-    :statKey==='damage'?`武器伤害 +${Math.round(statVal*100)}%`
-    :statKey==='armor'?`护甲减伤 +${Math.round(statVal*100)}%`
-    :statKey==='speed'?`移动速度 +${Math.round(statVal*100)}%`
-    :`+${statVal}`;
-  const card = document.getElementById('equipModalCard');
-  card.innerHTML=`
-    <div class="modal-ico">${equipmentIcon(eq.slotType)}</div>
-    <div class="modal-name" style="color:${rarDef.color}">${eq.name}</div>
-    <div class="modal-rar" style="color:${rarDef.color}">${rarDef.name} · ${EQUIP_SLOTS[eq.slotType].name}</div>
-    <div class="modal-stat"><span style="font-size:18px">${['⚔️','❤️','🛡️','👟','💊'][['damage','maxHp','armor','speed','regen'].indexOf(statKey)]||'✨'}</span> ${statTxt}</div>
-    <div class="modal-btns">
-      ${isEquipped
-        ?`<button class="btn-unequip" onclick="unequipItem('${eq.slotType}')">卸下装备</button>`
-        :`<button class="btn-equip" onclick="equipItem(${eq.uid})">装备</button>`}
-      <button class="btn-discard" onclick="discardItem(${eq.uid})">🗑️</button>
-    </div>
-    <button class="btn-close-modal" onclick="closeEquipModal()">取消</button>`;
+  renderEquipmentDetail(eq);
   document.getElementById('equipModal').style.display='flex';
 }
 
@@ -1343,6 +1329,7 @@ let currentMissionIdx = 0; // 当前选中的关卡索引
 function getMissionById(id){ return MISSIONS.find(m=>m.id===id)||MISSIONS[0]; }
 
 function renderLobby(){
+  updateGoldDisplay();
   document.getElementById('resFragments').textContent = save.fragments;
   document.getElementById('resTotalKills').textContent = save.totalKills;
   document.getElementById('agentStars').textContent = agentStars();
@@ -1605,7 +1592,7 @@ const PLAYER_IMG_W = 80, PLAYER_IMG_H = 122;
 let _breathPhase = 0; // 呼吸动画计时器
 
 let gState='lobby', gameTime=0, dt=0, lastTs=0, animFrame=0;
-let killCount=0, totalDmgDealt=0, runFragments=0, runCompleted=false;
+let killCount=0, totalDmgDealt=0, runFragments=0, runGold=0, runUpgradeMaterials=emptyUpgradeMaterials(), runCompleted=false;
 let levelUpQueue=0, levelUpActive=false;
 const MISSION_DURATION=30*60; // 30分钟
 const MAX_WAVES=60;
@@ -3328,8 +3315,8 @@ function updateTorches(delta){
 function applyTorchDrop(def){
   switch(def.type){
     case 'coin':
-      runFragments+=Math.round((def.amount||10)*playerStats.gold);
-      document.getElementById('irFragments').textContent=runFragments;
+      runGold+=Math.round((def.amount||10)*playerStats.gold);
+      document.getElementById('irGold').textContent=formatResourceCount(runGold);
       break;
     case 'heal':
       player.hp=Math.min(player.maxHp, player.hp+(def.amount||20));
@@ -3800,6 +3787,7 @@ function dealDmg(e,dmg){
   spawnParticles(e.x,e.y,e.color,4,60,.28);
   if(e.hp<=0){
      e.alive=false; killCount++; save.totalKills++;
+     awardEnemyUpgradeLoot(e);
      feedback.combo=feedback.comboTimer>0?feedback.combo+1:1;feedback.comboTimer=2.5;
      if(e.isBoss||e.isElite){kickCamera(e.isBoss?5:2.5);spawnShockwave(e.x,e.y,e.isBoss?100:40,e.color);}
      Audio.kill();
@@ -4178,6 +4166,8 @@ function finishChapterMission(){
   fragPickups=[];equipDrops=[];
   if(currentMission==='dungeon'){
     runFragments+=60;
+    runGold+=200;
+    for(const slot of Object.keys(UPGRADE_MATERIAL_NAMES)) runUpgradeMaterials[slot]+=2;
     const slots=Object.keys(EQUIP_SLOTS);
     runEquips.push(generateEquip(slots[rngI(0,slots.length-1)],'rare'));
   }
@@ -5105,7 +5095,7 @@ function startGame(){
   document.getElementById('pauseBtn').textContent='Ⅱ';
   document.getElementById('resultsScreen').style.display='none';
   document.getElementById('levelupScreen').style.display='none';
-  gameTime=0;dt=0;lastTs=0; killCount=0;totalDmgDealt=0;runFragments=0;runCompleted=false;
+  gameTime=0;dt=0;lastTs=0; killCount=0;totalDmgDealt=0;runFragments=0;runGold=0;runUpgradeMaterials=emptyUpgradeMaterials();runCompleted=false;
   wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;pendingChapterBoss=null;
   bullets=[];enemies=[];gems=[];particles=[];shockwaves=[];fragPickups=[];orbitalSatellites=[];bossDropItems=[];equipDrops=[];runEquips=[];
   durianOrbs=[]; axeProjectiles=[]; durianAngle=0;
@@ -5149,6 +5139,7 @@ function startGame(){
   genMap(); updateHUD(); updateWeaponUI();
   document.getElementById('waveVal').textContent=1;
   document.getElementById('irFragments').textContent=0;
+  document.getElementById('irGold').textContent=0;
   showWaveAnnounce(1);
   Audio.startBGM();
   if(animFrame) cancelAnimationFrame(animFrame);
@@ -5175,13 +5166,15 @@ function endRun(completed){
     <div class="stat-item">到达波次 <span>${wave}/${getMissionRules().maxWaves}</span></div>
     <div class="stat-item">BOSS击杀 <span>${bossesDefeated}/${getMissionRules().bossGoal}</span></div>
     <div class="stat-item">总伤害 <span>${Math.round(totalDmgDealt).toLocaleString()}</span></div>
-    <div class="stat-item">收集碎片 <span>${runFragments}</span></div>`;
+    <div class="stat-item">收集碎片 <span>${runFragments}</span></div>
+    <div class="stat-item">获得金币 <span>${runGold}</span></div>`;
   const lootEl=document.getElementById('resultLoot'); lootEl.innerHTML='';
   const fc=document.createElement('div'); fc.className='loot-chip new';
   fc.innerHTML=`🔩 金属碎片 ×${runFragments}`; lootEl.appendChild(fc);
+  appendUpgradeLootResults(lootEl);
   if(currentMission==='dungeon'&&completed){
     const bonus=document.createElement('div');bonus.className='loot-chip dungeon-bonus';
-    bonus.textContent='副本额外奖励已计入：60 碎片 + 稀有装备 × 1';lootEl.appendChild(bonus);
+    bonus.textContent='副本奖励已计入：60 碎片、200 金币、稀有装备 × 1、六类图纸各 × 2';lootEl.appendChild(bonus);
   }
   // 装备战利品
   if(runEquips.length>0){
@@ -5205,6 +5198,8 @@ function endRun(completed){
 function extractAndReturn(){
   if(gState!=='results') return;
   save.fragments+=runFragments;
+  save.gold+=runGold;
+  for(const slot of Object.keys(UPGRADE_MATERIAL_NAMES)) save.upgradeMaterials[slot]+=runUpgradeMaterials[slot];
   if(currentMission==='dungeon'&&runCompleted) save.dungeonClears=(save.dungeonClears||0)+1;
   // 装备加入背包
   runEquips.forEach(eq=>{ save.inventory.push(eq); });

@@ -61,7 +61,7 @@ function updateFeedback(delta){
 }
 function updateCombatHUD(){
   const rules=getMissionRules();
-  const bossLabel=currentMission==='normal'&&rules.bossWaves.includes(wave)?(wave===15?' · 最终 Boss':' · 小 Boss'):'';
+  const bossLabel=rules.chapter&&rules.bossWaves.includes(wave)?(wave===rules.maxWaves?' · 最终 Boss':' · 小 Boss'):'';
   document.getElementById('combatWave').textContent='WAVE '+String(wave).padStart(2,'0')+' / '+rules.maxWaves+bossLabel;
   document.getElementById('combatKills').textContent='击败 '+killCount;
   const health=clamp(player.hp/player.maxHp,0,1),fill=document.getElementById('combatHealthFill');
@@ -151,7 +151,7 @@ function drawGroundTile(tx,ty){
   if(!tile){
     tile=document.createElement('canvas');tile.width=160;tile.height=160;
     const c=tile.getContext('2d');c.scale(2,2);
-    const colors=currentMission==='hard'?['#382e2a','#3b302a','#352d29']:currentMission==='boss'?['#253644','#273947','#243541']:['#233c39','#253e3b','#243d3a'];
+    const colors=currentMission==='dungeon'?['#303048','#2e3045','#31334b']:currentMission==='hard'?['#382e2a','#3b302a','#352d29']:currentMission==='boss'?['#253644','#273947','#243541']:['#233c39','#253e3b','#243d3a'];
     c.fillStyle=colors[variant%3];c.fillRect(0,0,80,80);
     for(let i=0;i<32;i++){
       const x=(i*29+variant*17)%80,y=(i*43+variant*31)%80;
@@ -166,7 +166,7 @@ function drawSceneryProp(d){
   ctx.save();ctx.translate(d.x,d.y);
   ctx.fillStyle='#071d2540';ctx.beginPath();ctx.ellipse(3,d.r*.4,d.r*1.1,d.r*.45,0,0,Math.PI*2);ctx.fill();
   if(d.t===0){
-    if(currentMission==='boss'){
+    if(currentMission==='boss'||currentMission==='dungeon'){
       artPoly(ctx,[[-d.r,5],[-d.r*.55,-d.r],[0,-d.r*1.7],[d.r*.7,-d.r*.5],[d.r,6]],'#3d5d6b','#587985');
       artPoly(ctx,[[0,-d.r*1.7],[d.r*.7,-d.r*.5],[d.r,6],[0,3]],'#4c7180');
     }else artPine(ctx,0,0,d.r*1.1,currentMission==='hard'?'#404131':'#264c46',currentMission==='hard'?'#53513c':'#356055');

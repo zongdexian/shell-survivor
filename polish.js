@@ -60,7 +60,9 @@ function updateFeedback(delta){
   feedback.trails=feedback.trails.filter(f=>f.life>0);
 }
 function updateCombatHUD(){
-  document.getElementById('combatWave').textContent='WAVE '+String(wave).padStart(2,'0');
+  const rules=getMissionRules();
+  const bossLabel=currentMission==='normal'&&rules.bossWaves.includes(wave)?(wave===15?' · 最终 Boss':' · 小 Boss'):'';
+  document.getElementById('combatWave').textContent='WAVE '+String(wave).padStart(2,'0')+' / '+rules.maxWaves+bossLabel;
   document.getElementById('combatKills').textContent='击败 '+killCount;
   const health=clamp(player.hp/player.maxHp,0,1),fill=document.getElementById('combatHealthFill');
   fill.style.width=(health*100)+'%';fill.style.background=health<.3?'#f28f9e':'#a9edce';
@@ -189,7 +191,7 @@ function creatureSprite(e){
   if(creatureCache.has(key))return creatureCache.get(key);
   const sprite=document.createElement('canvas');sprite.width=288;sprite.height=288;
   const c=sprite.getContext('2d');c.scale(4,4);c.translate(36,36);
-  const outline='#13202b',color=e.color||'#a99bcd';c.lineJoin='round';c.lineCap='round';
+  const outline='#13202b',color=e.color||'#a99bcd',mini=e.bossTier==='mini';c.lineJoin='round';c.lineCap='round';
   const body=(points,fill=color)=>artPoly(c,points,fill,outline);
   if(kind==='bat'||kind==='batswarm'){
     body([[-5,-3],[-23,-13],[-19,4],[-13,0],[-8,8],[0,5]]);
@@ -199,8 +201,8 @@ function creatureSprite(e){
     c.beginPath();c.moveTo(-13,13);c.lineTo(-12,-3);c.bezierCurveTo(-12,-22,12,-22,12,-3);c.lineTo(14,14);c.lineTo(6,10);c.lineTo(0,15);c.lineTo(-5,10);c.closePath();c.fillStyle=kind==='witch'?'#b09cd4':'#c6dfdb';c.fill();c.strokeStyle=outline;c.lineWidth=1.5;c.stroke();
     if(kind==='witch')body([[-20,-7],[-4,-10],[1,-28],[12,-9],[20,-6]],'#7766a5');
   }else if(kind==='skeleton'||kind==='boss'){
-    body([[-12,15],[-14,-4],[14,-4],[12,15]],kind==='boss'?'#754252':'#597378');
-    c.fillStyle=kind==='boss'?'#e9b1bc':'#d8e0d0';c.beginPath();c.roundRect(-14,-19,28,25,8);c.fill();c.strokeStyle=outline;c.lineWidth=2;c.stroke();
+    body([[-12,15],[-14,-4],[14,-4],[12,15]],kind==='boss'?(mini?'#77623f':'#754252'):'#597378');
+    c.fillStyle=kind==='boss'?(mini?'#dbc69a':'#e9b1bc'):'#d8e0d0';c.beginPath();c.roundRect(-14,-19,28,25,8);c.fill();c.strokeStyle=outline;c.lineWidth=2;c.stroke();
     c.fillStyle=outline;c.fillRect(-5,2,2,7);c.fillRect(3,2,2,7);
     if(kind==='boss'){body([[-14,-16],[-20,-29],[-7,-23],[0,-31],[7,-23],[20,-29],[14,-16]],'#d8bc7e');artCircle(c,0,-22,3,'#fff1b9');}
   }else if(kind==='wolf'||kind==='dragon'||kind==='medusa'){
@@ -235,7 +237,7 @@ function creatureSprite(e){
 }
 function creatureVisualSize(e,art){
   const playerHeight=player.r*PLAYER_VISUAL_SCALE*PLAYER_IMG_H/PLAYER_IMG_W;
-  const size=playerHeight*(e.isBoss?3:e.isElite?1.45:1);
+  const size=playerHeight*(e.isBoss?(e.bossTier==='mini'?2:3):e.isElite?1.45:1);
   const scale=size/Math.max(art.width,art.height);
   return {width:art.width*scale,height:art.height*scale};
 }
@@ -254,7 +256,7 @@ function drawCreature(e){
     const width=Math.max(24,size.width),pct=clamp(e.hp/e.maxHp,0,1);ctx.fillStyle='#0c1422';ctx.fillRect(-width/2,barY,width,e.isBoss?5:3);
     ctx.fillStyle=e.isBoss?'#efa0b3':e.isElite?'#d6b7ec':'#b0d6b0';ctx.fillRect(-width/2,barY,width*pct,e.isBoss?4:2);
   }
-  if(e.isElite||e.isBoss){ctx.font='8px sans-serif';ctx.textAlign='center';ctx.fillStyle=e.glowColor||'#edc3c8';ctx.fillText(e.isBoss?(e.isReaper?'终末死神':'荒野领主'):e.name,0,barY-5);}
+  if(e.isElite||e.isBoss){ctx.font='8px sans-serif';ctx.textAlign='center';ctx.fillStyle=e.glowColor||'#edc3c8';ctx.fillText(e.isBoss?(e.isReaper?'终末死神':e.chapterBoss?e.name:'荒野领主'):e.name,0,barY-5);}
   ctx.restore();
 }
 function drawPlayerGround(){

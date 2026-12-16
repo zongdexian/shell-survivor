@@ -787,7 +787,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             <div class="mic-name" id="micName">绿野战区</div>
             <div class="mic-tags">
               <div class="mic-tag diff-normal" id="micDiff">普通难度</div>
-              <div class="mic-tag">⏱ 30 分钟生存</div>
+              <div class="mic-tag" id="micGoal">15 波 · 击败最终 Boss</div>
             </div>
           </div>
         </div>
@@ -1001,7 +1001,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="polish.js?v=nightfall-2"></script>
+<script src="polish.js?v=nightfall-3"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1431,6 +1431,7 @@ function renderMissionTab(){
   // 底部信息卡片
   document.getElementById('micIcon').textContent = m.icon;
   document.getElementById('micName').textContent = m.name;
+  document.getElementById('micGoal').textContent = m.id==='normal'?'15 波 · 击败最终 Boss':'60 波 · 生存挑战';
   const diffEl = document.getElementById('micDiff');
   diffEl.textContent = m.diff;
   diffEl.className = `mic-tag ${m.diffClass}`;
@@ -1670,6 +1671,12 @@ const MISSION_DURATION=30*60; // 30分钟
 const MAX_WAVES=60;
 const BOSS_WAVES=[15,30,45,60]; // 每15波出BOSS
 let bossesDefeated=0;
+let pendingChapterBoss=null;
+function getMissionRules(id=currentMission){
+  return id==='normal'
+    ? {maxWaves:15,bossWaves:[5,10,15],bossGoal:3}
+    : {maxWaves:MAX_WAVES,bossWaves:BOSS_WAVES,bossGoal:BOSS_WAVES.length};
+}
 
 // BOSS战场竞技场
 const arena={
@@ -2833,7 +2840,7 @@ function spawnDmgText(wx,wy,text,color){
 
 let wave=1, waveTimer=0, spawnTimer=0;
 // 每波持续时间：前期长，后期缩短
-function getWaveDuration(){ return Math.max(16, 30 - Math.floor((wave-1)/10)*2); }
+function getWaveDuration(){ return currentMission==='normal'?30:Math.max(16, 30 - Math.floor((wave-1)/10)*2); }
 function getSpawnInterval(){ return Math.max(.10, 0.7 - wave*.04); }
 
 function getWavePool(){
@@ -2861,7 +2868,12 @@ function spawnWaveEnemy(){
   const a=rng(0,TAU), d=Math.max(CW,CH)*0.8/camZoom+60;
   spawnEnemy(type,clamp(player.x+Math.cos(a)*d,60,WORLD_W-60),clamp(player.y+Math.sin(a)*d,60,WORLD_H-60));
 }
-function spawnBoss(){
+function spawnBoss(tier='standard'){
+  const chapterBoss=currentMission==='normal'&&(tier==='mini'||tier==='final');
+  if(chapterBoss){
+    enemies.length=0;
+    bullets=bullets.filter(b=>b.owner!=='enemy');
+  }
   // 1. 立即清除所有普通怪物（从数组移除，不是标记alive=false）
   for(let i=enemies.length-1;i>=0;i--){
     if(!enemies[i].isBoss) enemies.splice(i,1);
@@ -2878,16 +2890,29 @@ function spawnBoss(){
   const a=rng(0,TAU);
   const bx=clamp(arena.cx+Math.cos(a)*(ARENA_RADIUS*0.7),100,WORLD_W-100);
   const by=clamp(arena.cy+Math.sin(a)*(ARENA_RADIUS*0.7),100,WORLD_H-100);
-  const bossUidBefore = _uid; // spawnEnemy 会 ++_uid
-  spawnEnemy('boss',bx,by);
-  arena.bossUid = _uid; // spawnEnemy 已经 ++_uid，现在 _uid 就是新boss的uid
+  const boss=spawnEnemy('boss',bx,by);
+  if(!boss){arena.active=false;arena.bossUid=-1;return;}
+  boss.bossTier=tier;
+  boss.chapterBoss=chapterBoss;
+  if(tier==='mini'){
+    boss.name=wave===5?'林地守卫':'暮色统领';
+    boss.color='#d5aa70';boss.c2='#8f7051';
+    boss.r*=.67;boss.maxHp*=.6;boss.hp=boss.maxHp;
+    boss.dmg*=.7;boss.speed*=1.15;boss.xp=Math.round(boss.xp*.6);
+  }else if(tier==='final'){
+    boss.name='绿野领主';boss.maxHp*=1.45;boss.hp=boss.maxHp;
+  }
+  arena.bossUid=boss.uid;
+  return boss;
 }
 
 function showWaveAnnounce(n,txt){
   const el=document.getElementById('waveAnnounce');
-  document.getElementById('waveAnnTitle').textContent=txt||`第 ${n} / ${MAX_WAVES} 波`;
-  const isBossWave=BOSS_WAVES.includes(n);
-  document.getElementById('waveAnnSub').textContent=txt?'':(isBossWave?'⚠️ BOSS 来袭！':'敌人来袭！');
+  const rules=getMissionRules();
+  document.getElementById('waveAnnTitle').textContent=txt||`第 ${n} / ${rules.maxWaves} 波`;
+  const isBossWave=rules.bossWaves.includes(n);
+  const bossText=currentMission==='normal'?(n===15?'最终 Boss · 击败绿野领主即可通关':'小 Boss 来袭 · 击败后进入下一波'):'⚠️ BOSS 来袭！';
+  document.getElementById('waveAnnSub').textContent=txt?'':(isBossWave?bossText:'敌人来袭！');
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
 
@@ -3914,6 +3939,7 @@ function dealDmg(e,dmg){
       }
     }
     spawnParticles(e.x,e.y,e.color,e.isBoss?28:10,110,.55);
+    if(e.chapterBoss) pendingChapterBoss=e.bossTier;
   }
 }
 
@@ -4238,7 +4264,48 @@ function trySweepSpawn(){
   }
 }
 
+function finishFirstMission(){
+  if(currentMission!=='normal'||pendingChapterBoss!=='final'||gState!=='play') return;
+  // The final victory screen opens immediately, so secure the remaining loot first.
+  for(const f of fragPickups) runFragments+=Math.round(f.amount*playerStats.gold);
+  for(const b of blueprintPickups) runBlueprints.push(b.bpId);
+  for(const e of equipDrops) runEquips.push(e.eq);
+  fragPickups=[];blueprintPickups=[];equipDrops=[];
+  pendingChapterBoss=null;
+  endRun(true);
+}
+
+function advanceFirstMissionWave(){
+  if(wave>=getMissionRules().maxWaves) return;
+  wave++;waveTimer=0;spawnTimer=.1;
+  document.getElementById('waveVal').textContent=wave;
+  player.hp=Math.min(player.maxHp,player.hp+8);
+  if(getMissionRules().bossWaves.includes(wave)){
+    spawnBoss(wave===15?'final':'mini');Audio.bossAppear();
+  }
+  showWaveAnnounce(wave);updateHUD();
+}
+
+function updateFirstMissionSpawner(delta){
+  if(pendingChapterBoss==='final'){finishFirstMission();return;}
+  if(pendingChapterBoss==='mini'){
+    pendingChapterBoss=null;advanceFirstMissionWave();return;
+  }
+  // Boss waves have no timeout: the current boss must be defeated to advance.
+  if(getMissionRules().bossWaves.includes(wave)) return;
+  waveTimer+=delta;
+  if(waveTimer>=getWaveDuration()){advanceFirstMissionWave();return;}
+  spawnTimer-=delta;
+  if(spawnTimer<=0){
+    spawnTimer=getSpawnInterval();
+    const count=Math.min(4,1+Math.floor(gameTime/120));
+    for(let i=0;i<count;i++)spawnWaveEnemy();
+  }
+}
+
 function updateSpawner(delta){
+  if(gState!=='play') return;
+  if(currentMission==='normal'){updateFirstMissionSpawner(delta);return;}
   // 精英怪时间表
   while(eliteScheduleIdx < ELITE_SCHEDULE.length && gameTime >= ELITE_SCHEDULE[eliteScheduleIdx].t){
     spawnElite(ELITE_SCHEDULE[eliteScheduleIdx]);
@@ -5086,6 +5153,7 @@ function gameLoop(ts){
       updateOrbitalSatellites(dt); updateDurianOrbs(dt); updateAxeProjectiles(dt);
       updateEnemies(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
+      if(pendingChapterBoss==='final'){finishFirstMission();feedback.accumulator=0;break;}
       updateGems(dt); updateFragPickups(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
       updateParticles(dt); updateShockwaves(dt); updateArena(dt); updateBossDropItems(dt); updateBlueprintPickups(dt); updateEquipDrops(dt); updateTorches(dt); updateHiddenPassives(dt);
@@ -5122,7 +5190,7 @@ function togglePause(){
     gState='pause';
     Audio.pauseBGM();
     document.getElementById('pauseBtn').textContent='▶';
-    document.getElementById('pauseWave').textContent  = wave+' / '+MAX_WAVES;
+    document.getElementById('pauseWave').textContent  = wave+' / '+getMissionRules().maxWaves;
     document.getElementById('pauseKills').textContent = killCount;
     document.getElementById('pauseLevel').textContent = player.level;
     const elapsed2=Math.floor(gameTime);
@@ -5153,7 +5221,7 @@ function startGame(){
   document.getElementById('resultsScreen').style.display='none';
   document.getElementById('levelupScreen').style.display='none';
   gameTime=0;dt=0;lastTs=0; killCount=0;totalDmgDealt=0;runFragments=0;runBlueprints=[];
-  wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;
+  wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;pendingChapterBoss=null;
   bullets=[];enemies=[];gems=[];particles=[];shockwaves=[];fragPickups=[];orbitalSatellites=[];bossDropItems=[];blueprintPickups=[];equipDrops=[];runEquips=[];
   durianOrbs=[]; axeProjectiles=[]; durianAngle=0;
   bibleOrbs=[]; bibleAngle=0; waterZones=[]; waterCooldown=0; _waterAngle=0;
@@ -5219,8 +5287,8 @@ function endRun(completed){
     <div class="stat-item">生存时间 <span>${timeStr}</span></div>
     <div class="stat-item">击杀数 <span>${killCount}</span></div>
     <div class="stat-item">玩家等级 <span>${player.level}</span></div>
-    <div class="stat-item">到达波次 <span>${wave}/${MAX_WAVES}</span></div>
-    <div class="stat-item">BOSS击杀 <span>${bossesDefeated}/5</span></div>
+    <div class="stat-item">到达波次 <span>${wave}/${getMissionRules().maxWaves}</span></div>
+    <div class="stat-item">BOSS击杀 <span>${bossesDefeated}/${getMissionRules().bossGoal}</span></div>
     <div class="stat-item">总伤害 <span>${Math.round(totalDmgDealt).toLocaleString()}</span></div>
     <div class="stat-item">收集碎片 <span>${runFragments}</span></div>`;
   const bpCount={};

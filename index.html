@@ -727,7 +727,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </style>
 <link rel="stylesheet" href="polish.css?v=loadout-1">
 <link rel="stylesheet" href="loadout.css?v=forge-1">
-<link rel="stylesheet" href="smithy.css?v=forge-1">
+<link rel="stylesheet" href="smithy.css?v=loot-2">
 </head>
 <body>
 <div id="app">
@@ -804,7 +804,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             </div>
             <div class="character-showcase">
               <div class="character-halo"></div>
-              <img class="character-portrait" src="assets/star-ranger.svg" alt="星巡者诺瓦，身穿青绿色斗篷、手持星光长刃的冒险者" draggable="false">
+              <img class="character-portrait" src="assets/nova-cartoon.svg" alt="Q版星巡者诺瓦，圆脸大眼睛、身穿绿色小斗篷的卡通冒险者" draggable="false">
               <div class="character-caption"><strong>诺瓦</strong><span>星巡者 · NOVA</span></div>
             </div>
             <div class="equipment-column" id="equipmentRight">
@@ -817,11 +817,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         </div>
         <!-- 装备属性总览 -->
         <div class="equip-stats-bar" id="equipStatsBar"></div>
-        <details class="upgrade-materials" id="upgradeMaterialsPanel">
-          <summary><span>升级材料 <small>6 类装备图纸</small></span><span class="material-wallet">◉ <b id="materialGold">0</b> <i>⌄</i></span></summary>
-          <div class="material-grid" id="materialGrid"></div>
-          <p>击败敌人、Boss 和挑战副本可获得，结算时提取。</p>
-        </details>
         <!-- 背包 -->
         <div>
           <div class="inventory-header">
@@ -991,7 +986,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
 <script src="polish.js?v=loadout-1"></script>
 <script src="loadout.js?v=forge-1"></script>
-<script src="smithy.js?v=forge-1"></script>
+<script src="smithy.js?v=loot-2"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1095,8 +1090,7 @@ function rollEquipRarity(isBoss){
   if(isBoss){
     if(r<0.05)  return 'legend';
     if(r<0.25)  return 'epic';
-    if(r<0.60)  return 'rare';
-    return 'common';
+    return 'rare'; // Boss high-quality rolls never produce common equipment.
   } else {
     if(r<0.01)  return 'epic';
     if(r<0.08)  return 'rare';
@@ -1170,7 +1164,6 @@ function renderCharacterTab(){
   renderEquipSlots();
   renderEquipStats();
   renderInventory();
-  renderUpgradeMaterials();
 }
 
 function renderEquipSlots(){
@@ -1218,6 +1211,7 @@ function renderInventory(){
   const inv  = save.inventory;
   document.getElementById('inventoryEmpty').hidden=inv.length>0;
   grid.innerHTML='';
+  const materialCells=renderInventoryMaterials(grid);
   inv.forEach(eq=>{
     const rarDef = EQUIP_RARITIES[eq.rarity];
     const el=document.createElement('button');
@@ -1228,8 +1222,9 @@ function renderInventory(){
     el.onclick=()=>openEquipDetail(eq);
     grid.appendChild(el);
   });
-  const cells=Math.max(15,Math.ceil(inv.length/5)*5);
-  for(let i=inv.length;i<cells;i++){
+  const occupied=inv.length+materialCells;
+  const cells=Math.max(15,Math.ceil(occupied/5)*5);
+  for(let i=occupied;i<cells;i++){
     const cell=document.createElement('div');cell.className='inv-empty';cell.setAttribute('aria-hidden','true');grid.appendChild(cell);
   }
 }
@@ -2224,13 +2219,25 @@ function spawnBossDrop(x, y){
 let equipDrops=[];  // 局内掉落的装备（待拾取）
 let runEquips=[];   // 本局已收集装备（结算时带出）
 
-function spawnEquipDrop(x,y,isBoss){
+function spawnEquipDrop(x,y,isBoss,forcedRarity=null){
   const slots   = Object.keys(EQUIP_SLOTS);
   const slotType= slots[rngI(0,slots.length-1)];
-  const rarity = rollEquipRarity(isBoss);
+  const rarity = forcedRarity||rollEquipRarity(isBoss);
   const eq = generateEquip(slotType, rarity);
   const rarDef=EQUIP_RARITIES[rarity];
   equipDrops.push({x,y,eq,r:11,bobTime:rng(0,TAU),color:rarDef.color});
+}
+
+function dropEnemyEquipment(enemy){
+  if(enemy.isBoss){
+    // Independent chances: a boss can drop neither, either, or both items.
+    const highQuality=Math.random()<.30;
+    const common=Math.random()<.80;
+    if(highQuality)spawnEquipDrop(enemy.x-18,enemy.y-8,true);
+    if(common)spawnEquipDrop(enemy.x+18,enemy.y+8,false,'common');
+  }else if(Math.random()<.05){
+    spawnEquipDrop(enemy.x,enemy.y+18,false);
+  }
 }
 
 function updateEquipDrops(delta){
@@ -3801,10 +3808,8 @@ function dealDmg(e,dmg){
     if(e.isBoss){
        bossesDefeated++;
        Audio.bossKill();
-       spawnBossDrop(e.x, e.y);
-       spawnChest(e.x, e.y); // Boss 必定掉宝箱
-       spawnEquipDrop(e.x+rng(-20,20), e.y+rng(-20,20), true);
-       if(Math.random()<0.5) spawnEquipDrop(e.x+rng(-30,30), e.y+rng(-30,30), true);
+        spawnBossDrop(e.x, e.y);
+        spawnChest(e.x, e.y); // Boss 必定掉宝箱
        if(arena.bossUid===e.uid){
          arena.active=false;
          arena.bossUid=-1;
@@ -3823,15 +3828,7 @@ function dealDmg(e,dmg){
       const fragDist  = rng(14, 24);
       spawnFragPickup(e.x + Math.cos(fragAngle)*fragDist, e.y + Math.sin(fragAngle)*fragDist, fd);
     }
-    // 装备掉落：小怪3%，精英15%（Boss已在上方单独处理）
-    if(!e.isBoss){
-      // 装备掉落概率固定，不随关卡变化
-      const eqChance = e.typeId==='elite'?.15:e.typeId==='tank'?.05:e.typeId==='shooter'?.03:.01;
-      if(Math.random()<eqChance){
-        const eqAngle=gemAngle-Math.PI/3+rng(-0.3,0.3);
-        spawnEquipDrop(e.x+Math.cos(eqAngle)*rng(20,35), e.y+Math.sin(eqAngle)*rng(20,35), false);
-      }
-    }
+    dropEnemyEquipment(e);
     spawnParticles(e.x,e.y,e.color,e.isBoss?28:10,110,.55);
     if(e.chapterBoss) pendingChapterBoss=e.bossTier;
   }

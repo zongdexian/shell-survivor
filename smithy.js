@@ -34,12 +34,29 @@ function getEquipmentUpgradeCost(eq){
 function updateGoldDisplay(){
   const gold=document.getElementById('resGold');gold.textContent=formatResourceCount(save.gold);gold.parentElement.title='金币 '+save.gold;
 }
-function renderUpgradeMaterials(){
-  document.getElementById('materialGold').textContent=save.gold.toLocaleString('zh-CN');
-  document.getElementById('materialGrid').innerHTML=Object.entries(UPGRADE_MATERIAL_NAMES).map(([slot,name])=>
-    `<div class="material-cell"><span class="blueprint-icon">${equipmentIcon(slot)}</span><span>${name}<b>${save.upgradeMaterials[slot]}</b></span></div>`).join('');
+function renderInventoryMaterials(grid){
+  const resources=[{id:'gold',name:'金币',amount:save.gold},...Object.entries(UPGRADE_MATERIAL_NAMES).map(([id,name])=>({id,name,amount:save.upgradeMaterials[id]}))];
+  for(const resource of resources){
+    const cell=document.createElement('button');
+    cell.className='inv-item inventory-material'+(resource.id==='gold'?' inventory-gold':'')+(resource.amount===0?' empty-stack':'');
+    cell.dataset.material=resource.id;
+    cell.setAttribute('aria-label',`${resource.name}，数量 ${resource.amount}`);
+    cell.title=`${resource.name} × ${resource.amount}`;
+    cell.innerHTML=(resource.id==='gold'?'<span class="inventory-coin" aria-hidden="true">✦</span>':`<span class="blueprint-icon">${equipmentIcon(resource.id)}</span>`)+`<b class="inventory-stack-count">${formatResourceCount(resource.amount)}</b>`;
+    cell.onclick=()=>showInventoryMaterial(resource.id);
+    grid.appendChild(cell);
+  }
+  return resources.length;
+}
+function showInventoryMaterial(id){
+  if(gState!=='lobby'||(id!=='gold'&&!UPGRADE_MATERIAL_NAMES[id]))return;
+  const isGold=id==='gold',name=isGold?'金币':UPGRADE_MATERIAL_NAMES[id],amount=isGold?save.gold:save.upgradeMaterials[id];
+  const card=document.getElementById('equipModalCard');card.classList.remove('equipment-detail');
+  card.innerHTML=`<div class="forge-eyebrow">INVENTORY / MATERIAL</div><div class="material-detail-icon">${isGold?'<span class="inventory-coin">✦</span>':`<span class="blueprint-icon">${equipmentIcon(id)}</span>`}</div><h2 class="material-detail-title">${name}</h2><div class="material-detail-count">拥有 <b>${amount.toLocaleString('zh-CN')}</b></div><p class="material-detail-description">${isGold?'用于装备升级。击败敌人、拾取金币和完成副本均可获得。':`用于升级${EQUIP_SLOTS[id].name}装备。<br>小怪有 5% 概率掉落 1 张随机图纸；Boss 必定掉落 1–5 张随机部位图纸。`}<br>战斗所得需在结算页提取。</p><button class="btn-close-modal" onclick="closeEquipModal()">关闭</button>`;
+  const modal=document.getElementById('equipModal');modal.setAttribute('aria-label',name+'详情');modal.style.display='flex';
 }
 function renderEquipmentDetail(eq){
+  document.getElementById('equipModal').setAttribute('aria-label','装备详情');
   const rarity=EQUIP_RARITIES[eq.rarity],isEquipped=Object.values(save.equips).some(item=>item&&item.uid===eq.uid);
   const cost=getEquipmentUpgradeCost(eq),nextStats=cost?equipmentStatsAtLevel(eq,eq.level+1):null;
   const goldEnough=cost&&save.gold>=cost.gold,materialEnough=cost&&save.upgradeMaterials[cost.slot]>=cost.materials;
@@ -149,8 +166,12 @@ function awardEnemyUpgradeLoot(enemy){
   const gold=enemy.isBoss?(enemy.bossTier==='mini'?100:250):enemy.isElite?40:4;
   runGold+=Math.round(gold*playerStats.gold);
   const slots=Object.keys(UPGRADE_MATERIAL_NAMES);
-  if(enemy.isBoss){for(const slot of slots)runUpgradeMaterials[slot]+=enemy.bossTier==='mini'?2:4;}
-  else if(enemy.isElite||Math.random()<.18){const slot=slots[rngI(0,slots.length-1)];runUpgradeMaterials[slot]+=enemy.isElite?3:1;}
+  if(enemy.isBoss){
+    const slot=slots[rngI(0,slots.length-1)];
+    runUpgradeMaterials[slot]+=rngI(1,5);
+  }else if(Math.random()<.05){
+    const slot=slots[rngI(0,slots.length-1)];runUpgradeMaterials[slot]+=1;
+  }
   document.getElementById('irGold').textContent=formatResourceCount(runGold);
 }
 function appendUpgradeLootResults(container){

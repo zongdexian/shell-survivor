@@ -727,7 +727,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 }
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
-<link rel="stylesheet" href="polish.css?v=lemon-1">
+<link rel="stylesheet" href="polish.css?v=lock-tabs-1">
 <link rel="stylesheet" href="loadout.css?v=survivor-ui-1">
 <link rel="stylesheet" href="smithy.css?v=loot-2">
 </head>
@@ -1018,7 +1018,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
   <!-- Bottom Nav -->
   <div id="bottomNav">
-    <button class="nav-btn" onclick="switchTab('shop')" id="nav-shop" aria-label="商店">
+    <button class="nav-btn locked" onclick="switchTab('shop')" id="nav-shop" aria-label="商店（未开放）">
       <span class="nav-icon">
         <svg viewBox="0 0 56 56" width="42" height="42">
           <rect x="11" y="24" width="34" height="22" rx="3" fill="#638756" stroke="#151515" stroke-width="3"/>
@@ -1028,9 +1028,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <path d="M16 14h8v11h-8zm16 0h8v11h-8z" fill="#fff" stroke="#151515" stroke-width="2.4"/>
         </svg>
       </span>
-      <i class="red-bang">!</i>
+      <span class="nav-lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+      </span>
     </button>
-    <button class="nav-btn" onclick="switchTab('character')" id="nav-character" aria-label="装备">
+    <button class="nav-btn locked" onclick="switchTab('character')" id="nav-character" aria-label="装备（未开放）">
       <span class="nav-icon">
         <svg viewBox="0 0 56 56" width="42" height="42">
           <path d="M16 10h24l-5 14H21Z" fill="#7d8ea3" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
@@ -1038,6 +1040,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <path d="M19 25 28 21l9 4v10c0 6-9 10-9 10s-9-4-9-10Z" fill="#189aff" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/>
           <polygon points="28,25 30,30 35,32 30,34 28,39 26,34 21,32 26,30" fill="#fff"/>
         </svg>
+      </span>
+      <span class="nav-lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
       </span>
     </button>
     <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission" aria-label="战斗">
@@ -1055,7 +1060,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       </span>
       <span class="nav-battle-txt">战斗</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent" aria-label="强化">
+    <button class="nav-btn locked" onclick="switchTab('agent')" id="nav-agent" aria-label="强化（未开放）">
       <span class="nav-icon">
         <svg viewBox="0 0 56 56" width="42" height="42">
           <circle cx="28" cy="28" r="19" fill="#2388f5" stroke="#151515" stroke-width="3"/>
@@ -1063,8 +1068,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <polygon points="28,17 31,24 38,25 33,30 34,37 28,33 22,37 23,30 18,25 25,24" fill="#e6effa" stroke="#151515" stroke-width="2.2" stroke-linejoin="round"/>
         </svg>
       </span>
+      <span class="nav-lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+      </span>
     </button>
-    <button class="nav-btn" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战">
+    <button class="nav-btn locked" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战（未开放）">
       <span class="nav-icon">
         <svg viewBox="0 0 56 56" width="42" height="42">
           <g transform="rotate(-38 28 28)">
@@ -1074,6 +1082,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             <path d="M22 20c5 4 7 12 12 16m0-16c-5 4-7 12-12 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
           </g>
         </svg>
+      </span>
+      <span class="nav-lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
       </span>
     </button>
   </div>
@@ -1402,15 +1413,15 @@ const SHOP_ITEMS = [
 
 // ── Lobby UI ──
 function switchTab(tab){
+  if(tab!=='mission'){
+    showToast('🔒 该功能暂未开放');
+    return;
+  }
   document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   document.getElementById('nav-'+tab).classList.add('active');
-  if(tab==='mission')    renderMissionTab();
-  if(tab==='character')  renderCharacterTab();
-  if(tab==='agent')      renderAgentTab();
-  if(tab==='dungeon')    renderDungeonTab();
-  if(tab==='shop')       renderShopTab();
+  renderMissionTab();
 }
 
 // ── 角色/装备 Tab ──

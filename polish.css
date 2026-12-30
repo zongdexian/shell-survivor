@@ -324,6 +324,13 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ffd819;outli
 #bottomNav .nav-btn:last-child{border-right:0}
 #bottomNav .nav-btn:after{display:none!important}
 #bottomNav .nav-btn .nav-icon{filter:none!important;opacity:1!important;display:grid;place-items:center}
+#bottomNav .nav-btn.locked{background:#282e3b}
+#bottomNav .nav-btn.locked .nav-icon{filter:grayscale(.65) brightness(.72)!important;opacity:.78!important}
+.nav-lock-badge{
+  position:absolute;right:7px;bottom:7px;
+  display:grid;place-items:center;
+  filter:drop-shadow(0 1px 2px #0008);pointer-events:none;
+}
 #bottomNav .nav-btn .red-bang{top:8px;right:10px}
 #bottomNav .nav-btn#nav-mission{
   flex:1.45;

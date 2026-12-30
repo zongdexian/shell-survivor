@@ -497,8 +497,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   font-size:6px;color:#f9ca24;font-weight:bold;line-height:1;
 }
 .weapon-slot span{
-  display:none; /* 图标只显示emoji，不显示名字，保持紧凑 */
+  display:none; /* 只显示图标和等级 */
 }
+.weapon-slot img{width:19px;height:19px;object-fit:contain;margin-bottom:6px;}
 
 /* Virtual joystick area — 全屏底层，永远在最下面接收触摸 */
 #joystickArea{
@@ -659,6 +660,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   font-size:32px;
   box-shadow:0 2px 8px rgba(0,0,0,.4);
 }
+.card-icon img{width:36px;height:36px;object-fit:contain;}
 /* 稀有度图标背景色 */
 .card.rarity-rare   .card-icon{ background:#1a2a45;box-shadow:0 0 12px rgba(52,152,219,.3); }
 .card.rarity-epic   .card-icon{ background:#251a35;box-shadow:0 0 12px rgba(155,89,182,.35); }
@@ -725,8 +727,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 }
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
-<link rel="stylesheet" href="polish.css?v=loadout-1">
-<link rel="stylesheet" href="loadout.css?v=forge-1">
+<link rel="stylesheet" href="polish.css?v=lemon-1">
+<link rel="stylesheet" href="loadout.css?v=survivor-ui-1">
 <link rel="stylesheet" href="smithy.css?v=loot-2">
 </head>
 <body>
@@ -736,58 +738,204 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 <!-- ===================== LOBBY ===================== -->
 <div class="screen active" id="lobbyScreen">
   <div id="statusBar">
-    <h1>弹壳特攻</h1>
+    <div class="survivor-profile">
+      <div class="profile-avatar" aria-hidden="true">
+        <img src="assets/lemon-alchemist.png" alt="" width="30" height="32" style="object-fit:contain" draggable="false">
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">玩家62834173</div>
+        <div class="profile-lv-row">
+          <span class="profile-lv-num" id="lobbyLvNum">10</span>
+          <div class="profile-lv-bar"><i id="lobbyLvFill" style="width:72%"></i></div>
+        </div>
+      </div>
+    </div>
     <div class="res-chips">
-      <div class="res-chip gold-chip" title="金币"><span aria-hidden="true">◉</span><span class="res-chip-val" id="resGold">0</span></div>
-      <div class="res-chip">🔩<span class="res-chip-val" id="resFragments">0</span></div>
-      <div class="res-chip">⭐<span class="res-chip-val" id="resTotalKills">0</span></div>
+      <div class="res-chip energy-chip" title="体力">
+        <span class="rc-ico" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20"><path d="M16 2 5 15h7l-2 11 13-14h-7Z" fill="#ffd41d" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+          <i class="rc-plus">+</i>
+        </span>
+        <span class="res-chip-val" id="resEnergy">66/60</span>
+      </div>
+      <div class="res-chip gem-chip" title="绿宝石/碎片">
+        <span class="rc-ico" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20"><polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#52ec27" stroke="#151515" stroke-width="2"/><polygon points="14,6 21,10 21,18 14,22 7,18 7,10" fill="#a8ff78"/></svg>
+          <i class="rc-plus">+</i>
+        </span>
+        <span class="res-chip-val" id="resFragments">0</span>
+      </div>
+      <div class="res-chip gold-chip" title="金币">
+        <span class="rc-ico" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20"><circle cx="14" cy="14" r="11" fill="#ffd31a" stroke="#151515" stroke-width="2"/><circle cx="14" cy="14" r="7" fill="#f3a808"/></svg>
+          <i class="rc-plus">+</i>
+        </span>
+        <span class="res-chip-val" id="resGold">0</span>
+      </div>
+      <span id="resTotalKills" style="display:none">0</span>
     </div>
   </div>
 
   <div id="lobbyContent">
     <!-- 出击 -->
     <div class="tab-page active" id="tab-mission">
-      <!-- 大地图背景区（可滑动） -->
       <div class="mission-map-bg" id="missionMapBg">
-        <canvas class="mission-map-canvas" id="missionMapCanvas" width="390" height="480"></canvas>
-        <!-- 顶部关卡名 -->
-        <div class="mission-map-badge" id="missionMapBadge">绿野战区</div>
-        <!-- 左右箭头 -->
-        <div class="mission-map-arrows">
-          <div class="map-arrow" id="mapArrowL">‹</div>
-          <div class="map-arrow" id="mapArrowR">›</div>
+        <canvas class="mission-map-canvas" id="missionMapCanvas" width="390" height="760"></canvas>
+
+        <!-- 左上角菜单按钮 -->
+        <button class="lobby-menu-btn" onclick="showToast('当前最高击败：'+save.totalKills+' · 点击中央浮岛可切换章节')" aria-label="菜单">
+          <span></span><span></span><span></span>
+          <i class="red-bang">!</i>
+        </button>
+
+        <!-- 顶部章节标题与最高生存时间 -->
+        <div class="lobby-chapter-header" onclick="openChapterSelect()">
+          <div class="mission-map-badge" id="missionMapBadge">6.城郊绿地</div>
+          <div class="lobby-best-time" id="missionBestTime">最高生存时间: 14分 35秒</div>
         </div>
-        <!-- 指示点 -->
-        <div class="mission-dots" id="missionDots">
-          <div class="mission-dot active"></div>
-          <div class="mission-dot"></div>
-          <div class="mission-dot"></div>
+
+        <!-- 左侧悬浮功能栏 -->
+        <div class="lobby-side-col left-col">
+          <button class="side-ico-btn" onclick="switchTab('shop')">
+            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="8" y="18" width="26" height="22" rx="4" fill="#2589f5" stroke="#151515" stroke-width="2.5"/><rect x="6" y="13" width="30" height="8" rx="3" fill="#4aa3ff" stroke="#151515" stroke-width="2.5"/><rect x="18" y="13" width="6" height="27" fill="#ff4242" stroke="#151515" stroke-width="2"/><path d="M21 13c-6-8-12-3-8 0m8 0c6-8 12-3 8 0" fill="none" stroke="#ff4242" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="36" r="6" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="26" cy="39" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+            <i class="red-bang">!</i>
+          </button>
+          <button class="side-ico-btn" onclick="switchTab('shop')">
+            <svg viewBox="0 0 48 48" width="40" height="40"><g transform="rotate(-10 24 24)"><rect x="6" y="11" width="36" height="26" rx="5" fill="#ffc917" stroke="#151515" stroke-width="2.5"/><rect x="10" y="15" width="28" height="18" rx="3" fill="#ffe46b"/><text x="24" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="#b87400" stroke-width="1">M</text></g></svg>
+          </button>
+          <button class="side-ico-btn" onclick="switchTab('agent')">
+            <svg viewBox="0 0 48 48" width="40" height="40"><path d="M26 7 39 20h-7v16H20V20h-7Z" fill="#ff4747" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><polygon points="14,22 22,27 19,36 10,34 8,25" fill="#52ec27" stroke="#151515" stroke-width="2"/><circle cx="29" cy="36" r="6" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="21" cy="39" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+          </button>
+          <button class="side-ico-btn" onclick="switchTab('shop')">
+            <svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 12h6l5 20h19l5-14H14" fill="#2596ff" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="38" r="4" fill="#444" stroke="#151515" stroke-width="2"/><circle cx="33" cy="38" r="4" fill="#444" stroke="#151515" stroke-width="2"/><circle cx="23" cy="16" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="31" cy="17" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+            <i class="red-bang">!</i>
+          </button>
+          <button class="side-ico-btn piggy-btn" onclick="claimPiggyBank()">
+            <span class="piggy-tag"><i>◆</i>2400</span>
+            <svg viewBox="0 0 48 48" width="40" height="40"><ellipse cx="24" cy="29" rx="15" ry="12" fill="#ffc419" stroke="#151515" stroke-width="2.5"/><circle cx="12" cy="28" r="5" fill="#ffda54" stroke="#151515" stroke-width="2"/><circle cx="16" cy="24" r="2" fill="#151515"/><path d="M18 16 14 11l7 2m10 3 4-5-7 2" fill="#ffc419" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
         </div>
-        <!-- 锁定遮罩 -->
-        <div class="mission-lock-mask hidden" id="missionLockMask">
-          <div class="mission-lock-icon">🔒</div>
-          <div class="mission-lock-text">关卡未解锁</div>
-          <div class="mission-lock-req" id="missionLockReq">累计击杀 100 敌人解锁</div>
+
+        <!-- 右侧悬浮功能栏 -->
+        <div class="lobby-side-col right-col">
+          <button class="side-ico-btn labeled" onclick="showToast('每日任务进行中：击败怪物可获得碎片与图纸')">
+            <svg viewBox="0 0 48 48" width="38" height="38"><rect x="10" y="7" width="26" height="32" rx="4" fill="#f7e2bf" stroke="#151515" stroke-width="2.5"/><line x1="15" y1="15" x2="29" y2="15" stroke="#8c6d46" stroke-width="2.5"/><line x1="15" y1="22" x2="27" y2="22" stroke="#8c6d46" stroke-width="2.5"/><path d="M16 12 36 28l-4 5L12 17Z" fill="#ff9224" stroke="#151515" stroke-width="2"/></svg>
+            <span>任务中心</span>
+            <i class="red-bang">!</i>
+          </button>
+          <button class="side-ico-btn labeled" onclick="showToast('公会驻地已开启')">
+            <svg viewBox="0 0 48 48" width="38" height="38"><path d="M10 22v18h28V22" fill="#e6ecf5" stroke="#151515" stroke-width="2.5"/><path d="M6 23 24 8l18 15-4 4-14-12-14 12Z" fill="#2395ff" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="12" rx="2" fill="#6b788c" stroke="#151515" stroke-width="2"/></svg>
+            <span>公会</span>
+          </button>
+          <button class="side-ico-btn labeled" onclick="showToast('好友支援在线')">
+            <svg viewBox="0 0 48 48" width="38" height="38"><circle cx="30" cy="17" r="7" fill="#2395ff" stroke="#151515" stroke-width="2.5"/><path d="M20 36c0-6 5-10 11-10s10 4 10 10Z" fill="#2395ff" stroke="#151515" stroke-width="2.5"/><circle cx="19" cy="18" r="8" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/><path d="M8 38c0-7 5-12 12-12s12 5 12 12Z" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/></svg>
+            <span>我的好友</span>
+            <i class="red-bang">!</i>
+          </button>
+          <button class="side-ico-btn labeled" onclick="switchTab('character')">
+            <svg viewBox="0 0 48 48" width="38" height="38"><rect x="10" y="10" width="28" height="29" rx="8" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/><path d="M10 25h28v10a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z" fill="#e8453c" stroke="#151515" stroke-width="2.5"/><rect x="15" y="22" width="5" height="9" rx="2" fill="#d9e2ec" stroke="#151515" stroke-width="2"/><rect x="28" y="22" width="5" height="9" rx="2" fill="#d9e2ec" stroke="#151515" stroke-width="2"/></svg>
+            <span>我的背包</span>
+          </button>
+          <button class="side-ico-btn labeled" onclick="switchTab('dungeon')">
+            <svg viewBox="0 0 48 48" width="38" height="38"><path d="M12 36 22 12l16 14Z" fill="#ffd21e" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="12" r="4" fill="#ff4747" stroke="#151515" stroke-width="2"/><circle cx="14" cy="16" r="3" fill="#52ec27" stroke="#151515" stroke-width="2"/></svg>
+            <span>活动中心</span>
+            <i class="red-bang">!</i>
+          </button>
         </div>
-      </div>
-      <!-- 底部信息卡片 -->
-      <div class="mission-info-card">
-        <div class="mic-top">
-          <div class="mic-icon" id="micIcon">🌿</div>
-          <div class="mic-text">
-            <div class="mic-name" id="micName">绿野战区</div>
-            <div class="mic-tags">
-              <div class="mic-tag diff-normal" id="micDiff">普通难度</div>
-              <div class="mic-tag" id="micGoal">15 波 · 击败最终 Boss</div>
+
+        <!-- 气球礼盒浮标 -->
+        <button class="balloon-gift-float" onclick="claimPatrolReward()" aria-label="限时活动">
+          <svg viewBox="0 0 56 64" width="48" height="54">
+            <circle cx="28" cy="14" r="9" fill="#46a8ff" stroke="#151515" stroke-width="2.2"/>
+            <circle cx="17" cy="19" r="9" fill="#ff4d6b" stroke="#151515" stroke-width="2.2"/>
+            <circle cx="39" cy="20" r="9" fill="#63e832" stroke="#151515" stroke-width="2.2"/>
+            <rect x="15" y="34" width="24" height="20" rx="3" fill="#2994ff" stroke="#151515" stroke-width="2.4"/>
+            <rect x="24" y="34" width="6" height="20" fill="#ff4d79" stroke="#151515" stroke-width="2"/>
+          </svg>
+          <span>03天 07时</span>
+        </button>
+
+        <!-- 中央3D浮岛点击热区（点击打开章节选择界面） -->
+        <button class="diorama-click-zone" onclick="openChapterSelect()" aria-label="选择章节"></button>
+
+        <!-- 浮岛下方：章节宝箱 & 巡逻 -->
+        <div class="lobby-mid-actions">
+          <button class="mid-act-btn" onclick="openChapterSelect()">
+            <div class="mid-act-ico">
+              <svg viewBox="0 0 56 50" width="48" height="42">
+                <rect x="6" y="10" width="44" height="32" rx="5" fill="#3a4152" stroke="#151515" stroke-width="3"/>
+                <rect x="8" y="12" width="40" height="12" rx="3" fill="#d9e4f2" stroke="#151515" stroke-width="2.5"/>
+                <rect x="21" y="10" width="14" height="26" rx="2" fill="#18b8ff" stroke="#151515" stroke-width="2.5"/>
+                <rect x="24" y="17" width="8" height="14" rx="1" fill="#49f227" stroke="#151515" stroke-width="2"/>
+              </svg>
             </div>
+            <span>章节宝箱</span>
+          </button>
+          <button class="mid-act-btn" onclick="claimPatrolReward()">
+            <div class="mid-act-ico">
+              <svg viewBox="0 0 56 50" width="48" height="42">
+                <circle cx="28" cy="24" r="20" fill="#ffd21e" stroke="#151515" stroke-width="3"/>
+                <path d="M15 35V22h7v-6h8v10h7v9Z" fill="#363e4f" stroke="#151515" stroke-width="2"/>
+                <circle cx="16" cy="34" r="8" fill="#fff" stroke="#151515" stroke-width="2.4"/>
+                <path d="M16 30v4l3 2" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <i class="red-bang">!</i>
+            </div>
+            <span>巡逻</span>
+          </button>
+        </div>
+
+        <!-- 底部操作区：日常挑战 + 开始游戏 + 每日活动 -->
+        <div class="lobby-bottom-actions">
+          <button class="bot-side-btn left-trap" onclick="switchTab('dungeon')">
+            <svg viewBox="0 0 56 48" width="44" height="38">
+              <path d="M16 28c-6-2-8-10-2-14 4-8 18-10 24-2 5 6 2 16-6 18l-4 8-12-4Z" fill="#e83828" stroke="#151515" stroke-width="2.8" stroke-linejoin="round"/>
+            </svg>
+            <span>日常挑战</span>
+          </button>
+
+          <button class="btn-go" id="btnGo" onclick="onBtnGoTap()">
+            <span class="btn-go-title">开始游戏</span>
+            <span class="btn-go-cost">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 2 4 13h6l-2 9 11-12h-6Z" fill="#ffd41d" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+              x 5
+            </span>
+          </button>
+
+          <button class="bot-side-btn right-trap" onclick="switchTab('dungeon')">
+            <svg viewBox="0 0 56 48" width="44" height="38">
+              <polygon points="8,36 16,14 28,18 40,12 48,34 34,40 22,35" fill="#58d638" stroke="#151515" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M36 6c5 0 8 4 8 8 0 6-8 15-8 15s-8-9-8-15c0-4 3-8 8-8Z" fill="#a8b5c8" stroke="#151515" stroke-width="2.5"/>
+              <circle cx="36" cy="14" r="3" fill="#151515"/>
+            </svg>
+            <span>每日活动</span>
+            <i class="red-bang">!</i>
+          </button>
+        </div>
+
+        <!-- 章节选择界面（点击中央浮岛弹出，完全对应 出击主界面2.png） -->
+        <div class="chapter-select-modal hidden" id="chapterSelectModal">
+          <div class="cs-ribbon">
+            <span id="csRibbonTitle">6.城郊绿地</span>
           </div>
+          <div class="cs-stage-row">
+            <button class="cs-side-island left" id="mapArrowL" onclick="slideMission(-1)" aria-label="上一章"></button>
+            <canvas class="cs-center-canvas" id="csPreviewCanvas" width="480" height="420" onclick="closeChapterSelect()"></canvas>
+            <button class="cs-side-island right" id="mapArrowR" onclick="slideMission(1)" aria-label="下一章"></button>
+          </div>
+          <div class="cs-desc-box" id="csDescBox">
+            这里已经距离城市很远了，一些城市中不常见的生物也没能幸免......
+          </div>
+          <button class="cs-select-btn" onclick="closeChapterSelect()">选择</button>
+          <button class="cs-back-btn" onclick="closeChapterSelect()" aria-label="返回">⬅</button>
         </div>
-        <div class="mic-rewards" id="micRewards">
-          <div class="mic-reward-chip">🔩 金属碎片</div>
-          <div class="mic-reward-chip">⚔️ 装备</div>
+
+        <!-- 兼容旧逻辑的隐藏节点 -->
+        <div style="display:none">
+          <div id="missionDots"><div class="mission-dot active"></div><div class="mission-dot"></div><div class="mission-dot"></div></div>
+          <div id="missionLockMask" class="mission-lock-mask hidden"><div id="missionLockReq"></div></div>
+          <div id="micIcon"></div><div id="micName"></div><div id="micDiff"></div><div id="micGoal"></div><div id="micRewards"></div>
         </div>
-        <button class="btn-go" id="btnGo" onclick="onBtnGoTap()">开始行动 <span>↗</span></button>
-        <p class="mission-control-note">自动攻击 · 拖动移动 · 点击冲刺闪避</p>
       </div>
     </div>
 
@@ -804,8 +952,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             </div>
             <div class="character-showcase">
               <div class="character-halo"></div>
-              <img class="character-portrait" src="assets/nova-cartoon.svg" alt="Q版星巡者诺瓦，圆脸大眼睛、身穿绿色小斗篷的卡通冒险者" draggable="false">
-              <div class="character-caption"><strong>诺瓦</strong><span>星巡者 · NOVA</span></div>
+              <img class="character-portrait" src="assets/lemon-alchemist.png" alt="柠檬炼金师，头顶三片绿叶、佩戴圆框护目镜、手持酸柠药剂瓶的炼金法师" draggable="false">
+              <div class="character-caption"><strong>柠檬炼金师</strong><span>酸柠气泡 · 法师</span></div>
             </div>
             <div class="equipment-column" id="equipmentRight">
               <button class="equip-slot" id="slot-helmet" onclick="openEquipSlot('helmet')" aria-label="头盔装备位"></button>
@@ -832,9 +980,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <!-- 特工强化 -->
     <div class="tab-page" id="tab-agent">
       <div class="agent-hero">
-        <div class="agent-avatar">🧑‍✈️</div>
+        <div class="agent-avatar"><img src="assets/lemon-alchemist.png" alt="柠檬炼金师" width="54" height="58" style="object-fit:contain" draggable="false"></div>
         <div class="agent-meta">
-          <div class="agent-name">突击特工</div>
+          <div class="agent-name">柠檬炼金师</div>
           <div class="agent-stars" id="agentStars">★★★☆☆</div>
           <div class="agent-lv">等级 <span id="agentLevel">1</span></div>
         </div>
@@ -870,20 +1018,63 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
   <!-- Bottom Nav -->
   <div id="bottomNav">
-    <button class="nav-btn" onclick="switchTab('shop')" id="nav-shop">
-      <span class="nav-icon">🛒</span>商店
+    <button class="nav-btn" onclick="switchTab('shop')" id="nav-shop" aria-label="商店">
+      <span class="nav-icon">
+        <svg viewBox="0 0 56 56" width="42" height="42">
+          <rect x="11" y="24" width="34" height="22" rx="3" fill="#638756" stroke="#151515" stroke-width="3"/>
+          <rect x="8" y="42" width="40" height="6" rx="2" fill="#7c8799" stroke="#151515" stroke-width="2.6"/>
+          <rect x="18" y="30" width="20" height="10" rx="2" fill="#a8eefc" stroke="#151515" stroke-width="2.2"/>
+          <path d="M8 14h40l3 11H5Z" fill="#ff8914" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M16 14h8v11h-8zm16 0h8v11h-8z" fill="#fff" stroke="#151515" stroke-width="2.4"/>
+        </svg>
+      </span>
+      <i class="red-bang">!</i>
     </button>
-    <button class="nav-btn" onclick="switchTab('character')" id="nav-character">
-      <span class="nav-icon">🧑‍✈️</span>角色
+    <button class="nav-btn" onclick="switchTab('character')" id="nav-character" aria-label="装备">
+      <span class="nav-icon">
+        <svg viewBox="0 0 56 56" width="42" height="42">
+          <path d="M16 10h24l-5 14H21Z" fill="#7d8ea3" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M14 22 28 16l14 6v14c0 9-14 15-14 15S14 45 14 36Z" fill="#d9e4f0" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M19 25 28 21l9 4v10c0 6-9 10-9 10s-9-4-9-10Z" fill="#189aff" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="28,25 30,30 35,32 30,34 28,39 26,34 21,32 26,30" fill="#fff"/>
+        </svg>
+      </span>
     </button>
-    <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission">
-      <span class="nav-icon">⚔️</span>战役
+    <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission" aria-label="战斗">
+      <span class="nav-icon nav-battle-emblem">
+        <svg viewBox="0 0 88 76" width="68" height="58">
+          <!-- 交叉双剑 -->
+          <path d="M16 8 68 60m0-52L16 60" stroke="#151515" stroke-width="11" stroke-linecap="round"/>
+          <path d="M18 10 66 58M66 10 18 58" stroke="#99aab8" stroke-width="6" stroke-linecap="round"/>
+          <rect x="13" y="5" width="12" height="8" rx="2" transform="rotate(45 19 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
+          <rect x="63" y="5" width="12" height="8" rx="2" transform="rotate(-45 69 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
+          <!-- 中央大金星 -->
+          <polygon points="44,10 53,27 72,29 58,42 62,60 44,51 26,60 30,42 16,29 35,27" fill="#ffd91a" stroke="#151515" stroke-width="3.6" stroke-linejoin="round"/>
+          <polygon points="44,14 51,28 66,30 55,40 58,54 44,47" fill="#f5ad00"/>
+        </svg>
+      </span>
+      <span class="nav-battle-txt">战斗</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent">
-      <span class="nav-icon">⬆️</span>强化
+    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent" aria-label="强化">
+      <span class="nav-icon">
+        <svg viewBox="0 0 56 56" width="42" height="42">
+          <circle cx="28" cy="28" r="19" fill="#2388f5" stroke="#151515" stroke-width="3"/>
+          <path d="M13 18a19 19 0 0 1 30 0c-6 6-24 6-30 0Z" fill="#e83838" stroke="#151515" stroke-width="2.4"/>
+          <polygon points="28,17 31,24 38,25 33,30 34,37 28,33 22,37 23,30 18,25 25,24" fill="#e6effa" stroke="#151515" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </span>
     </button>
-    <button class="nav-btn" onclick="switchTab('dungeon')" id="nav-dungeon">
-      <span class="nav-icon">🌀</span>副本
+    <button class="nav-btn" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战">
+      <span class="nav-icon">
+        <svg viewBox="0 0 56 56" width="42" height="42">
+          <g transform="rotate(-38 28 28)">
+            <rect x="17" y="8" width="22" height="40" rx="5" fill="#6ae826" stroke="#151515" stroke-width="3"/>
+            <rect x="15" y="7" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
+            <rect x="15" y="41" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
+            <path d="M22 20c5 4 7 12 12 16m0-16c-5 4-7 12-12 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </span>
     </button>
   </div>
 </div>
@@ -892,44 +1083,66 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 <div class="screen" id="gameScreen">
   <canvas id="gameCanvas" width="390" height="844"></canvas>
   <div id="gameUI">
-    <!-- HUD 顶部信息行 -->
+    <!-- 左上角暂停按钮 -->
+    <button id="pauseBtn" aria-label="暂停游戏" onclick="togglePause()">
+      <span class="pause-bars"><i></i><i></i></span>
+    </button>
+
+    <!-- 顶部正中计时器 -->
+    <div id="timerBadge"><div id="timerVal">00:00</div><div id="timerLbl"></div></div>
+
+    <!-- 右上角金币与击败数 -->
     <div id="hudTop">
-      <div id="hudLeft">
-        <div id="lvBadge">Lv.1</div>
-      </div>
+      <div id="hudLeft"></div>
       <div id="hudCenter"></div>
       <div id="hudRight">
-        <div class="rr-chip gold-chip"><span class="rr-chip-icon">◉</span><span id="irGold">0</span></div>
-        <div class="rr-chip"><span class="rr-chip-icon">🔩</span><span id="irFragments">0</span></div>
+        <div class="rr-chip gold-chip">
+          <span class="rr-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#ffd41a" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="12" r="6" fill="#eba007"/></svg>
+          </span>
+          <span id="irGold">0</span>
+        </div>
+        <div class="rr-chip kill-chip">
+          <span class="rr-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="4" fill="#7ca86e" stroke="#151515" stroke-width="2.2"/><path d="M6 10l4 4m0-4-4 4m8-4 4 4m0-4-4 4" stroke="#151515" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span id="combatKills">0</span>
+        </div>
       </div>
     </div>
-    <!-- 计时器：经验条正上方居中 -->
-    <div id="timerBadge"><div id="timerVal">15:00</div><div id="timerLbl"></div></div>
-    <!-- 经验条（顶部细条） -->
+
+    <!-- 全宽经验条 + 左下 LV.1 梯形标签 + 中央宝箱挂饰 -->
     <div id="hudBars">
       <div class="bar-full-row">
         <div id="xpBar" style="width:0%"></div>
       </div>
+      <div id="lvBadge">LV.1</div>
+      <div class="xp-chest-badge" aria-hidden="true">
+        <svg viewBox="0 0 44 38" width="36" height="31">
+          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#fff" stroke-width="4"/>
+          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#151515" stroke-width="2.4"/>
+          <path d="M5 17h34" stroke="#151515" stroke-width="2.5"/>
+          <rect x="18" y="13" width="8" height="10" rx="3" fill="#ffd926" stroke="#151515" stroke-width="2.2"/>
+          <circle cx="22" cy="18" r="1.8" fill="#151515"/>
+        </svg>
+      </div>
     </div>
-    <!-- 隐藏节点供 JS 读写 HP 数据 -->
+
+    <!-- 隐藏节点供 JS 读写数据 -->
     <div style="display:none">
+      <span id="irFragments">0</span>
+      <span id="irFragments2"></span>
       <div id="hpBar" style="width:100%"></div>
       <span id="hpVal">100</span>/<span id="hpMax">100</span>
       <div id="hpLabel"></div>
+      <div id="combatStatus"><span id="combatWave">WAVE 01</span></div>
+      <div id="combatHealth"><span>生命</span><div><i id="combatHealthFill"></i></div><b id="combatHealthText">100 / 100</b></div>
+      <div id="controlHint"></div>
+      <button id="dashBtn"><span id="dashLabel">冲刺</span></button>
+      <span id="waveVal">1</span>
+      <span id="killVal">0</span>
     </div>
-    <!-- 暂停按钮 -->
-    <button id="pauseBtn" aria-label="暂停游戏" onclick="togglePause()">Ⅱ</button>
-    <div id="combatStatus"><span id="combatWave">WAVE 01</span><span id="combatKills">击败 0</span></div>
-    <div id="combatHealth"><span>生命</span><div><i id="combatHealthFill"></i></div><b id="combatHealthText">100 / 100</b></div>
-    <div id="controlHint">拖动任意空白处移动 · 自动攻击</div>
-    <button id="dashBtn" aria-label="冲刺，空格或 Shift"><span>↯</span><b id="dashLabel">冲刺</b><small>SPACE / SHIFT</small></button>
-    <!-- 旧资源栏保留供兼容 -->
-    <div id="runResBar" style="display:none">
-      <span id="irFragments2"></span>
-    </div>
-    <!-- 隐藏数据节点 -->
-    <span id="waveVal" style="display:none">1</span>
-    <span id="killVal" style="display:none">0</span>
+
     <!-- Weapon bar -->
     <div id="weaponBar"></div>
     <!-- Joystick -->
@@ -941,18 +1154,59 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <div class="wave-title" id="waveAnnTitle">第 1 波</div>
       <div class="wave-sub"   id="waveAnnSub">敌人来袭！</div>
     </div>
-    <!-- Level-up overlay -->
+    <!-- Level-up overlay (完全对应 技能选择界面.png) -->
     <div id="levelupScreen" style="display:none;">
-      <div class="lu-hdr">
-        <h3>选择强化技能</h3>
-        <div class="lu-queue" id="levelupQueue"></div>
+      <div class="lu-rainbow-beam" aria-hidden="true"></div>
+      <div class="lu-ribbon-hdr">
+        <div class="lu-ribbon-tail left"></div>
+        <div class="lu-ribbon-body">
+          <h3>技能选择</h3>
+        </div>
+        <div class="lu-ribbon-tail right"></div>
       </div>
-      <!-- 经验进度条 -->
-      <div class="lu-xp-bar-wrap">
-        <div class="lu-xp-bar-fill" id="luXpBar" style="width:0%"></div>
+
+      <!-- 已选武器与被动双斜切槽位栏 -->
+      <div class="lu-inv-row" id="luInventoryBar">
+        <div class="lu-tray weapons-tray">
+          <div class="lu-tray-cap weapon-cap" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="20" height="20">
+              <circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="14" cy="14" r="2.5" fill="#fff"/>
+              <path d="M14 2v5m0 14v5M2 14h5m14 0h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="lu-tray-slots" id="luWeaponSlots"></div>
+        </div>
+        <div class="lu-tray passives-tray">
+          <div class="lu-tray-slots" id="luPassiveSlots"></div>
+          <div class="lu-tray-cap passive-cap" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="20" height="20">
+              <rect x="4" y="4" width="20" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/>
+              <path d="M9 14h5v-5m0 5 5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="14" cy="9" r="2" fill="#fff"/>
+              <circle cx="19" cy="19" r="2" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
       </div>
-      <!-- 卡片列表 -->
+
+      <!-- 三列竖向技能卡片 -->
       <div class="lu-cards-scroll" id="cardsRow"></div>
+
+      <!-- 底部提示与黄色刷新按钮 -->
+      <div class="lu-footer">
+        <div class="lu-prompt">从上方选择一个技能进行学习</div>
+        <button class="lu-refresh-btn" id="luRefreshBtn" onclick="refreshLevelUpCards()">
+          <span>刷新</span>
+        </button>
+        <div class="lu-refresh-count" id="luRefreshCount">剩余刷新次数：1</div>
+      </div>
+
+      <!-- 兼容旧节点 -->
+      <div style="display:none">
+        <div id="levelupQueue"></div>
+        <div id="luXpBar"></div>
+      </div>
     </div>
     <!-- Pause overlay -->
     <div class="g-overlay" id="pauseScreen">
@@ -984,7 +1238,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="polish.js?v=loadout-1"></script>
+<script src="polish.js?v=lemon-1"></script>
 <script src="loadout.js?v=forge-1"></script>
 <script src="smithy.js?v=loot-2"></script>
 <script>
@@ -1295,7 +1549,9 @@ function showToast(msg){
 // ── 关卡定义 ──
 const MISSIONS = [
   {
-    id:'normal', name:'绿野战区', icon:'🌿',
+    id:'normal', name:'6.城郊绿地', icon:'🌿',
+    bestTime:'14分 35秒',
+    desc:'这里已经距离城市很远了，一些城市中不常见的生物也没能幸免......',
     diff:'普通难度', diffClass:'diff-normal',
     bg:{ sky:'#4a7c3f', ground:'#2d5a27', accent:'#6aaa5a' },
     char:'🧑‍✈️',
@@ -1303,7 +1559,9 @@ const MISSIONS = [
     req:0, reqText:'',
   },
   {
-    id:'hard', name:'沙漠战区', icon:'🏜️',
+    id:'hard', name:'7.荒漠沙丘', icon:'🏜️',
+    bestTime:'09分 20秒',
+    desc:'烈日炙烤着荒芜的沙丘，潜伏在黄沙下的变异虫群正在苏醒......',
     diff:'精英难度', diffClass:'diff-hard',
     bg:{ sky:'#c4903a', ground:'#8b6020', accent:'#e6b050' },
     char:'🧑‍✈️',
@@ -1311,7 +1569,9 @@ const MISSIONS = [
     req:100, reqText:'累计击杀 100 敌人解锁',
   },
   {
-    id:'boss', name:'冰川战区', icon:'🧊',
+    id:'boss', name:'8.极寒冰原', icon:'🧊',
+    bestTime:'06分 15秒',
+    desc:'暴风雪封锁了整片冰原，唯有最强特工才能突破凛冬领主的防线......',
     diff:'地狱难度', diffClass:'diff-boss',
     bg:{ sky:'#2a4a8a', ground:'#1a3060', accent:'#4a80d0' },
     char:'🧑‍✈️',
@@ -1329,6 +1589,8 @@ function renderLobby(){
   document.getElementById('resTotalKills').textContent = save.totalKills;
   document.getElementById('agentStars').textContent = agentStars();
   document.getElementById('agentLevel').textContent  = agentLevel();
+  const lvEl = document.getElementById('lobbyLvNum');
+  if(lvEl) lvEl.textContent = Math.max(10, agentLevel());
   renderMissionTab();
   renderDungeonTab();
 }
@@ -1344,9 +1606,19 @@ function renderMissionTab(){
     const W = canvas.width, H = canvas.height;
     drawMissionMap(ctx2, W, H, m);
   }
+  const csCanvas = document.getElementById('csPreviewCanvas');
+  if(csCanvas && typeof drawChapterSelectIsland === 'function'){
+    drawChapterSelectIsland(csCanvas.getContext('2d'), csCanvas.width, csCanvas.height, m);
+  }
 
-  // 关卡名徽章
+  // 关卡名徽章与最高生存时间
   document.getElementById('missionMapBadge').textContent = m.name;
+  const bestEl = document.getElementById('missionBestTime');
+  if(bestEl) bestEl.textContent = unlocked ? `最高生存时间: ${m.bestTime}` : `🔒 ${m.reqText}`;
+  const csTitle = document.getElementById('csRibbonTitle');
+  if(csTitle) csTitle.textContent = m.name;
+  const csDesc = document.getElementById('csDescBox');
+  if(csDesc) csDesc.textContent = unlocked ? m.desc : `${m.desc}（${m.reqText}）`;
 
   // 指示点
   const dots = document.getElementById('missionDots').children;
@@ -1382,6 +1654,31 @@ function renderMissionTab(){
     btn.classList.add('locked');
     btn.disabled = true;
   }
+}
+
+function openChapterSelect(){
+  const modal = document.getElementById('chapterSelectModal');
+  if(!modal) return;
+  modal.classList.remove('hidden');
+  renderMissionTab();
+}
+function closeChapterSelect(){
+  const modal = document.getElementById('chapterSelectModal');
+  if(modal) modal.classList.add('hidden');
+}
+function claimPatrolReward(){
+  if(!save._patrolClaimed){
+    save._patrolClaimed = true;
+    save.gold = (save.gold||0) + 120;
+    save.fragments = (save.fragments||0) + 25;
+    writeSave(); renderLobby();
+    showToast('✨ 领取巡逻收益：金币 +120 · 绿宝石 +25');
+  } else {
+    showToast('巡逻队伍正在搜集物资，完成一局战斗可再次领取');
+  }
+}
+function claimPiggyBank(){
+  showToast('🐷 存钱罐已累积 2400 绿宝石！参与战斗可继续积累');
 }
 
 function drawMissionMap(ctx2, W, H, m){
@@ -1581,7 +1878,7 @@ const WORLD_W=9999999, WORLD_H=9999999;  // 伪无限大，实际通过取模循
 
 // ── 主角图片资源 ──
 const _playerImg = new Image();
-_playerImg.src = 'data:image/png;base64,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';
+_playerImg.src = 'assets/lemon-alchemist.png';
 // 图片原始尺寸 80×122，绘制时按角色半径缩放
 const PLAYER_IMG_W = 80, PLAYER_IMG_H = 122;
 let _breathPhase = 0; // 呼吸动画计时器
@@ -1630,6 +1927,29 @@ const joystick={active:false,touchId:null,bx:0,by:0,dx:0,dy:0,magnitude:0,maxR:4
 //  武器系统 — 参考《吸血鬼幸存者》重设计
 //  武器类型：bullet(子弹) | orbit(环绕) | zone(范围) | throw(投掷)
 // ════════════════════════════════════════════════════════════
+// 图片在定义技能时预加载，界面与战斗共用同一份资源。
+function loadSkillIcon(src,fallback){
+  const image=new Image();
+  image.alt=fallback;
+  image.draggable=false;
+  image.src=src;
+  return image;
+}
+function skillIconHTML(icon){
+  return typeof icon==='string'?icon:icon.outerHTML;
+}
+function drawSkillIcon(icon,x,y,size){
+  if(typeof icon==='string'||!icon.complete||!icon.naturalWidth){
+    ctx.font=`${size}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(icon.alt||icon,x,y);
+    return;
+  }
+  const scale=size/Math.max(icon.naturalWidth,icon.naturalHeight);
+  const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(icon,x-w/2,y-h/2,w,h);
+}
+
 // ════════════════════════════════════════════════════════════
 //  武器基础定义（1级原版数值矩阵）
 //  cd=冷却秒数 | dmg=基础伤害 | cnt=初始数量 | prc=穿透数(-1=无限)
@@ -1660,7 +1980,7 @@ const WEAPON_DEFS={
               evolveWith:'bracer', evolveTo:'thousandedge'},
 
   // 斧头：CD=2.0s，伤害40，1把，穿透无限，抛物线落下
-  axe:       {id:'axe',       name:'斧头',      icon:'🪓',type:'axe',
+  axe:       {id:'axe',       name:'斧头',      icon:loadSkillIcon('assets/flying-axe.png','🪓'),type:'axe',
               cd:2.0,  fireRate:1/2.0,  damage:40, range:420, count:1,
               bulletColor:'#636e72',bulletR:12, pierce:-1,
               desc:'向上抛出，抛物线落下，高伤害但攻速慢',
@@ -2996,7 +3316,10 @@ function releaseJoystick(){
   const id=joystick.touchId;
   joystick.active = false; joystick.touchId = null;
   joystick.dx = 0; joystick.dy = 0; joystick.magnitude = 0;
-  document.getElementById('joystickBase').style.display = 'none';
+  const base=document.getElementById('joystickBase');
+  const knob=document.getElementById('joystickKnob');
+  base.style.left = '195px'; base.style.top = '615px'; base.style.display = 'block';
+  knob.style.left = '55px'; knob.style.top = '55px';
   if(id!==null&&joystickArea.hasPointerCapture(id)) joystickArea.releasePointerCapture(id);
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture']) joystickArea.addEventListener(event,e=>{if(e.pointerId===joystick.touchId)releaseJoystick();});
@@ -3023,11 +3346,11 @@ const decorations=[];
 // 出生点 = player初始位置（startX,startY）
 let hiddenPassives = [];
 const HIDDEN_PASSIVE_DEFS = [
-  {dx:  0,  dy:-250, passiveId:'spinach',  icon:'🌿', name:'菠菜'},
-  {dx:  0,  dy: 250, passiveId:'armor',    icon:'🛡️',name:'护甲'},
-  {dx:-250, dy:  0,  passiveId:'emptytome',icon:'📕', name:'空之书'},
-  {dx: 250, dy:  0,  passiveId:'clover',   icon:'🍀', name:'幸运三叶草'},
-  {dx: 150, dy: 150, passiveId:'pummarola',icon:'❤️', name:'空虚之心'},
+  {dx:   0,  dy:-560, passiveId:'spinach',  icon:'🌿', name:'菠菜'},
+  {dx:   0,  dy: 560, passiveId:'armor',    icon:'🛡️',name:'护甲'},
+  {dx:-560,  dy:   0, passiveId:'emptytome',icon:'📕', name:'空之书'},
+  {dx: 560,  dy:   0, passiveId:'clover',   icon:'🍀', name:'幸运三叶草'},
+  {dx: 420,  dy: 420, passiveId:'pummarola',icon:'❤️', name:'空虚之心'},
 ];
 let hiddenPassivePickups = []; // 当前场景中的隐藏道具实体
 
@@ -3475,6 +3798,7 @@ function updateWeapons(delta){
     const bulletR = (def.bulletR + (w.bonusR||0)) * areaScale;
 
     Audio.shoot(w.defId);
+    feedback.attackAnim = 0.45;
 
     // ── 鞭子 / 血鞭：左右扇形扫击特效 ──
     if(def.type==='whip'){
@@ -4010,50 +4334,73 @@ function gainXP(xp){
 }
 
 let _pickingUpgrade = false; // 防止 touchend+click 双重触发
-function showNextLevelUp(){
-  if(levelUpQueue<=0){
-    levelUpActive=false;
-    if(gState==='levelup') gState='play';
-    document.getElementById('levelupScreen').style.display='none';
-    return;
-  }
-  _pickingUpgrade = false;
-  levelUpActive=true; levelUpQueue--; gState='levelup';
-  clearControls();
-  Audio.levelUp();
-  // 更新队列提示
-  document.getElementById('levelupQueue').textContent=levelUpQueue>0?`还有 ${levelUpQueue} 次待选择`:'';
-  // 同步经验进度条
-  const xpPct=clamp(player.xp/player.xpNext*100,0,100);
-  const luXp=document.getElementById('luXpBar');
-  if(luXp) luXp.style.width=xpPct+'%';
+let skillRefreshesLeft = 1;  // 技能选择界面剩余刷新次数
 
-  const cards=pickUpgrades(3), row=document.getElementById('cardsRow');
-  row.innerHTML='';
+function renderLevelUpInventory(){
+  const wBox = document.getElementById('luWeaponSlots');
+  const pBox = document.getElementById('luPassiveSlots');
+  if(wBox){
+    wBox.innerHTML = '';
+    for(let i=0;i<6;i++){
+      const w = player.weapons[i];
+      const def = w ? WEAPON_DEFS[w.defId] : null;
+      const cell = document.createElement('div');
+      cell.className = 'lu-slot' + (def ? ' filled' : '');
+      if(def) cell.innerHTML = skillIconHTML(def.icon);
+      wBox.appendChild(cell);
+    }
+  }
+  if(pBox){
+    pBox.innerHTML = '';
+    const pids = Object.keys(playerPassives).filter(pid=>playerPassives[pid]>0);
+    for(let i=0;i<6;i++){
+      const pid = pids[i];
+      const def = pid ? PASSIVE_DEFS[pid] : null;
+      const cell = document.createElement('div');
+      cell.className = 'lu-slot' + (def ? ' filled' : '');
+      if(def) cell.innerHTML = skillIconHTML(def.icon);
+      pBox.appendChild(cell);
+    }
+  }
+}
+
+function renderLevelUpCards(cards){
+  const row = document.getElementById('cardsRow');
+  row.innerHTML = '';
   cards.forEach(upg=>{
-    const el=document.createElement('div');
-    const rClass=`rarity-${upg.rarity}`;
-    el.className=`card ${rClass}`;
-    const rLabel={common:'普通',rare:'稀有',epic:'史诗',legend:'传说'}[upg.rarity]||upg.rarity;
-    const rColor={common:'#95a5a6',rare:'#3498db',epic:'#9b59b6',legend:'#f9ca24'}[upg.rarity]||'#aaa';
-    const isSuper   = upg.type==='super';
+    const el = document.createElement('div');
+    const rClass = `rarity-${upg.rarity}`;
+    const isSuper = upg.type==='super';
     const isPassive = upg.type==='passive';
-    const isUpgrade = upg.type==='weapon' && player.weapons.find(w=>w.defId===upg.weaponId);
-    const btnLabel  = isSuper ? '★' : isPassive ? '✦' : isUpgrade ? '↑' : '+';
-    const passiveLv = isPassive ? (playerPassives[upg.passiveId]||0) : 0;
-    const passiveMax= isPassive ? PASSIVE_DEFS[upg.passiveId]?.max : 0;
-    // 超武卡片特殊样式
-    if(isSuper) el.style.cssText='background:linear-gradient(135deg,#2a1a00,#3a2800);border-left:4px solid #f9ca24;box-shadow:0 0 20px rgba(249,202,36,0.4);';
-    // 被动技能显示当前等级
-    const passiveLvText = isPassive ? `<span style="color:#74b9ff;font-size:9px;margin-left:6px">Lv${passiveLv}→${passiveLv+1}/${passiveMax}</span>` : '';
+    const existingWeapon = upg.type==='weapon' ? player.weapons.find(w=>w.defId===upg.weaponId) : null;
+    const currentLv = isSuper ? 5 : isPassive ? (playerPassives[upg.passiveId]||0) : (existingWeapon ? existingWeapon.level : 0);
+    const isNew = !isSuper && currentLv === 0;
+    const targetStars = isSuper ? 5 : Math.min(5, currentLv + 1);
+
+    el.className = `card ${rClass}${isSuper?' card-super':''}${isPassive?' card-passive':' card-weapon'}`;
+
+    let starsHtml = '';
+    for(let s=1; s<=5; s++){
+      const on = s <= targetStars;
+      starsHtml += `<span class="lu-star ${on?'on':'off'}${isSuper?' super-star':''}">★</span>`;
+    }
+
+    const watermarkSvg = isPassive
+      ? `<svg class="card-watermark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 6v10m0 32v10M6 32h10m32 0h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`
+      : `<svg class="card-watermark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 6v10m0 32v10M6 32h10m32 0h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`;
+
     el.innerHTML=`
-      <div class="card-icon">${upg.icon}</div>
-      <div class="card-body">
-        <div class="card-name">${upg.name}${isSuper?'':isUpgrade?'<span style="color:#f9ca24;font-size:10px;margin-left:6px">升级</span>':''}${passiveLvText}</div>
-        <div class="card-desc">${upg.desc}</div>
-        <div class="card-rarity ${rClass}" style="color:${rColor}">${isSuper?'⚡ 超武合成！':isPassive?'被动':rLabel}</div>
+      ${isNew ? '<div class="card-new-badge">新!</div>' : ''}
+      <div class="card-hdr">
+        <div class="card-name">${upg.name}</div>
       </div>
-      <div class="card-btn" style="${isSuper?'border-color:#f9ca24;color:#f9ca24;background:rgba(249,202,36,0.15);':''}">${btnLabel}</div>`;
+      <div class="card-body">
+        <div class="card-icon">${skillIconHTML(upg.icon)}</div>
+        <div class="card-desc">${upg.desc}</div>
+        ${watermarkSvg}
+      </div>
+      <div class="card-stars">${starsHtml}</div>`;
+
     function pickThis(ev){
       if(ev && ev.cancelable) ev.preventDefault();
       if(_pickingUpgrade) return;
@@ -4068,6 +4415,42 @@ function showNextLevelUp(){
     el.addEventListener('keydown',ev=>{if(ev.code==='Enter'||ev.code==='Space'){ev.stopPropagation();pickThis(ev);}});
     row.appendChild(el);
   });
+}
+
+function updateLevelUpRefreshUI(){
+  const btn = document.getElementById('luRefreshBtn');
+  const cnt = document.getElementById('luRefreshCount');
+  if(cnt) cnt.textContent = `剩余刷新次数：${skillRefreshesLeft}`;
+  if(btn) btn.disabled = skillRefreshesLeft <= 0;
+}
+
+function refreshLevelUpCards(){
+  if(gState!=='levelup' || skillRefreshesLeft<=0) return;
+  skillRefreshesLeft--;
+  Audio.pickup();
+  renderLevelUpCards(pickUpgrades(3));
+  updateLevelUpRefreshUI();
+}
+
+function showNextLevelUp(){
+  if(levelUpQueue<=0){
+    levelUpActive=false;
+    if(gState==='levelup') gState='play';
+    document.getElementById('levelupScreen').style.display='none';
+    return;
+  }
+  _pickingUpgrade = false;
+  levelUpActive=true; levelUpQueue--; gState='levelup';
+  clearControls();
+  Audio.levelUp();
+  document.getElementById('levelupQueue').textContent=levelUpQueue>0?`还有 ${levelUpQueue} 次待选择`:'';
+  const xpPct=clamp(player.xp/player.xpNext*100,0,100);
+  const luXp=document.getElementById('luXpBar');
+  if(luXp) luXp.style.width=xpPct+'%';
+
+  renderLevelUpInventory();
+  renderLevelUpCards(pickUpgrades(3));
+  updateLevelUpRefreshUI();
   document.getElementById('levelupScreen').style.display='flex';
 }
 
@@ -4252,7 +4635,7 @@ function updateHUD(){
   document.getElementById('xpBar').style.width=xpP+'%';
   document.getElementById('hpVal').textContent=Math.ceil(player.hp);
   document.getElementById('hpMax').textContent=player.maxHp;
-  document.getElementById('lvBadge').textContent='Lv.'+player.level;
+  document.getElementById('lvBadge').textContent='LV.'+player.level;
   const elapsed=Math.floor(gameTime);
   document.getElementById('timerVal').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
   updateCombatHUD();
@@ -4275,7 +4658,7 @@ function updateWeaponUI(){
       if(!def) return;
       const el = document.createElement('div');
       el.className = 'weapon-slot' + (w.evolved?' w-evolved':'');
-      el.innerHTML = `${def.icon}<div class="weapon-lvl">${w.evolved?'★':''}Lv${w.level}</div>`;
+      el.innerHTML = `${skillIconHTML(def.icon)}<div class="weapon-lvl">${w.evolved?'★':''}Lv${w.level}</div>`;
       wRow.appendChild(el);
     });
     bar.appendChild(wRow);
@@ -4356,7 +4739,7 @@ function render(){
   }
 
   // deco
-  const vx0=cam.x-CW/2/camZoom-40, vx1=cam.x+CW/2/camZoom+40, vy0=cam.y-CH/2/camZoom-40, vy1=cam.y+CH/2/camZoom+40;
+  const vx0=cam.x-CW/2/camZoom-96, vx1=cam.x+CW/2/camZoom+96, vy0=cam.y-CH/2/camZoom-96, vy1=cam.y+CH/2/camZoom+96;
   decorations.forEach(d=>{
     if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
     drawSceneryProp(d);
@@ -4491,31 +4874,24 @@ function render(){
     ctx.fillText('+'+f.amount, 0, f.r+8);
     ctx.restore();
   });
-  // ── 经验宝石渲染 ──
+  // ── 经验宝石渲染（参考 战斗界面.png 的清爽卡通菱形绿宝石） ──
   gems.forEach(g=>{
     if(g.x<vx0-20||g.x>vx1+20||g.y<vy0-20||g.y>vy1+20) return;
-    const bob=Math.sin(g.bobTime)*2+(g.vx||g.vy?0:2);
+    const bob=Math.sin(g.bobTime)*1.5;
+    const r=Math.max(5.5, g.r*1.05);
     ctx.save(); ctx.translate(g.x, g.y+bob);
-    // 外层光晕
-    const gl=ctx.createRadialGradient(0,0,0,0,0,g.r*2.2);
-    gl.addColorStop(0,g.color+'88'); gl.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,g.r*2.2,0,TAU);ctx.fillStyle=gl;ctx.fill();
-    // 宝石主体（菱形）
-    ctx.rotate(g.bobTime*0.3);
+    const isHigh = g.xp>=20;
+    const outerCol = isHigh ? '#26a0ff' : '#28cc30';
+    const innerCol = isHigh ? '#a8e6ff' : '#a8ff4c';
     ctx.beginPath();
-    ctx.moveTo(0,-g.r); ctx.lineTo(g.r*0.65,0); ctx.lineTo(0,g.r); ctx.lineTo(-g.r*0.65,0);
+    ctx.moveTo(0,-r); ctx.lineTo(r*0.78,0); ctx.lineTo(0,r); ctx.lineTo(-r*0.78,0);
     ctx.closePath();
-    const gg=ctx.createLinearGradient(-g.r,-g.r,g.r,g.r);
-    gg.addColorStop(0,'#fff');gg.addColorStop(0.3,g.color);gg.addColorStop(1,g.color+'88');
-    ctx.fillStyle=gg;ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=1;ctx.stroke();
-    // 红宝石（大面额）显示经验值
-    if(g.xp>=100){
-      ctx.rotate(-g.bobTime*0.3);
-      ctx.font=`bold ${Math.min(g.r*0.8,8)}px monospace`;
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillStyle='#fff';ctx.fillText(g.xp>999?'MAX':g.xp,0,g.r+8);
-    }
+    ctx.fillStyle=outerCol; ctx.fill();
+    ctx.strokeStyle='#142e10'; ctx.lineWidth=1.6; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0,-r*0.52); ctx.lineTo(r*0.4,0); ctx.lineTo(0,r*0.52); ctx.lineTo(-r*0.4,0);
+    ctx.closePath();
+    ctx.fillStyle=innerCol; ctx.fill();
     ctx.restore();
   });
   // boss drop items
@@ -4677,13 +5053,7 @@ function render(){
       ctx.restore();
     } else if(b.isAxe){
       ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.spinAngle||0);
-      const r=b.r;
-      ctx.fillStyle='#6b3a2a'; ctx.fillRect(-r*0.15,-r*0.1,r*0.3,r*1.1);
-      const ag=ctx.createRadialGradient(-r*.2,-r*.2,0,0,0,r);
-      ag.addColorStop(0,b.color==='#e74c3c'?'#ff6666':'#e0c080');
-      ag.addColorStop(1,b.color==='#e74c3c'?'#880000':'#8b6914');
-      ctx.beginPath();ctx.moveTo(-r*.15,-r*.5);ctx.lineTo(-r,-r*.1);ctx.lineTo(-r*.8,r*.4);ctx.lineTo(r*.15,-r*.5);ctx.closePath();
-      ctx.fillStyle=ag;ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1;ctx.stroke();
+      drawSkillIcon(WEAPON_DEFS.axe.icon,0,0,b.r*2);
       ctx.restore();
     } else if(b.isBoomerang){
       ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.spinAngle||0);
@@ -4883,44 +5253,40 @@ function render(){
     ctx.beginPath();
     ctx.ellipse(0,p.r*0.55,p.r*0.95,p.r*0.28,0,0,TAU);
     ctx.fillStyle='rgba(0,0,0,.40)'; ctx.fill();
-    // 脚下血条
+    // 脚下血条（参考 战斗界面.png 的黑框亮绿血条）
     drawPlayerGround();
-    const bw=30, bh=3, by=p.r+11;
+    const bw=38, bh=5.5, by=p.r+7;
     const pct=clamp(p.hp/p.maxHp,0,1);
-    ctx.fillStyle='rgba(0,0,0,.6)';
-    ctx.beginPath();ctx.roundRect(-bw/2,by,bw,bh,2);ctx.fill();
-    ctx.fillStyle=pct>0.5?'#2ecc71':pct>0.25?'#f39c12':'#e74c3c';
-    ctx.beginPath();ctx.roundRect(-bw/2,by,bw*pct,bh,2);ctx.fill();
+    ctx.fillStyle='#1d2229';
+    ctx.fillRect(-bw/2,by,bw,bh);
+    ctx.fillStyle=pct>0.5?'#96eb0e':pct>0.25?'#f9b816':'#ee3824';
+    ctx.fillRect(-bw/2,by,bw*pct,bh);
+    ctx.strokeStyle='#111'; ctx.lineWidth=1.6;
+    ctx.strokeRect(-bw/2,by,bw,bh);
     // 受击闪烁
     const isHurt=p.invincible>0;
     const skipFrame=false;
     if(isHurt) ctx.globalAlpha=.65+Math.sin(p.invincible*40)*.2;
     if(!skipFrame){
-      // 呼吸动画：sin波形控制上下浮动和轻微缩放
       const moving=Math.hypot(p.vx,p.vy)>10;
-      const breathY=moving?-Math.abs(Math.sin(_breathPhase*16))*2:Math.sin(_breathPhase*3)*.7;
-      const bsY=1.0+Math.sin(_breathPhase*(moving?16:3))*.025;
-      const bsX=1.0;
-      // 视觉比例1:1：普通怪物r≈6~7，emoji显示约12~14px
-      // 玩家图片高宽比122/80≈1.525，目标drawH≈14px → drawW≈9
-      // 用 p.r * 1.6 → drawW=14.4，视觉与zombie基本持平
-      const drawW=p.r*PLAYER_VISUAL_SCALE*bsX;
-      const drawH=(PLAYER_IMG_H/PLAYER_IMG_W)*drawW*bsY;
-      const drawX=-drawW/2;
-      const drawY=-drawH+p.r*0.5+breathY;
-      if(_playerImg.complete&&_playerImg.naturalWidth>0){
+      const breathY=moving?-Math.abs(Math.sin(_breathPhase*14))*1.8:0;
+      const animState=isHurt?2:feedback.attackAnim>0?1:0;
+      const animT=isHurt?clamp(1-(p.invincible%0.35)/0.35,0,1):feedback.attackAnim>0?clamp(1-feedback.attackAnim/0.45,0,1):(_breathPhase/1.5)%1;
+      if(typeof drawLemonAlchemist==='function'){
         ctx.save();
-        ctx.rotate(clamp(p.vx/100,-1,1)*.06);
+        ctx.translate(0,-6+breathY);
+        ctx.rotate(clamp(p.vx/100,-1,1)*.05);
         if(Math.cos(p.facing)<-.1) ctx.scale(-1,1);
-        if(isHurt) ctx.filter='brightness(1.45)';
-        ctx.drawImage(_playerImg,drawX,drawY,drawW,drawH);
+        ctx.scale(0.50,0.50);
+        drawLemonAlchemist(ctx,animState,animT);
         ctx.restore();
-      } else {
-        // 图片未加载 fallback
-        const grad=ctx.createRadialGradient(-p.r*.3,-p.r*.3,0,0,0,p.r);
-        grad.addColorStop(0,isHurt?'#ff6b6b':'#74b9ff');
-        grad.addColorStop(1,isHurt?'#c0392b':'#0984e3');
-        ctx.beginPath();ctx.arc(0,0,p.r,0,TAU);ctx.fillStyle=grad;ctx.fill();
+      } else if(_playerImg.complete&&_playerImg.naturalWidth>0){
+        const drawW=p.r*PLAYER_VISUAL_SCALE;
+        const drawH=(PLAYER_IMG_H/PLAYER_IMG_W)*drawW;
+        ctx.save();
+        if(Math.cos(p.facing)<-.1) ctx.scale(-1,1);
+        ctx.drawImage(_playerImg,-drawW/2,-drawH+p.r*0.5+breathY,drawW,drawH);
+        ctx.restore();
       }
     }
     ctx.restore();
@@ -4967,9 +5333,8 @@ function drawRoulette(){
     ctx.lineWidth=progress>0.9?3:1.5;
     ctx.beginPath();ctx.roundRect(-cardW/2,-cardH/2,cardW,cardH,10);ctx.fill();ctx.stroke();
     // 图标
-    ctx.font=`${28}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
     if(progress>0.3){
-      ctx.fillText(pick.icon,0,-8);
+      drawSkillIcon(pick.icon,0,-8,28);
       ctx.font=`bold 10px Courier New`;ctx.fillStyle='#fff';
       ctx.fillText(pick.name,0,18);
     } else {
@@ -5061,7 +5426,6 @@ function togglePause(){
     clearControls();
     gState='pause';
     Audio.pauseBGM();
-    document.getElementById('pauseBtn').textContent='▶';
     document.getElementById('pauseWave').textContent  = wave+' / '+getMissionRules().maxWaves;
     document.getElementById('pauseKills').textContent = killCount;
     document.getElementById('pauseLevel').textContent = player.level;
@@ -5071,7 +5435,6 @@ function togglePause(){
   } else if(gState==='pause'){
     gState='play';
     Audio.resumeBGM();
-    document.getElementById('pauseBtn').textContent='Ⅱ';
     document.getElementById('pauseScreen').style.display='none';
     lastTs=0; // 防止恢复时 dt 跳变（gameLoop 已在循环中，无需重启）
   }
@@ -5089,10 +5452,10 @@ function startGame(){
   resetFeedback();clearControls();
   Audio.stopBGM();
   document.getElementById('pauseScreen').style.display='none';
-  document.getElementById('pauseBtn').textContent='Ⅱ';
   document.getElementById('resultsScreen').style.display='none';
   document.getElementById('levelupScreen').style.display='none';
   gameTime=0;dt=0;lastTs=0; killCount=0;totalDmgDealt=0;runFragments=0;runGold=0;runUpgradeMaterials=emptyUpgradeMaterials();runCompleted=false;
+  skillRefreshesLeft=1; save._patrolClaimed=false;
   wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;pendingChapterBoss=null;
   bullets=[];enemies=[];gems=[];particles=[];shockwaves=[];fragPickups=[];orbitalSatellites=[];bossDropItems=[];equipDrops=[];runEquips=[];
   durianOrbs=[]; axeProjectiles=[]; durianAngle=0;

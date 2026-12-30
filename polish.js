@@ -351,46 +351,155 @@ function drawSceneryProp(d){
 const PLAYER_VISUAL_SCALE=2.6;
 const creatureCache=new Map();
 function creatureSprite(e){
-  const kind=e.isBoss?'boss':e.typeId,key=kind+e.color;
+  const kind=e.isBoss?(e.isReaper?'reaper':e.bossTier==='mini'?'miniboss':'boss'):e.typeId;
+  const key=kind+'_'+(e.isElite?'elite':'norm');
   if(creatureCache.has(key))return creatureCache.get(key);
-  const sprite=document.createElement('canvas');sprite.width=288;sprite.height=288;
-  const c=sprite.getContext('2d');c.scale(4,4);c.translate(36,36);
-  const outline='#13202b',color=e.color||'#a99bcd',mini=e.bossTier==='mini';c.lineJoin='round';c.lineCap='round';
-  const body=(points,fill=color)=>artPoly(c,points,fill,outline);
-  if(kind==='bat'||kind==='batswarm'){
-    body([[-5,-3],[-23,-13],[-19,4],[-13,0],[-8,8],[0,5]]);
-    body([[5,-3],[23,-13],[19,4],[13,0],[8,8],[0,5]]);
-    body([[-7,-4],[-8,-15],[-2,-9],[3,-9],[9,-15],[8,5],[0,11],[-7,5]],'#9688c8');
-  }else if(kind==='ghost'||kind==='witch'){
-    c.beginPath();c.moveTo(-13,13);c.lineTo(-12,-3);c.bezierCurveTo(-12,-22,12,-22,12,-3);c.lineTo(14,14);c.lineTo(6,10);c.lineTo(0,15);c.lineTo(-5,10);c.closePath();c.fillStyle=kind==='witch'?'#b09cd4':'#c6dfdb';c.fill();c.strokeStyle=outline;c.lineWidth=1.5;c.stroke();
-    if(kind==='witch')body([[-20,-7],[-4,-10],[1,-28],[12,-9],[20,-6]],'#7766a5');
-  }else if(kind==='skeleton'||kind==='boss'){
-    body([[-12,15],[-14,-4],[14,-4],[12,15]],kind==='boss'?(mini?'#77623f':'#754252'):'#597378');
-    c.fillStyle=kind==='boss'?(mini?'#dbc69a':'#e9b1bc'):'#d8e0d0';c.beginPath();c.roundRect(-14,-19,28,25,8);c.fill();c.strokeStyle=outline;c.lineWidth=2;c.stroke();
-    c.fillStyle=outline;c.fillRect(-5,2,2,7);c.fillRect(3,2,2,7);
-    if(kind==='boss'){body([[-14,-16],[-20,-29],[-7,-23],[0,-31],[7,-23],[20,-29],[14,-16]],'#d8bc7e');artCircle(c,0,-22,3,'#fff1b9');}
-  }else if(kind==='wolf'||kind==='dragon'||kind==='medusa'){
-    body([[-13,12],[-17,-14],[-6,-7],[0,-13],[7,-7],[17,-14],[13,12],[0,19]],kind==='wolf'?'#97abb0':color);
-    body([[-9,6],[0,1],[9,6],[0,15]],'#d1cfc2');artCircle(c,0,6,3,outline);
-  }else if(kind==='armor'){
-    body([[-17,16],[-17,-10],[-7,-20],[7,-20],[17,-10],[17,16]],'#8b9da4');
-    body([[-13,-8],[0,-13],[13,-8],[10,9],[0,16],[-10,9]],'#506573');
-    c.fillStyle='#c7b6ed';c.fillRect(-10,-5,20,4);c.fillStyle='#b7c6bc';c.fillRect(-2,-16,4,27);
-  }else if(kind==='flower'){
-    for(let i=0;i<6;i++)artCircle(c,Math.cos(i*Math.PI/3)*12,Math.sin(i*Math.PI/3)*12,8,'#c27d9a');artCircle(c,0,0,10,'#e7c7a4');
-  }else{
-    c.fillStyle='#496c67';c.beginPath();c.roundRect(-12,0,24,16,5);c.fill();
-    c.fillStyle='#91b69c';c.beginPath();c.roundRect(-14,-18,28,26,7);c.fill();c.strokeStyle=outline;c.lineWidth=2;c.stroke();
-    body([[-15,-11],[-13,-20],[-4,-23],[10,-20],[14,-12],[3,-15],[-1,-10]],'#45685e');
-    c.strokeStyle='#536e63';c.beginPath();c.moveTo(3,2);c.lineTo(9,2);c.stroke();
+  const sprite=document.createElement('canvas');sprite.width=320;sprite.height=320;
+  const c=sprite.getContext('2d');c.scale(3.6,3.6);c.translate(44,48);
+  const ink='#321f32',gold='#ffbb32',ivory='#fff5c7',green='#7ac534',choc='#87422c',tau=Math.PI*2;
+  c.lineJoin=c.lineCap='round';
+  const draw=(v,w=2.6)=>{if(v){c.fillStyle=v;c.fill()}if(w){c.strokeStyle=ink;c.lineWidth=w;c.stroke()}};
+  function oval(x,y,w,h,v,s){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);draw(v,s)}
+  function poly(v,...p){c.beginPath();for(let k=0;k<p.length;k+=2)c.lineTo(p[k],p[k+1]);c.closePath();draw(v)}
+  function line(v,w,...p){c.beginPath();for(let k=0;k<p.length;k+=2)c.lineTo(p[k],p[k+1]);c.strokeStyle=v;c.lineWidth=w;c.stroke()}
+  function at(x,y,r,fn){c.save();c.translate(x,y);c.rotate(r);fn();c.restore()}
+  function leaf(x,y,r,v=green){at(x,y,r,()=>{c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-14,-7,-2,-18);c.quadraticCurveTo(10,-10,0,0);draw(v)})}
+
+  // Palette per monster species, matching the Lemon Alchemist (果蔬远征队) art style
+  const palettes={
+    bat:      {head:'#7441a3',suit:'#483450',collar:'#e84870'},
+    batswarm: {head:'#8c4be0',suit:'#3d294a',collar:'#ff5c8a'},
+    ghost:    {head:'#91dfd0',suit:'#3b5366',collar:'#5ce6d8'},
+    zombie:   {head:'#b979a1',suit:'#4a354f',collar:'#e84870'},
+    skeleton: {head:'#e8e0c5',suit:'#464e66',collar:'#70a1ff'},
+    wolf:     {head:'#95375c',suit:'#522b3d',collar:'#ff6b6b'},
+    witch:    {head:'#605297',suit:'#372b54',collar:'#b679fd'},
+    dragon:   {head:'#ef4231',suit:'#6b2430',collar:'#ff9f1a'},
+    armor:    {head:'#e67e22',suit:'#4a5568',collar:'#f9ca24'},
+    flower:   {head:'#c44d88',suit:'#3c5e3b',collar:'#7bed9f'},
+    medusa:   {head:'#8c4cc4',suit:'#382b4d',collar:'#55efc4'},
+    miniboss: {head:'#c93b5b',suit:'#59253a',collar:'#ffbb32'},
+    boss:     {head:'#584574',suit:'#3c2747',collar:'#e84870'},
+    reaper:   {head:'#2d253b',suit:'#1a1624',collar:'#ff3366'},
+  };
+  const pal=palettes[kind]||palettes.zombie;
+  const a=pal.head, isBoss=kind==='boss'||kind==='reaper', isMini=kind==='miniboss';
+
+  // Back wings for boss / bat / dragon / reaper
+  if(isBoss||isMini){
+    for(let z of [-1,1])at(z*13,-6,z*.25,()=>{
+      c.scale(z,1);
+      poly(kind==='reaper'?'#3b1d4a':'#a5466d',0,9,1,-12,15,-25,13,-11,28,-17,22,-3,31,-5,24,9,12,15);
+      poly(gold,4,8,15,-6,14,4,23,4,18,11);
+    });
+  }else if(kind==='bat'||kind==='batswarm'||kind==='dragon'){
+    for(let z of [-1,1])at(z*17,-3,z*.12,()=>{
+      c.scale(z,1);
+      poly(kind==='dragon'?'#a82820':'#5e325d',0,3,10,-14,27,-18,22,-7,26,2,14,1,11,10,4,7);
+      line(kind==='dragon'?'#ffab32':'#f06781',2,5,1,17,-8);
+    });
   }
-  if(kind!=='armor'){
-    const eyeY=kind==='bat'||kind==='batswarm'?-1:-6;
-    artCircle(c,-5,eyeY,2.9,outline);artCircle(c,5,eyeY,2.9,outline);
-    artCircle(c,-5.5,eyeY-.6,1,kind==='boss'?'#f8a5b1':'#fff3d0');artCircle(c,4.5,eyeY-.6,1,kind==='boss'?'#f8a5b1':'#fff3d0');
+
+  // Feet
+  for(let z of [-1,1])at(11*z,26,z*.16,()=>oval(0,0,7,4.6,choc));
+  // Tunic / Robe + Belt + Collar
+  poly(pal.suit,-15,4,12,4,19,21,9,25,-16,24,-24,21);
+  line(ink,4,-13,19,13,19);oval(1,19,4,3.4,gold,1.7);
+  poly(pal.collar,-18,7,18,7,4,17);
+
+  // Arms & Weapons
+  function arm(z){
+    at(z*22,12,z*.16,()=>{
+      if(z===1||isBoss||kind==='medusa'){
+        if(kind==='zombie'||kind==='bat'||kind==='batswarm'){
+          // Battle axe
+          line(ink,6,0,-22,0,8);line(choc,2,0,-22,0,8);
+          c.scale(z,1);poly('#d2e8ed',-3,-22,8,-27,12,-11,0,-13,-4,-12);line(ivory,2,7,-23,9,-14);
+        }else if(kind==='armor'||kind==='skeleton'){
+          if(z===1){
+            // Heavy shield with cross emblem
+            poly(gold,-13,-11,0,-16,13,-11,11,4,0,14,-11,4);
+            poly(kind==='armor'?choc:'#488ad1',-9,-8,0,-12,9,-8,7,2,0,10,-7,2);
+            line(ivory,3,0,-7,0,5);line(ivory,3,-4,-3,4,-3);
+            return;
+          }
+        }else if(isBoss||isMini||kind==='medusa'){
+          // Greatsword / Twin blades
+          const y=isBoss?-30:-24;
+          line(ink,5,0,-15,0,7);
+          poly(isBoss?'#fe6084':isMini?'#ffbb32':'#a3ff78',-5,-11,0,y,5,-11,0,-6);
+          line(gold,3,-5,-6,5,-6);
+        }else if(kind==='witch'||kind==='dragon'||kind==='flower'||kind==='ghost'){
+          if(z===1){
+            // Magic staff
+            line(ink,6,0,-20,0,7);line('#dc863b',2.5,0,-20,0,7);
+            if(kind==='witch')oval(0,-22,8,9,'#bbff56');
+            else if(kind==='dragon'){poly('#ff5727',0,-14,-8,-19,-6,-28,-3,-24,1,-35,8,-22,6,-16);oval(1,-20,3,5,gold,0);}
+            else if(kind==='flower'){leaf(0,-15,-.6,'#62bf56');leaf(0,-15,.8,'#7ac534');}
+            else poly('#70eaff',0,-32,8,-22,0,-12,-8,-22);
+          }
+        }
+      }
+      oval(0,0,kind==='wolf'?9.5:5.5,kind==='wolf'?9.5:5.4,a);
+    });
   }
-  // Measure the painted silhouette once so transparent padding and wing shapes
-  // do not make different species look unintentionally tiny.
+  arm(-1);
+
+  // Head & Species Features
+  at(0,-7,0,()=>{
+    if(kind==='armor'||isBoss)line(ink,7,0,-14,2,-24,6,-26);
+    if(kind==='wolf'||isMini||isBoss){
+      for(let z of [-1,1])poly(ivory,13*z,-9,27*z,-23,24*z,-4,14*z,2);
+    }
+    if(kind==='skeleton'||kind==='ghost'){
+      poly(a,-17,-7,-5,-20,-2,-27,4,-23,7,-17,18,-6);
+    }
+    if(kind==='dragon'){
+      poly(a,-16,6,-30,-7,-28,-23,-20,-15,-7,-14);
+    }
+    oval(0,0,kind==='armor'?25:23,kind==='medusa'?22:19,a);
+    // Signature lower-right crescent face shadow
+    c.beginPath();c.moveTo(-21,4);c.quadraticCurveTo(2,22,22,-2);c.quadraticCurveTo(19,19,0,18);c.quadraticCurveTo(-16,17,-21,4);draw('#480a382b',0);
+
+    if(kind==='armor'){
+      for(let z of [-1,1]){c.beginPath();c.moveTo(z*8,-17);c.quadraticCurveTo(z*18,-10,z*17,3);c.strokeStyle='#b85614';c.lineWidth=3;c.stroke();}
+    }
+    if(kind==='medusa'){
+      for(let z of [-1,0,1])at(0,-20,z*1.25,()=>{c.scale(.85,z?.98:.68);leaf(0,0,0,z?'#62bf56':'#3d8c40')});
+      poly(ink,-19,8,2,12,19,8,9,18,-8,17);
+    }
+    if(kind==='flower'){
+      for(let x of [-16,-5,8,18])oval(x,-13+Math.abs(x)*.24,10,9,'#e0569b',2.4);
+    }
+    if(kind==='zombie'||kind==='witch'){
+      c.beginPath();c.moveTo(-26,-6);c.bezierCurveTo(-23,-37,19,-40,26,-6);c.quadraticCurveTo(0,0,-26,-6);
+      draw(kind==='zombie'?'#cc3861':'#3a2657');
+      oval(-8,-16,6,5,ivory,0);oval(10,-12,4,4,ivory,0);
+    }
+    if(kind==='dragon'){
+      poly('#773060',-24,-10,-10,-31,3,-29,15,-14,23,-8);
+      line(ink,5,-25,-10,22,-8);line(gold,4,-17,-16,13,-15);
+    }
+    if(kind==='wolf'||isMini||isBoss){
+      poly(isBoss?gold:'#d94465',-16,-14,-19,-26,-7,-22,0,-32,8,-22,19,-26,16,-14);
+    }
+    if(isBoss){
+      poly(gold,-20,-13,-24,-29,-10,-21,0,-37,10,-21,24,-29,20,-13);
+      poly('#ff3366',0,-28,5,-20,0,-14,-5,-20);
+      poly(ivory,-14,9,-7,10,-10,16);poly(ivory,14,9,7,10,10,16);
+    }
+    if(kind!=='flower')oval(-14,-7,3.3,2,'#ffffff70',0);
+
+    // Fierce glowing yellow eyes & slanted brows
+    for(let z of [-1,1]){
+      const x=2+z*8,y=2;
+      oval(x,y,3.5,5.8,kind==='reaper'?'#ff3b5c':'#fcec62',2.2);
+      line(ink,3.2,x-z*4,y-4,x+z*5,y-8);
+    }
+    if(kind!=='medusa')line(ink,1.9,-1,9,2,7,5,9);
+  });
+  arm(1);
+
   const pixels=c.getImageData(0,0,sprite.width,sprite.height).data;
   let left=sprite.width,top=sprite.height,right=0,bottom=0;
   for(let y=0;y<sprite.height;y++)for(let x=0;x<sprite.width;x++){
@@ -401,7 +510,7 @@ function creatureSprite(e){
 }
 function creatureVisualSize(e,art){
   const playerHeight=player.r*PLAYER_VISUAL_SCALE*PLAYER_IMG_H/PLAYER_IMG_W;
-  const size=playerHeight*(e.isBoss?(e.bossTier==='mini'?2:3):e.isElite?1.45:1);
+  const size=playerHeight*(e.isBoss?(e.bossTier==='mini'?2.1:3.0):e.isElite?1.5:1.08);
   const scale=size/Math.max(art.width,art.height);
   return {width:art.width*scale,height:art.height*scale};
 }
@@ -410,17 +519,31 @@ function drawCreature(e){
   const art=creatureSprite(e),size=creatureVisualSize(e,art);
   ctx.save();ctx.translate(e.x,e.y);
   const phase=shockRingTime*7+(e.breathOffset||0),halfWidth=size.width/2,feet=size.height*.44;
-  ctx.fillStyle='#07131c60';ctx.beginPath();ctx.ellipse(0,feet,halfWidth*.9,Math.max(3,size.height*.12),0,0,Math.PI*2);ctx.fill();
-  if(e.isElite||e.isBoss){ctx.strokeStyle=(e.glowColor||e.color)+'66';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,feet,halfWidth*1.15,size.height*.2,0,0,Math.PI*2);ctx.stroke();}
-  ctx.save();ctx.translate(0,Math.sin(phase)*1.1);ctx.rotate(Math.sin(phase)*.055);
+  ctx.fillStyle='#07131c55';ctx.beginPath();ctx.ellipse(0,feet,halfWidth*.85,Math.max(3,size.height*.12),0,0,Math.PI*2);ctx.fill();
+  if(e.isElite||e.isBoss){
+    ctx.strokeStyle=e.isBoss?'#ffbb3288':'#b679fd88';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,feet,halfWidth*1.12,size.height*.2,0,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.save();
+  ctx.translate(0,-Math.abs(Math.sin(phase))*1.6);
+  ctx.rotate(Math.sin(phase)*.05);
+  if(player.x<e.x)ctx.scale(-1,1);
   if(e.flashTimer>0){ctx.scale(1.12,.88);ctx.filter='brightness(1.9)';}
-  ctx.drawImage(art.image,art.x,art.y,art.width,art.height,-halfWidth,-size.height/2,size.width,size.height);ctx.restore();
+  ctx.drawImage(art.image,art.x,art.y,art.width,art.height,-halfWidth,-size.height/2,size.width,size.height);
+  ctx.restore();
   const barY=-size.height/2-9;
   if(e.hp<e.maxHp||e.isBoss||e.isElite){
-    const width=Math.max(24,size.width),pct=clamp(e.hp/e.maxHp,0,1);ctx.fillStyle='#0c1422';ctx.fillRect(-width/2,barY,width,e.isBoss?5:3);
-    ctx.fillStyle=e.isBoss?'#efa0b3':e.isElite?'#d6b7ec':'#b0d6b0';ctx.fillRect(-width/2,barY,width*pct,e.isBoss?4:2);
+    const width=Math.max(26,size.width*.95),bh=e.isBoss?5:3.5,pct=clamp(e.hp/e.maxHp,0,1);
+    ctx.fillStyle='#181c24';ctx.fillRect(-width/2,barY,width,bh);
+    ctx.fillStyle=e.isBoss?'#ff4757':e.isElite?'#ffa502':'#ff6b6b';ctx.fillRect(-width/2,barY,width*pct,bh);
+    ctx.strokeStyle='#14171f';ctx.lineWidth=1.2;ctx.strokeRect(-width/2,barY,width,bh);
   }
-  if(e.isElite||e.isBoss){ctx.font='8px sans-serif';ctx.textAlign='center';ctx.fillStyle=e.glowColor||'#edc3c8';ctx.fillText(e.isBoss?(e.isReaper?'终末死神':e.chapterBoss?e.name:'荒野领主'):e.name,0,barY-5);}
+  if(e.isElite||e.isBoss){
+    ctx.font='bold 9px sans-serif';ctx.textAlign='center';
+    const label=e.isBoss?(e.isReaper?'终末死神':e.chapterBoss?e.name:'黑棘榴莲王'):e.name;
+    ctx.strokeStyle='#14171f';ctx.lineWidth=2.5;ctx.strokeText(label,0,barY-4);
+    ctx.fillStyle='#ffe46b';ctx.fillText(label,0,barY-4);
+  }
   ctx.restore();
 }
 function drawPlayerGround(){

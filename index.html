@@ -453,50 +453,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 #hpBar{ display:none; }
 #hpLabel{ display:none; }
 
-/* ── 武器&被动栏 — 底部固定，每行6格 ── */
-/* 武器&被动UI — 经验条正下方，左对齐 */
-#weaponBar{
-  position:absolute;
-  /* 经验条 top=max(76px,...)+4px高 = 约80px，再留2px间距 */
-  top:max(82px, calc(env(safe-area-inset-top) + 46px));
-  left:6px;
-  display:flex;flex-direction:column;gap:2px;
-  pointer-events:none;
-  z-index:3;
-}
-.wbar-row{
-  display:flex;gap:2px;justify-content:flex-start;
-}
-.wbar-row-label{
-  font-size:6px;color:rgba(255,255,255,0.30);
-  text-align:left;letter-spacing:.5px;margin-bottom:1px;
-}
-.weapon-slot{
-  width:36px;height:34px;
-  background:rgba(0,0,0,.65);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:6px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:14px;position:relative;
-  flex-shrink:0;
-}
-.weapon-slot.w-evolved{
-  border-color:#f9ca24;
-  box-shadow:0 0 5px #f9ca2444;
-}
-.weapon-slot.p-slot{
-  background:rgba(0,0,20,.60);
-  border-color:rgba(162,155,254,.22);
-  font-size:12px;
-}
-.weapon-lvl{
-  position:absolute;bottom:1px;right:2px;
-  font-size:6px;color:#f9ca24;font-weight:bold;line-height:1;
-}
-.weapon-slot span{
-  display:none; /* 只显示图标和等级 */
-}
-.weapon-slot img{width:19px;height:19px;object-fit:contain;margin-bottom:6px;}
 
 /* Virtual joystick area — 全屏底层，永远在最下面接收触摸 */
 #joystickArea{
@@ -724,9 +680,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 }
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
-<link rel="stylesheet" href="polish.css?v=pixel-6">
-<link rel="stylesheet" href="loadout.css?v=pixel-6">
-<link rel="stylesheet" href="smithy.css?v=pixel-6">
+<link rel="stylesheet" href="polish.css?v=star-4">
+<link rel="stylesheet" href="loadout.css?v=star-4">
+<link rel="stylesheet" href="smithy.css?v=star-4">
+<link rel="stylesheet" href="pixelui.css?v=star-4">
 </head>
 <body>
 <div id="app">
@@ -782,7 +739,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <!-- 左上角菜单按钮 -->
         <button class="lobby-menu-btn" onclick="showToast('当前最高击败：'+save.totalKills+' · 点击中央浮岛可切换章节')" aria-label="菜单">
           <span></span><span></span><span></span>
-          <i class="red-bang">!</i>
         </button>
 
         <!-- 顶部章节标题与最高生存时间 -->
@@ -795,7 +751,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <div class="lobby-side-col left-col">
           <button class="side-ico-btn" onclick="switchTab('shop')">
             <i data-px="gift" data-size="42"></i>
-            <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn" onclick="switchTab('shop')">
             <i data-px="ticket" data-size="42"></i>
@@ -805,7 +760,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           </button>
           <button class="side-ico-btn" onclick="switchTab('shop')">
             <i data-px="cart" data-size="42"></i>
-            <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn piggy-btn" onclick="claimPiggyBank()">
             <span class="piggy-tag"><i data-px="shard" data-size="12"></i>2400</span>
@@ -815,19 +769,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
         <!-- 右侧悬浮功能栏 -->
         <div class="lobby-side-col right-col">
-          <button class="side-ico-btn labeled" onclick="showToast('每日任务进行中：击败怪物可获得碎片与图纸')">
+          <button class="side-ico-btn labeled" onclick="openTasks()">
             <i data-px="tasks" data-size="40"></i>
             <span>任务中心</span>
-            <i class="red-bang">!</i>
-          </button>
-          <button class="side-ico-btn labeled" onclick="showToast('公会驻地已开启')">
-            <i data-px="castle" data-size="40"></i>
-            <span>公会</span>
-          </button>
-          <button class="side-ico-btn labeled" onclick="showToast('好友支援在线')">
-            <i data-px="friends" data-size="40"></i>
-            <span>我的好友</span>
-            <i class="red-bang">!</i>
+            <i class="red-bang" id="taskBadge" hidden>!</i>
           </button>
           <button class="side-ico-btn labeled" onclick="switchTab('character')">
             <i data-px="backpack" data-size="40"></i>
@@ -836,7 +781,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <button class="side-ico-btn labeled" onclick="switchTab('dungeon')">
             <i data-px="event" data-size="40"></i>
             <span>活动中心</span>
-            <i class="red-bang">!</i>
           </button>
         </div>
 
@@ -860,7 +804,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <button class="mid-act-btn" onclick="claimPatrolReward()">
             <div class="mid-act-ico">
               <i data-px="compass" data-size="46"></i>
-              <i class="red-bang">!</i>
+              <i class="red-bang" id="patrolBadge" hidden>!</i>
             </div>
             <span>巡逻</span>
           </button>
@@ -884,7 +828,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
           <button class="bot-side-btn right-trap" onclick="switchTab('dungeon')">
             <i data-px="map" data-size="44"></i>
             <span>每日活动</span>
-            <i class="red-bang">!</i>
           </button>
         </div>
 
@@ -917,8 +860,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <!-- 角色 -->
     <div class="tab-page" id="tab-character">
       <div class="char-layout">
-        <div class="loadout-heading"><div><span>YOUR SURVIVOR</span><h2>角色装备</h2></div><div class="loadout-count" id="equippedCount">0 / 6</div></div>
         <div class="char-mannequin">
+          <canvas class="page-scene" data-scene="armory" width="780" height="660" aria-hidden="true"></canvas>
+          <div class="loadout-count" id="equippedCount">0 / 6</div>
           <div class="mannequin-grid">
             <div class="equipment-column" id="equipmentLeft">
               <button class="equip-slot" id="slot-weapon" onclick="openEquipSlot('weapon')" aria-label="武器装备位"></button>
@@ -954,6 +898,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
     <!-- 特工强化 -->
     <div class="tab-page" id="tab-agent">
+      <canvas class="page-scene" data-scene="forge" width="780" height="330" aria-hidden="true"></canvas>
+      <h2 class="page-title">铁匠铺</h2>
+      <div class="wallet"><span><i data-px="shard" data-size="20"></i><b data-wallet="fragments">0</b></span></div>
       <div class="agent-hero">
         <div class="agent-avatar"><i data-hero="bust" data-size="58"></i></div>
         <div class="agent-meta">
@@ -967,23 +914,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
     <!-- 副本 -->
     <div class="tab-page" id="tab-dungeon">
-      <div class="loadout-heading"><div><span>EXPEDITIONS</span><h2>副本挑战</h2></div><span class="dungeon-badge">可重复挑战</span></div>
+      <canvas class="page-scene" data-scene="portal" width="780" height="480" aria-hidden="true"></canvas>
+      <h2 class="page-title">月蚀遗迹</h2>
       <section class="dungeon-card">
-        <div class="dungeon-art" aria-hidden="true"><div class="portal-rings"></div><div class="portal-door"><span><i data-px="spark" data-size="72"></i></span></div><div class="portal-ground"></div><i class="portal-star star-one"><i data-px="spark" data-size="18"></i></i><i class="portal-star star-two"><i data-px="spark" data-size="18"></i></i><span class="portal-label">THE ECLIPSE VAULT</span></div>
-        <div class="dungeon-copy"><div class="dungeon-kicker">01 / 装备试炼</div><h3>月蚀遗迹</h3><p>穿过星门，击败遗迹守卫，带回属于你的宝藏。</p>
+        <div class="dungeon-copy"><p>穿过星门，击败遗迹守卫，带回属于你的宝藏。</p>
           <div class="dungeon-facts"><span><b>5</b>挑战波次</span><span><b>2</b>守关 Boss</span><span><b>免费</b>不限次数</span></div>
+          <div class="dungeon-foes"><div><img data-boss="warden" alt="">遗迹守卫</div><div><img data-boss="watcher" alt="">遗迹守望者</div></div>
           <div class="dungeon-rewards"><span>通关额外奖励</span><strong><i data-px="shard" data-size="16"></i> 60 碎片</strong><strong><i data-px="coin" data-size="16"></i> 200 金币</strong><strong class="rare-reward">稀有装备 × 1</strong><strong class="rare-reward">六类图纸各 × 2</strong></div>
           <button class="btn-go" id="btnDungeon" onclick="startMission('dungeon')">进入副本</button>
           <p class="dungeon-record">已提取通关奖励 <b id="dungeonClearCount">0</b> 次</p>
         </div>
       </section>
-      <div class="dungeon-note"><span>挑战情报</span><p>第 3 波出现小 Boss，第 5 波出现最终 Boss。击败最终 Boss 后，在结算页提取装备与碎片。</p></div>
+      <div class="dungeon-note"><span>挑战情报</span><p>第 3 波出现小 Boss，第 5 波出现最终 Boss。击败最终 Boss 并打开宝箱后，在结算页提取装备与碎片。</p></div>
     </div>
 
     <!-- 商店 -->
     <div class="tab-page" id="tab-shop">
-      <div class="sec-title" style="margin-bottom:8px;">永久强化商店</div>
-      <p style="color:#555;font-size:11px;margin-bottom:12px;">购买后永久生效</p>
+      <canvas class="page-scene" data-scene="shop" width="780" height="330" aria-hidden="true"></canvas>
+      <h2 class="page-title">旅行商人</h2>
+      <div class="wallet"><span><i data-px="shard" data-size="20"></i><b data-wallet="fragments">0</b></span></div>
+      <p class="page-note">一次购买，永久生效</p>
       <div class="shop-list" id="shopGrid"></div>
     </div>
   </div>
@@ -991,45 +941,39 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   <div id="equipModal" role="dialog" aria-modal="true" aria-label="装备详情"><div class="modal-card" id="equipModalCard"></div></div>
   <div id="synthesisModal" role="dialog" aria-modal="true" aria-labelledby="synthesisTitle" hidden><div class="modal-card synthesis-card" id="synthesisCard"></div></div>
 
+  <div id="taskModal" role="dialog" aria-modal="true" aria-label="每日任务" hidden><div class="modal-card"><h2>每日任务</h2><p class="page-note">每天零点刷新</p><div id="taskList"></div><button class="btn-close-modal" onclick="closeTasks()">关闭</button></div></div>
+
   <!-- Bottom Nav -->
   <div id="bottomNav">
-    <button class="nav-btn locked" onclick="switchTab('shop')" id="nav-shop" aria-label="商店（未开放）">
+    <button class="nav-btn" onclick="switchTab('shop')" id="nav-shop" aria-label="商店">
       <span class="nav-icon">
         <i data-px="stall" data-size="42"></i>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <i data-px="lock" data-size="20"></i>
-      </span>
+      <span class="nav-txt">商店</span>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('character')" id="nav-character" aria-label="装备（未开放）">
+    <button class="nav-btn" onclick="switchTab('character')" id="nav-character" aria-label="装备">
       <span class="nav-icon">
         <i data-px="helmet" data-size="42"></i>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <i data-px="lock" data-size="20"></i>
-      </span>
+      <span class="nav-txt">装备</span>
     </button>
     <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission" aria-label="战斗">
       <span class="nav-icon nav-battle-emblem">
         <i data-px="battle" data-size="52"></i>
       </span>
-      <span class="nav-battle-txt">战斗</span>
+      <span class="nav-txt">战斗</span>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('agent')" id="nav-agent" aria-label="强化（未开放）">
+    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent" aria-label="强化">
       <span class="nav-icon">
         <i data-px="anvil" data-size="42"></i>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <i data-px="lock" data-size="20"></i>
-      </span>
+      <span class="nav-txt">强化</span>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战（未开放）">
+    <button class="nav-btn" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="副本">
       <span class="nav-icon">
         <i data-px="portal" data-size="42"></i>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <i data-px="lock" data-size="20"></i>
-      </span>
+      <span class="nav-txt">副本</span>
     </button>
   </div>
 </div>
@@ -1092,8 +1036,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <span id="killVal">0</span>
     </div>
 
-    <!-- Weapon bar -->
-    <div id="weaponBar"></div>
+    <!-- 可进化提示 -->
+    <div id="evoToast" role="status"></div>
     <!-- Joystick -->
     <div id="joystickArea">
       <div id="joystickBase"><div id="joystickKnob"></div></div>
@@ -1148,20 +1092,34 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <div id="luXpBar"></div>
       </div>
     </div>
+    <!-- 老虎机点击区域 -->
+    <button id="slotTouch" hidden aria-label="拉动老虎机或继续" onpointerdown="event.stopPropagation();SlotMachine.tap()"></button>
     <!-- Pause overlay -->
     <div class="g-overlay" id="pauseScreen">
-      <div class="pause-title">暂停</div>
-      <div class="pause-subtitle">游戏已暂停</div>
-      <div class="pause-stats">
-        <div class="pause-stat">当前波次 <span id="pauseWave">1 / 50</span></div>
-        <div class="pause-stat">击杀数   <span id="pauseKills">0</span></div>
-        <div class="pause-stat">玩家等级 <span id="pauseLevel">1</span></div>
-        <div class="pause-stat">已用时间 <span id="pauseTimer">-</span></div>
+      <div class="pause-card">
+        <h2 class="page-title">暂停</h2>
+        <div class="pause-stats">
+          <div class="pause-stat">波次 <span id="pauseWave">1 / 50</span></div>
+          <div class="pause-stat">击败 <span id="pauseKills">0</span></div>
+          <div class="pause-stat">等级 <span id="pauseLevel">1</span></div>
+          <div class="pause-stat">时间 <span id="pauseTimer">-</span></div>
+        </div>
+        <h3>本局技能</h3>
+        <div class="pause-skills" id="pauseSkills"></div>
+        <button class="px-btn violet wide" onclick="Evolutions.openCodex()"><i data-px="spark" data-size="22"></i> 进化图鉴</button>
+        <div class="comfort-settings"><button class="px-btn grey" id="soundToggle" onclick="toggleSound()" aria-pressed="true">声音 开</button><button class="px-btn grey" id="motionToggle" onclick="toggleMotion()" aria-pressed="true">震动 开</button></div>
+        <button class="px-btn green wide" onclick="togglePause()">继续行动</button>
+        <button class="px-btn grey wide" onclick="abandonAndReturn()">返回基地</button>
+        <p class="pause-controls">拖动移动 · 另一只手点击冲刺<br>电脑：WASD 移动 · 空格冲刺 · Esc 暂停</p>
       </div>
-      <div class="comfort-settings"><button id="soundToggle" onclick="toggleSound()" aria-pressed="true">声音 开</button><button id="motionToggle" onclick="toggleMotion()" aria-pressed="true">震动 开</button></div>
-      <p class="pause-controls">WASD / 方向键移动 · 空格冲刺 · Esc 暂停<br>手机：拖动移动，另一只手点击冲刺</p>
-      <button class="g-btn" onclick="togglePause()">继续行动</button>
-      <button class="g-btn secondary" style="margin-top:6px;" onclick="abandonAndReturn()">返回基地</button>
+      <div id="codexPanel" role="dialog" aria-label="进化图鉴" hidden>
+        <div class="codex-card">
+          <h2 class="page-title">进化图鉴</h2>
+          <p class="page-note">武器满 6 星并拥有对应被动，下次升级或开宝箱时进化</p>
+          <div id="codexList"></div>
+          <button class="px-btn grey wide" onclick="Evolutions.closeCodex()">返回</button>
+        </div>
+      </div>
     </div>
     <!-- Results overlay -->
     <div class="g-overlay" id="resultsScreen" style="display:none;">
@@ -1178,13 +1136,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="pixelicons.js?v=pixel-6"></script>
-<script src="pixelactors.js?v=pixel-6"></script>
-<script src="polish.js?v=pixel-6"></script>
-<script src="loadout.js?v=pixel-6"></script>
-<script src="smithy.js?v=pixel-6"></script>
-<script src="pixelfx.js?v=pixel-6"></script>
-<script src="bossskills.js?v=pixel-6"></script>
+<script src="pixelicons.js?v=star-4"></script>
+<script src="pixelactors.js?v=star-4"></script>
+<script src="polish.js?v=star-4"></script>
+<script src="loadout.js?v=star-4"></script>
+<script src="smithy.js?v=star-4"></script>
+<script src="pixelfx.js?v=star-4"></script>
+<script src="pixelscenes.js?v=star-4"></script>
+<script src="tasks.js?v=star-4"></script>
+<script src="evolution.js?v=star-4"></script>
+<script src="slots.js?v=star-4"></script>
+<script src="bossskills.js?v=star-4"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1336,7 +1298,7 @@ function agentLevel(){ let t=0; for(const k in save.agentStats) t+=save.agentSta
 function agentStars(){ const s=Math.min(5,Math.floor(agentLevel()/4)+1); return Array.from({length:5},(_,i)=>PixelIcons.html(i<s?'star':'staroff',20)).join(''); }
 
 const SHOP_ITEMS = [
-  {id:'startPistolLv2',icon:'pistol',name:'手枪初始Lv2', desc:'每局手枪初始已是2级', cost:80},
+  {id:'startPistolLv2',icon:'wand',name:'魔杖精通', desc:'每局初始魔杖直接为 2 星', cost:80},
   {id:'extraHp50',     icon:'heartplus',name:'紧急医疗包',  desc:'每局初始+50 HP',    cost:60},
   {id:'startWithGem',  icon:'magnet',name:'初始磁场',    desc:'初始吸取范围+80',    cost:50},
   {id:'bossDropMore',  icon:'gem',name:'精英战利品',  desc:'BOSS掉落碎片×2',    cost:120},
@@ -1346,15 +1308,13 @@ const SHOP_ITEMS = [
 
 // ── Lobby UI ──
 function switchTab(tab){
-  if(tab!=='mission'){
-    showToast('该功能暂未开放');
-    return;
-  }
   document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
+  const page=document.getElementById('tab-'+tab);
+  page.classList.add('active');page.scrollTop=0;
   document.getElementById('nav-'+tab).classList.add('active');
-  renderMissionTab();
+  ({mission:renderMissionTab,shop:renderShopTab,character:renderCharacterTab,agent:renderAgentTab,dungeon:renderDungeonTab})[tab]();
+  PixelScenes.animate();
 }
 
 // ── 角色/装备 Tab ──
@@ -1532,6 +1492,8 @@ function renderLobby(){
   document.getElementById('agentLevel').textContent  = agentLevel();
   const lvEl = document.getElementById('lobbyLvNum');
   if(lvEl) lvEl.textContent = Math.max(10, agentLevel());
+  document.querySelectorAll('[data-wallet]').forEach(el=>{ el.textContent=save[el.dataset.wallet]; });
+  updateLobbyBadges();
   renderMissionTab();
   renderDungeonTab();
 }
@@ -1644,18 +1606,16 @@ function renderAgentTab(){
       :k==='regen'?`${b[k]} HP/s`
       :k==='pickupRange'?`+${b[k]} 吸取`
       :`+${b[k]} HP`;
+    const pips=Array.from({length:st.max},(_,i)=>`<i class="${i<st.level?'on':''}"></i>`).join('');
     rows.innerHTML+=`
       <div class="stat-card">
-        <div class="stat-ico">${PixelIcons.html(def.icon,32)}</div>
+        <div class="stat-ico">${PixelIcons.html(def.icon,34)}</div>
         <div class="stat-body">
-          <div class="stat-lbl">${def.name} <span style="color:#444">Lv${st.level}/${st.max}</span></div>
-          <div class="stat-val">${bonusTxt}</div>
-          <div class="stat-bonus">${def.desc}</div>
+          <div class="stat-lbl">${def.name}</div>
+          <div class="stat-val">当前 ${bonusTxt} · 每级 ${def.desc.replace(' / 级','')}</div>
+          <div class="stat-pips" aria-label="等级 ${st.level} / ${st.max}">${pips}</div>
         </div>
-        <div>
-          <button class="btn-upg" ${maxed||!canAfford?'disabled':''} onclick="upgradeAgentStat('${k}')">${maxed?'满':'升级'}</button>
-          ${!maxed?`<div class="upg-cost">${PixelIcons.html('shard',14)}${cost}</div>`:''}
-        </div>
+        <button class="btn-upg" ${maxed||!canAfford?'disabled':''} onclick="upgradeAgentStat('${k}')">${maxed?'满级':`升级<small>${PixelIcons.html('shard',14)}${cost}</small>`}</button>
       </div>`;
   }
 }
@@ -1671,12 +1631,9 @@ function renderShopTab(){
   SHOP_ITEMS.forEach(item=>{
     const owned=save.shopPurchased[item.id], can=save.fragments>=item.cost;
     grid.innerHTML+=`<div class="shop-card">
-      <div class="shop-ico">${PixelIcons.html(item.icon,40)}</div>
+      <div class="shop-ico">${PixelIcons.html(item.icon,48)}</div>
       <div class="shop-body"><div class="shop-nm">${item.name}</div><div class="shop-desc">${item.desc}</div></div>
-      <div style="text-align:center;flex-shrink:0;">
-        <button class="btn-buy" ${owned||!can?'disabled':''} onclick="buyItem('${item.id}')">${owned?PixelIcons.html('check',18):PixelIcons.html('shard',16)+item.cost}</button>
-        ${owned?'<div class="shop-owned">已激活</div>':''}
-      </div>
+      ${owned?`<div class="shop-owned">${PixelIcons.html('check',20)}已拥有</div>`:`<button class="btn-buy" ${can?'':'disabled'} onclick="buyItem('${item.id}')">${PixelIcons.html('shard',18)}${item.cost}</button>`}
     </div>`;
   });
 }
@@ -1770,7 +1727,7 @@ const player={
   hp:100, maxHp:100, speed:85,
   xp:0, xpNext:6, level:1,
   invincible:0, weapons:[], facing:0,
-  dmgMult:1, speedMult:1, hpRegen:0, pickupRange:40, armorPct:0, extraShot:0,
+  dmgMult:1, speedMult:1, hpRegen:0, pickupRange:40, armorPct:0,
 };
 
 // ── Joystick state ──
@@ -1795,7 +1752,7 @@ const WEAPON_DEFS={
 
   // 魔杖：CD=1.2s，伤害10，1发，穿透1人，体积1.0
   wand:      {id:'wand',      name:'魔杖',      icon:'wand',type:'bullet',
-              cd:1.2,  fireRate:1/1.2,  damage:10, range:320, count:1,
+              cd:1.2,  fireRate:1/1.2,  damage:14, range:320, count:1,
               bulletColor:'#a29bfe',bulletR:5, spread:.04, bulletSpeed:420,
               pierce:1, duration:3.0,
               desc:'自动发射魔法弹，瞄准最近敌人',
@@ -1812,31 +1769,31 @@ const WEAPON_DEFS={
   // 斧头：CD=2.0s，伤害40，1把，穿透无限，抛物线落下
   axe:       {id:'axe',       name:'斧头',      icon:'axe',type:'axe',
               cd:2.0,  fireRate:1/2.0,  damage:40, range:420, count:1,
-              bulletColor:'#636e72',bulletR:12, pierce:-1,
-              desc:'向上抛出，抛物线落下，高伤害但攻速慢',
+              bulletColor:'#636e72',bulletR:12, pierce:3,
+              desc:'向上抛出，抛物线落下，最多命中 3 个敌人',
               evolveWith:'candelabrador', evolveTo:'deathspiral'},
 
   // 十字架：CD=2.0s，伤害25，1把，穿透1，折返出屏
   cross:     {id:'cross',     name:'十字架',    icon:'cross',type:'boomerang',
-              cd:2.0,  fireRate:1/2.0,  damage:25, range:300, count:1,
-              bulletColor:'#fdcb6e',bulletR:9, bulletSpeed:340,
+              cd:2.0,  fireRate:1/2.0,  damage:32, range:300, count:1,
+              bulletColor:'#fdcb6e',bulletR:12, bulletSpeed:340,
               pierce:1, duration:99,
-              desc:'扔向最近敌人，飞到一定距离后折返，去回均伤',
+              desc:'扔向最近敌人，穿透路上所有敌人，折返时再次造成伤害',
               evolveWith:'clover', evolveTo:'heavensword'},
 
   // 国王圣经：CD=3.0s，伤害15，1本，穿透无限，持续3.0s
   bible:     {id:'bible',     name:'国王圣经',  icon:'bible',type:'orbit',
               cd:3.0,  fireRate:0,      damage:15, range:58,  count:1,
               bulletColor:'#f9ca24',bulletR:15, pierce:-1, duration:3.0,
-              desc:'圣经在玩家周围旋转，形成防御圈，带微弱击退',
+              desc:'圣经常驻环绕玩家，形成贴身防御圈',
               evolveWith:'spellbinder', evolveTo:'unholyvespers'},
 
   // 火焰魔杖：CD=4.5s，伤害40，1发，穿透1，持续5.0s
   firewand:  {id:'firewand',  name:'火焰魔杖',  icon:'firewand',type:'bullet',
-              cd:4.5,  fireRate:1/4.5,  damage:40, range:380, count:1,
+              cd:3.0,  fireRate:1/3.0,  damage:40, range:380, count:1,
               bulletColor:'#e17055',bulletR:14, spread:.32, bulletSpeed:270,
               pierce:1, duration:5.0,
-              desc:'随机向屏幕内敌人发射高伤害火球，体积大',
+              desc:'向随机敌人发射火球，命中后爆炸，波及周围敌人',
               evolveWith:'spinach', evolveTo:'hellfire'},
 
   // 大蒜：CD=1.0s（判定），伤害5，1圈，穿透无限，永久持续
@@ -1855,17 +1812,17 @@ const WEAPON_DEFS={
 
   // 符文追踪器：CD=3.0s，伤害15，1箭，穿透无限，碰边缘反弹
   runetracer:{id:'runetracer',name:'符文追踪器',icon:'runetracer',type:'bullet',
-              cd:3.0,  fireRate:1/3.0,  damage:15, range:99999,count:1,
+              cd:3.0,  fireRate:1/3.0,  damage:30, range:99999,count:1,
               bulletColor:'#a29bfe',bulletR:7, spread:.02, bulletSpeed:400,
               pierce:999, duration:5.0,
-              desc:'穿透全屏，碰到边缘反弹，伤害不衰减',
-              evolveWith:'duplicator', evolveTo:'thunderloop'},
+              desc:'穿透全屏，碰到边缘反弹 5 次，同屏最多 6 颗',
+              evolveWith:'armor', evolveTo:'nofuture'},
 
   // 闪电戒指：CD=4.5s，伤害15，2雷，范围判定，瞬发0.2s
   lightning: {id:'lightning', name:'闪电戒指',  icon:'lightning',type:'lightning',
-              cd:4.5,  fireRate:1/4.5,  damage:15, range:320, count:2,
+              cd:3.0,  fireRate:1/3.0,  damage:36, range:320, count:2,
               bulletColor:'#ffeaa7',bulletR:0, pierce:-1, duration:0.2,
-              desc:'随机召唤2道闪电劈向屏幕内的敌人',
+              desc:'召唤 2 道闪电劈向随机敌人，并电击目标周围',
               evolveWith:'duplicator', evolveTo:'thunderloop'},
 
   // 法老之歌：CD=3.5s，伤害20，1柱，全穿透
@@ -1878,19 +1835,32 @@ const WEAPON_DEFS={
   // 和平鸽：CD=3.0s，伤害15，4发，穿透无限，轰炸持续4.0s
   // 轰炸圈在玩家周围旋转，圈内持续砸下导弹
   peachone:  {id:'peachone',  name:'和平鸽',    icon:'peachone',type:'bird',
-              cd:3.0,  fireRate:0,      damage:15, range:160, count:4,
-              bulletColor:'#fdcb6e',bulletR:14, pierce:-1, duration:4.0,
+              cd:3.0,  fireRate:0,      damage:22, range:160, count:4,
+              bulletColor:'#fdcb6e',bulletR:22, pierce:-1, duration:4.0,
               bombInterval:0.18, // 每发导弹间隔
               desc:'在旋转轰炸圈内持续砸下导弹，穿透无限',
               evolveWith:'ebonywings', evolveTo:'vandalier'},
   // 乌鸦：与和平鸽数值相同，反向旋转
   ebonywings:{id:'ebonywings',name:'乌鸦',      icon:'ebonywings',type:'bird',
-              cd:3.0,  fireRate:0,      damage:15, range:160, count:4,
-              bulletColor:'#a29bfe',bulletR:14, pierce:-1, duration:4.0,
+              cd:3.0,  fireRate:0,      damage:22, range:160, count:4,
+              bulletColor:'#a29bfe',bulletR:22, pierce:-1, duration:4.0,
               bombInterval:0.18,
               desc:'在旋转轰炸圈内持续砸下导弹，反向旋转',
               evolveWith:'peachone', evolveTo:'vandalier'},
 };
+// 界面显示用：进化后的武器使用超武的名称与图标
+function weaponInfo(w){
+  const recipe=EVOLVE_RECIPES[w.evolvedInto];
+  return recipe?{name:recipe.name,icon:recipe.icon}:WEAPON_DEFS[w.defId];
+}
+// 升级卡上显示的下一星提升
+function growthText(id,level){
+  const g=WEAPON_LEVEL_GROWTH[id]?.[level]; if(!g) return '';
+  const pct=v=>'+'+Math.round(v*100)+'%', unit=id==='garlic'?'击退':'宽度';
+  return [g.bonusCount&&'数量 +'+g.bonusCount, g.bonusDmg&&'伤害 +'+g.bonusDmg, g.bonusRate&&'攻击加快', g.bonusArea&&'范围 '+pct(g.bonusArea),
+    g.bonusSpeed&&'速度 '+pct(g.bonusSpeed), g.bonusPierce&&'穿透 +'+g.bonusPierce, g.bonusRange&&'射程 +'+g.bonusRange, g.bonusR&&unit+'提升', g.bonusDur&&'持续 +'+g.bonusDur+' 秒']
+    .filter(Boolean).join('<br>');
+}
 function createWeapon(id){
   const def=WEAPON_DEFS[id]||{};
   return{defId:id,level:1,cooldown:0,
@@ -1908,149 +1878,106 @@ function createWeapon(id){
 }
 
 // ════════════════════════════════════════════════════════════
-//  武器升级成长表（精确对齐原版属性轮动机制）
-//  每把武器 2~8 级各自精准强化 1~2 个维度
+//  武器升级成长表：2~6 星各自强化 1~3 个维度
 // ════════════════════════════════════════════════════════════
 const WEAPON_LEVEL_GROWTH = {
-  // 鞭子：数量与范围轮动，伤害线性+5/级
-  // 2:+Amount 3:+5dmg+10%Area 4:+5dmg 5:+5dmg+10%Area 6:+5dmg 7:+5dmg+10%Area 8:+5dmg
   whip:{
-    2:{bonusCount:1},
+    2:{bonusDmg:5,  bonusArea:0.10},
     3:{bonusDmg:5,  bonusArea:0.10},
-    4:{bonusDmg:5},
-    5:{bonusDmg:5,  bonusArea:0.10},
-    6:{bonusDmg:5},
-    7:{bonusDmg:5,  bonusArea:0.10},
-    8:{bonusDmg:5},
+    4:{bonusDmg:10, bonusArea:0.10},
+    5:{bonusDmg:5},
+    6:{bonusDmg:10, bonusArea:0.10},
   },
-  // 魔杖：压缩CD + 加数量 + 加伤害
-  // 2:+Amount 3:-0.1CD 4:+10dmg 5:+Amount 6:+10dmg 7:-0.1CD 8:+1pierce
   wand:{
     2:{bonusCount:1},
-    3:{bonusRate:0.1/1.2/1.1}, // CD从1.2→1.1，等效fireRate提升约0.07/s，简化为直接加rate
-    4:{bonusDmg:10},
-    5:{bonusCount:1},
-    6:{bonusDmg:10},
-    7:{bonusRate:0.1/1.1/1.0},
-    8:{bonusPierce:1},
+    3:{bonusDmg:10},
+    4:{bonusCount:1, bonusRate:1/1.1-1/1.2}, // CD 1.2→1.1
+    5:{bonusDmg:10},
+    6:{bonusPierce:1, bonusRate:1/1.0-1/1.1},
   },
-  // 小刀：数量暴涨 + 弹速 + 伤害
-  // 2:+Amount 3:+Amount+5dmg 4:+5dmg+20%Speed 5:+Amount 6:+Amount+5dmg 7:+20%Speed 8:+1pierce
   knife:{
     2:{bonusCount:1},
     3:{bonusCount:1, bonusDmg:5},
-    4:{bonusDmg:5,   bonusSpeed:0.20},
-    5:{bonusCount:1},
-    6:{bonusCount:1, bonusDmg:5},
-    7:{bonusSpeed:0.20},
-    8:{bonusPierce:1},
+    4:{bonusCount:1, bonusDmg:5, bonusSpeed:0.20},
+    5:{bonusCount:1, bonusDmg:5},
+    6:{bonusPierce:1, bonusSpeed:0.20},
   },
-  // 斧头：暴力堆伤害+数量+体积
-  // 2:+Amount 3:-0.2CD 4:+20dmg+10%Area 5:+Amount 6:+20dmg 7:+10%Area 8:+20dmg
   axe:{
     2:{bonusCount:1},
-    3:{bonusRate:0.2/2.0/1.8}, // CD 2.0→1.8
-    4:{bonusDmg:20,  bonusArea:0.10},
-    5:{bonusCount:1},
+    3:{bonusDmg:20, bonusArea:0.10},
+    4:{bonusCount:1, bonusRate:1/1.8-1/2.0},
+    5:{bonusDmg:20, bonusArea:0.10},
     6:{bonusDmg:20},
-    7:{bonusArea:0.10},
-    8:{bonusDmg:20},
   },
-  // 十字架：数量+伤害+速度
-  // 2:+Amount 3:+5dmg 4:+20%Speed 5:+Amount 6:+5dmg 7:+20%Speed 8:+5dmg
   cross:{
     2:{bonusCount:1},
-    3:{bonusDmg:5},
-    4:{bonusSpeed:0.20},
-    5:{bonusCount:1},
-    6:{bonusDmg:5},
-    7:{bonusSpeed:0.20},
-    8:{bonusDmg:5},
+    3:{bonusDmg:5,  bonusSpeed:0.20},
+    4:{bonusCount:1},
+    5:{bonusDmg:5},
+    6:{bonusDmg:5,  bonusSpeed:0.20},
   },
-  // 国王圣经：数量+CD+持续+速度+伤害+体积
-  // 2:+Amount 3:-0.2CD+30%Speed 4:+0.5dur+10%Area 5:+Amount 6:+10dmg+10%Area 7:+0.5dur+30%Speed 8:+10dmg
   bible:{
     2:{bonusCount:1},
-    3:{bonusRate:0.2/3.0/2.8, bonusSpeed:0.30},
-    4:{bonusDur:0.5, bonusArea:0.10},
-    5:{bonusCount:1},
-    6:{bonusDmg:10,  bonusArea:0.10},
-    7:{bonusDur:0.5, bonusSpeed:0.30},
-    8:{bonusDmg:10},
+    3:{bonusSpeed:0.30},
+    4:{bonusCount:1, bonusArea:0.10},
+    5:{bonusDmg:10, bonusArea:0.10},
+    6:{bonusDmg:10, bonusSpeed:0.30},
   },
-  // 大蒜：体积+击退(用bonusR模拟)+伤害+CD
-  // 2:+20%Area+2dmg 3:-0.1CD+20%Knockback 4:+1dmg+10%Area 5:+20%Knockback 6:+1dmg+10%Area 7:-0.1CD 8:+1dmg+10%Area
-  garlic:{
-    2:{bonusArea:0.20, bonusDmg:2},
-    3:{bonusRate:0.05,  bonusR:4},    // R模拟击退范围
-    4:{bonusDmg:1,     bonusArea:0.10},
-    5:{bonusR:4},
-    6:{bonusDmg:1,     bonusArea:0.10},
-    7:{bonusRate:0.05},
-    8:{bonusDmg:1,     bonusArea:0.10},
+  garlic:{ // bonusR 为额外击退距离
+    2:{bonusDmg:2,  bonusArea:0.20},
+    3:{bonusRate:0.05, bonusR:4},
+    4:{bonusDmg:1,  bonusArea:0.10, bonusR:4},
+    5:{bonusDmg:1,  bonusArea:0.10},
+    6:{bonusDmg:1,  bonusArea:0.10, bonusRate:0.05},
   },
-  // 圣水：数量+体积+持续+CD+伤害
-  // 2:+Amount 3:+0.5dur+10%Area 4:-0.2CD+5dmg 5:+Amount 6:+5dmg+10%Area 7:+0.5dur 8:+5dmg
   holywater:{
     2:{bonusCount:1},
-    3:{bonusDur:0.5,  bonusArea:0.10},
-    4:{bonusRate:0.2/4.5/4.3, bonusDmg:5},
-    5:{bonusCount:1},
-    6:{bonusDmg:5,    bonusArea:0.10},
-    7:{bonusDur:0.5},
-    8:{bonusDmg:5},
+    3:{bonusDur:0.5, bonusArea:0.10},
+    4:{bonusCount:1, bonusDmg:5, bonusRate:1/4.3-1/4.5},
+    5:{bonusDmg:5,  bonusArea:0.10},
+    6:{bonusDmg:5,  bonusDur:0.5},
   },
-  // 符文追踪器：数量+伤害+速度+体积
-  // 2:+Amount 3:+5dmg+10%Area 4:+20%Speed 5:+Amount 6:+5dmg 7:+10%Area 8:+5dmg+20%Speed
   runetracer:{
     2:{bonusCount:1},
-    3:{bonusDmg:5,    bonusArea:0.10},
-    4:{bonusSpeed:0.20},
-    5:{bonusCount:1},
-    6:{bonusDmg:5},
-    7:{bonusArea:0.10},
-    8:{bonusDmg:5,    bonusSpeed:0.20},
+    3:{bonusDmg:10, bonusArea:0.10},
+    4:{bonusCount:1, bonusSpeed:0.20},
+    5:{bonusDmg:10},
+    6:{bonusDmg:15, bonusArea:0.10, bonusSpeed:0.20},
   },
-  // 闪电戒指：数量+伤害+范围
+  firewand:{
+    2:{bonusDmg:10},
+    3:{bonusCount:1},
+    4:{bonusDmg:10, bonusArea:0.15, bonusRate:1/2.6-1/3.0},
+    5:{bonusCount:1},
+    6:{bonusDmg:30, bonusArea:0.15, bonusRate:1/2.2-1/2.6},
+  },
   lightning:{
     2:{bonusCount:1},
     3:{bonusDmg:5},
-    4:{bonusRange:40},
-    5:{bonusCount:1},
-    6:{bonusDmg:5},
-    7:{bonusRange:40},
-    8:{bonusDmg:10},
+    4:{bonusCount:1, bonusRange:40},
+    5:{bonusDmg:5},
+    6:{bonusDmg:14, bonusRange:40},
   },
-  // 法老之歌：宽度+伤害+数量
   mana:{
     2:{bonusR:4},
     3:{bonusDmg:5},
-    4:{bonusR:4,     bonusDmg:5},
-    5:{bonusCount:1},
-    6:{bonusDmg:5},
-    7:{bonusR:4},
-    8:{bonusDmg:5},
+    4:{bonusCount:1, bonusDmg:5, bonusR:4},
+    5:{bonusDmg:5},
+    6:{bonusDmg:5,  bonusR:4},
   },
-  // 和平鸽/乌鸦：参考原版精确成长
-  // 2:+2Amount+10%Area 3:-0.3CD+5dmg 4:+2Amount+10%Area 5:-0.3CD+0.5dur
-  // 6:+2Amount+5dmg 7:+2Amount+10%Area 8:-0.4CD+0.5dur
   peachone:{
-    2:{bonusCount:2,  bonusArea:0.10},
-    3:{bonusRate:0.3/3.0/2.7, bonusDmg:5},
-    4:{bonusCount:2,  bonusArea:0.10},
-    5:{bonusRate:0.3/2.7/2.4, bonusDur:0.5},
-    6:{bonusCount:2,  bonusDmg:5},
-    7:{bonusCount:2,  bonusArea:0.10},
-    8:{bonusRate:0.4/2.4/2.0, bonusDur:0.5},
+    2:{bonusCount:2, bonusArea:0.10},
+    3:{bonusDmg:5,   bonusRate:1/2.7-1/3.0},
+    4:{bonusCount:2, bonusArea:0.10, bonusRate:1/2.4-1/2.7, bonusDur:0.5},
+    5:{bonusCount:2, bonusDmg:5},
+    6:{bonusCount:2, bonusArea:0.10, bonusRate:1/2.0-1/2.4, bonusDur:0.5},
   },
   ebonywings:{
-    2:{bonusCount:2,  bonusArea:0.10},
-    3:{bonusRate:0.3/3.0/2.7, bonusDmg:5},
-    4:{bonusCount:2,  bonusArea:0.10},
-    5:{bonusRate:0.3/2.7/2.4, bonusDur:0.5},
-    6:{bonusCount:2,  bonusDmg:5},
-    7:{bonusCount:2,  bonusArea:0.10},
-    8:{bonusRate:0.4/2.4/2.0, bonusDur:0.5},
+    2:{bonusCount:2, bonusArea:0.10},
+    3:{bonusDmg:5,   bonusRate:1/2.7-1/3.0},
+    4:{bonusCount:2, bonusArea:0.10, bonusRate:1/2.4-1/2.7, bonusDur:0.5},
+    5:{bonusCount:2, bonusDmg:5},
+    6:{bonusCount:2, bonusArea:0.10, bonusRate:1/2.0-1/2.4, bonusDur:0.5},
   },
 };
 
@@ -2071,7 +1998,7 @@ const PASSIVE_DEFS={
   crown:       {id:'crown',       name:'皇冠',      icon:'crown',desc:'拾取经验宝石时×(1+8%)，最高+40%，领先20~30级', max:5, stat:'xpGain',    perLevel:0.08},
   attractorb:  {id:'attractorb',  name:'吸引器',   icon:'attractorb',desc:'拾取范围+60',                 max:5, stat:'pickup',    perLevel:60},
   tiramisu:    {id:'tiramisu',    name:'提拉米苏', icon:'tiramisu',desc:'获得复活机会（最多2次）',      max:2, stat:'revive',    perLevel:1},
-  clover:      {id:'clover',      name:'幸运三叶草',icon:'clover',desc:'幸运+10%（提升暴击/宝箱率）',max:5, stat:'luck',      perLevel:0.10},
+  clover:      {id:'clover',      name:'幸运三叶草',icon:'clover',desc:'幸运+10%（提升宝箱连线与火台稀有掉落）',max:5, stat:'luck',      perLevel:0.10},
 };
 
 // 玩家战斗属性（被动技能修改这里）
@@ -2127,7 +2054,7 @@ const EVOLVE_RECIPES = {
   // 圣魔杖：魔杖+空之书。伤害30，CD≈0(约0.08s连发)，1发，穿透1
   holywand:      {weapon:'wand',      passive:'emptytome',
                   name:'圣魔杖',      icon:'holywand',
-                  damage:30, cd:0.08, count:1, pierce:1,
+                  damage:22, cd:0.08, count:1, pierce:1,
                   desc:'冷却≈0，每帧连发，蓝色加特林',
                   special:'zero_cooldown'},
 
@@ -2141,8 +2068,8 @@ const EVOLVE_RECIPES = {
   // 死亡旋风：斧头+烛台。伤害60，CD=2.0s，9把，穿透无限，体积×1.5
   deathspiral:   {weapon:'axe',       passive:'candelabrador',
                   name:'死亡旋风',    icon:'deathspiral',
-                  damage:60, cd:2.0, count:9, pierce:-1, areaBonus:1.5,
-                  desc:'360°同时发射9把穿透镰刀，全屏清怪',
+                  damage:80, cd:2.0, count:9, pierce:-1, areaBonus:1.5,
+                  desc:'360°同时发射10把穿透镰刀，全屏清怪',
                   special:'spiral_360'},
 
   // 天堂之剑：十字架+幸运三叶草。伤害40，CD=2.0s，1把，暴击100%
@@ -2162,8 +2089,8 @@ const EVOLVE_RECIPES = {
   // 地狱火：火焰魔杖+菠菜。伤害80，CD=4.5s，1发，穿透无限，体积×2.5
   hellfire:      {weapon:'firewand',  passive:'spinach',
                   name:'地狱火',      icon:'hellfire',
-                  damage:80, cd:4.5, count:1, pierce:-1, areaBonus:2.5,
-                  desc:'巨大流星穿透无限敌人，全游戏常规最高单发',
+                  damage:62, cd:4.5, count:1, pierce:-1, areaBonus:2.5,
+                  desc:'巨大流星，贯穿并连续爆炸 3 次，单发伤害最高',
                   special:'pierce_infinite'},
 
   // 灵魂吞噬者：大蒜+护甲。伤害20，CD=1.0s，穿透无限，体积×1.4
@@ -2177,13 +2104,13 @@ const EVOLVE_RECIPES = {
   laborra:       {weapon:'holywater', passive:'attractorb',
                   name:'净罪圣水',    icon:'laborra',
                   damage:30, cd:4.5, count:1, pierce:-1, areaBonus:1.5,
-                  desc:'火海极大且追踪玩家，实际DPS全游戏第一',
+                  desc:'更大的圣水池环绕落下，并缓慢追踪玩家',
                   special:'tracking_zone'},
 
   // 雷电环带：闪电+复制器。伤害40，CD=4.5s，2雷，体积×1.2，0.4s后二次爆炸
   thunderloop:   {weapon:'lightning', passive:'duplicator',
                   name:'雷电环带',    icon:'thunderloop',
-                  damage:40, cd:4.5, count:2, areaBonus:1.2,
+                  damage:75, cd:4.5, count:2, areaBonus:1.2,
                   desc:'落雷0.4s后再次AOE爆炸，双重判定',
                   special:'double_explode'},
 
@@ -2198,38 +2125,35 @@ const EVOLVE_RECIPES = {
   vandalier:     {weapon:'peachone',  passive:'ebonywings',
                   name:'破坏者',      icon:'vandalier',
                   damage:30,
-                  desc:'彩虹鸟全屏高频轰炸，合成后空出1个武器格',
+                  desc:'双鸟合一，伤害翻倍、轰炸更密，并空出 1 个武器格',
                   special:'fullscreen_bomb'},
 
-  // ── 特殊超武（终局级）──
-  // 无尽走廊：每转完一圈扣50%当前HP（对死神有效）
-  corridor:      {weapon:'knife',     passive:'bracer',
-                  name:'无尽走廊',    icon:'corridor',
-                  damage:0,
-                  desc:'冻结全屏后彩色光圈每圈扣除50%当前HP，无视血量',
-                  special:'half_hp', isUltimate:true},
+  // 破坏光线：符文追踪器+护甲
+  nofuture:      {weapon:'runetracer', passive:'armor',
+                  name:'破坏光线',    icon:'nofuture',
+                  damage:60,
+                  desc:'弹射高速射线，撞到屏幕边缘时爆炸，同屏最多 4 道',
+                  special:'edge_blast'},
 
   // 绯红圣骸布：将受到的伤害×100反弹
   shroud:        {weapon:'bible',     passive:'armor',
                   name:'绯红圣骸布',  icon:'shroud',
                   damage:0,
                   desc:'受到伤害时将伤害×100反弹给攻击者',
-                  special:'damage_reflect', isUltimate:true},
+                  special:'damage_reflect'},
 };
 
 let bullets=[];
-// 彩色弹球的颜色列表
-const BOUNCER_COLORS=['#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#ff6b35','#c77dff','#00d2ff'];
-let _bouncerColorIdx=0;
+const RUNE_ORB_COLOR='#b894ff', MAX_RUNE_ORBS=6, MAX_RUNE_RAYS=4;
 
 function spawnBullet(x,y,angle,def,owner,wi,overrideR){
   if(bullets.length>=MAX_BULLETS) return;
-  const a=angle+rng(-def.spread/2,def.spread/2);
+  const spread=def.spread||0, a=angle+rng(-spread/2,spread/2);
   const aoe=def.aoe||0, pierce=def.pierce||(aoe?999:1);
   // 弹体半径：可被外部覆盖（用于霰弹/激光升级变大）
   const r = overrideR !== undefined ? overrideR : def.bulletR + (wi?wi.bonusR||0:0);
   const isBouncer = def.isBouncer||false;
-  const color = isBouncer ? BOUNCER_COLORS[(_bouncerColorIdx++)%BOUNCER_COLORS.length] : def.bulletColor;
+  const color = def.bulletColor;
   bullets.push({x,y,ox:x,oy:y,
     vx:Math.cos(a)*def.bulletSpeed, vy:Math.sin(a)*def.bulletSpeed,
     r, color,
@@ -2287,14 +2211,21 @@ const ELITE_SCHEDULE = [
 let eliteScheduleIdx = 0; // 当前处理到第几个精英
 let enemies=[], _uid=0;
 function getDiffScale(t){
-  // 基于30分钟设计：前10分钟温和，中期加速，后期凶猛
-  const p=clamp(t/1800,0,1);
+  // 基于30分钟设计：前10分钟温和，中期加速，后期凶猛；再叠加关卡压力
+  const p=clamp(t/1800,0,1), s=STAGE_PRESSURE[currentMission], f=clamp(t/s.ramp,0,1);
   return{
-    hp:  0.15 + 0.85*Math.pow(p,1.4) + Math.max(0,(t-1200)/1200)*0.8,
-    dmg: 0.12 + 0.88*Math.pow(p,1.8) + Math.max(0,(t-1200)/1200)*0.5,
+    hp:  (0.15 + 0.85*Math.pow(p,1.4) + Math.max(0,(t-1200)/1200)*0.8)*(1+s.hp*f),
+    dmg: (0.12 + 0.88*Math.pow(p,1.8) + Math.max(0,(t-1200)/1200)*0.5)*(1+s.dmg*f),
     spd: 0.65 + 0.35*Math.pow(p,1.0),
   };
 }
+// 关卡压力：小怪血量与伤害在 ramp 秒内逐渐提高到 1+hp / 1+dmg 倍；boss 为各 Boss 波次的血量倍率。
+const STAGE_PRESSURE={
+  normal: {ramp:360, hp:1, dmg:0.25, boss:{5:3, 10:6, 15:5.5}},
+  dungeon:{ramp:80,  hp:0.3, dmg:0, boss:{3:1.6, 5:1.4}},
+  hard:   {ramp:600, hp:7, dmg:1.9, boss:{15:12, 30:14, 45:14, 60:14}},
+  boss:   {ramp:600, hp:12, dmg:5, boss:{15:14, 30:15, 45:15, 60:15}},
+};
 function getMissionMult(){return{normal:{hp:1,dmg:1},hard:{hp:1.7,dmg:1.5},boss:{hp:2.5,dmg:2.0},dungeon:{hp:1.25,dmg:1.15}}[currentMission];}
 
 function spawnEnemy(typeId,x,y,overrides){
@@ -2356,7 +2287,7 @@ const BOSS_DROP_POOL = [
   {id:'armor',     icon:'shield', name:'护甲强化',  color:'#95a5a6', apply(){ player.armorPct=Math.min(.72,player.armorPct+.15); }},
   {id:'regen',     icon:'potion',  name:'生命回复',  color:'#2ecc71', apply(){ player.hpRegen+=2; }},
   {id:'magnet',    icon:'magnet',  name:'宝石磁铁',  color:'#a29bfe', apply(){ player.pickupRange+=70; }},
-  {id:'multishot', icon:'star',  name:'多重射击',  color:'#f9ca24', apply(){ player.extraShot=(player.extraShot||0)+1; }},
+  {id:'multishot', icon:'star',  name:'多重射击',  color:'#f9ca24', apply(){ playerStats.amount+=1; }},
 ];
 let bossDropItems=[];
 function spawnBossDrop(x, y){
@@ -2486,85 +2417,7 @@ function spawnShockwave(x,y,maxR,color){shockwaves.push({x,y,r:0,maxR,color,life
 //  宝箱系统
 // ════════════════════════════════════════════════════
 let chestDrops=[]; // [{x,y,r,bobTime,spinAngle,glowPhase}]
-let chestRoulette=null; // 当前轮盘抽奖状态
 
-function spawnChest(x,y){
-  chestDrops.push({x,y,r:16,bobTime:rng(0,TAU),spinAngle:0,glowPhase:rng(0,TAU)});
-}
-
-function updateChestDrops(delta){
-  for(let i=chestDrops.length-1;i>=0;i--){
-    const c=chestDrops[i];
-    c.bobTime+=delta*2; c.spinAngle+=delta*1.5; c.glowPhase+=delta*3;
-    const dd=dist(player,c);
-    if(dd<player.pickupRange+c.r){
-      const ang=Math.atan2(player.y-c.y,player.x-c.x);
-      c.x+=Math.cos(ang)*240*delta; c.y+=Math.sin(ang)*240*delta;
-    }
-    if(dist(player,c)<player.r+c.r){
-      chestDrops.splice(i,1);
-      Audio.pickup();
-      openChest();
-      break;
-    }
-  }
-}
-
-// 决定宝箱等级（1/3/5连抽）
-function rollChestTier(){
-  const luck=playerStats.luck;
-  const r=Math.random();
-  if(r<0.05+luck*0.04) return 5; // 5连抽（神级）
-  if(r<0.20+luck*0.08) return 3; // 3连抽（大运）
-  return 1;                       // 1连抽（常规）
-}
-
-// 打开宝箱 → 开始轮盘动画
-function openChest(){
-  if(gState!=='play') return;
-  const tier=rollChestTier();
-  // 收集可升级的武器和被动
-  const upgradable=[];
-  player.weapons.forEach(w=>{
-    if(!w.evolved && w.level<MAX_WEAPON_LEVEL) upgradable.push({type:'weapon',weaponId:w.defId,name:WEAPON_DEFS[w.defId]?.name||w.defId,icon:WEAPON_DEFS[w.defId]?.icon||'sword'});
-  });
-  Object.keys(playerPassives).forEach(pid=>{
-    const def=PASSIVE_DEFS[pid]; if(!def) return;
-    if((playerPassives[pid]||0)<def.max) upgradable.push({type:'passive',passiveId:pid,name:def.name,icon:def.icon});
-  });
-  if(upgradable.length===0) return; // 没东西可升就跳过
-
-  // 随机选 tier 个不同目标
-  const picks=shuffle(upgradable).slice(0,tier);
-  chestRoulette={tier,picks,phase:'spin',spinTime:0,spinDuration:tier===5?3.5:tier===3?2.5:1.8,currentIdx:0,results:[]};
-  gState='roulette';
-  clearControls();
-}
-
-function updateRoulette(delta){
-  if(!chestRoulette||gState!=='roulette') return;
-  const r=chestRoulette;
-  r.spinTime+=delta;
-  if(r.spinTime>=r.spinDuration){
-    // 抽奖结束，应用所有升级
-    r.picks.forEach(pick=>{
-      if(pick.type==='weapon'){
-        const w=player.weapons.find(w2=>w2.defId===pick.weaponId);
-        if(w){ w.level=Math.min(w.level+1,MAX_WEAPON_LEVEL); w.bonusDmg+=(WEAPON_DEFS[pick.weaponId]?.damage||10)*0.20; w.bonusRate+=0.10; w.bonusRange+=18; }
-      } else if(pick.type==='passive'){
-        applyPassive(pick.passiveId);
-      }
-    });
-    syncBibleOrbs();
-    updateWeaponUI();
-    chestRoulette=null;
-    gState='play';
-    // 发射庆祝粒子
-    spawnParticles(player.x,player.y,'#f9ca24',30,220,.9);
-    spawnParticles(player.x,player.y,'#fff',20,160,.6);
-    if(r.tier>=3){ Audio.levelUp(); Audio.levelUp(); }
-  }
-}
 
 // ════════════════════════════════════════════════════════════
 //  特殊武器系统
@@ -2650,8 +2503,9 @@ function updateGarlicAura(delta){
       }
       // 击退弱小敌人
       const ang=Math.atan2(e.y-player.y,e.x-player.x);
-      e.x+=Math.cos(ang)*40; e.y+=Math.sin(ang)*40;
-      garlicAura.hitCooldowns[e.uid] = 0.5;
+      const push=(40+(wi.bonusR||0)*2)*(e.isBoss?.1:e.isElite?.35:1);
+      e.x+=Math.cos(ang)*push; e.y+=Math.sin(ang)*push;
+      garlicAura.hitCooldowns[e.uid] = 0.5*playerStats.cooldown/(1+(wi.bonusRate||0));
       spawnParticles(e.x,e.y,'#fff',3,60,.25);
     }
   }
@@ -2659,29 +2513,29 @@ function updateGarlicAura(delta){
 
 // ── 圣水/净罪圣水：地面火池 ──
 let waterZones = [];
+let waterHits = {}; // 重叠的水池共用受击间隔，避免伤害叠乘
 let waterCooldown = 0;
 let _waterAngle = 0; // 净罪圣水顺时针掉落角度计数器
 
 function updateHolyWater(delta){
   const wi = player.weapons.find(w=>w.defId==='holywater');
   if(!wi) return;
-  const rate = (WEAPON_DEFS.holywater.fireRate + wi.bonusRate) * playerStats.cooldown;
   waterCooldown -= delta;
   if(waterCooldown<=0){
-    waterCooldown = 1/Math.max(0.1,rate);
-    const r   = (WEAPON_DEFS.holywater.range + (wi.bonusRange||0)) * playerStats.area * (wi.evolved?3.5:1);
+    waterCooldown = weaponInterval(WEAPON_DEFS.holywater,wi);
+    const r   = (WEAPON_DEFS.holywater.range + (wi.bonusRange||0)) * playerStats.area * (1+(wi.bonusArea||0)) * (wi.evolved?1.6:1);
     const dmg = (WEAPON_DEFS.holywater.damage+wi.bonusDmg)*player.dmgMult*playerStats.might;
     const life= (WEAPON_DEFS.holywater.duration + (wi.bonusDur||0)) * playerStats.duration;
     const count = 1 + (wi.bonusCount||0) + Math.floor(playerStats.amount);
 
     if(wi.evolved){
       // 净罪圣水：以玩家为圆心，顺时针依次在各方向落下
-      const orbitR = 120 * playerStats.area;
+      const orbitR = 85 * playerStats.area;
       for(let i=0;i<count;i++){
         const a = _waterAngle + (TAU/count)*i;
         const tx = player.x + Math.cos(a)*orbitR;
         const ty = player.y + Math.sin(a)*orbitR;
-        waterZones.push({ x:tx, y:ty, r, dmg, life, maxLife:life, hitCooldowns:{}, evolved:true });
+        waterZones.push({ x:tx, y:ty, r, dmg, life, maxLife:life, evolved:true });
         spawnParticles(tx,ty,'#74b9ff',6,80,.3);
       }
       _waterAngle += TAU/8; // 每次顺时针转45°
@@ -2691,22 +2545,22 @@ function updateHolyWater(delta){
         // 在屏幕内随机位置，确保分散
         const tx = cam.x + rng(-CW*0.42, CW*0.42);
         const ty = cam.y + rng(-CH*0.38, CH*0.38);
-        waterZones.push({ x:tx, y:ty, r, dmg, life, maxLife:life, hitCooldowns:{}, evolved:false });
+        waterZones.push({ x:tx, y:ty, r, dmg, life, maxLife:life, evolved:false });
         spawnParticles(tx,ty,'#74b9ff',4,60,.25);
       }
     }
   }
+  for(const uid in waterHits){ waterHits[uid]-=delta; if(waterHits[uid]<=0) delete waterHits[uid]; }
   for(let i=waterZones.length-1;i>=0;i--){
     const z=waterZones[i];
     z.life-=delta;
     // 净罪圣水：火池向玩家缓慢移动
     if(z.evolved){ const ang=Math.atan2(player.y-z.y,player.x-z.x); z.x+=Math.cos(ang)*28*delta; z.y+=Math.sin(ang)*28*delta; }
     if(z.life<=0){ waterZones.splice(i,1); continue; }
-    for(const uid in z.hitCooldowns){ z.hitCooldowns[uid]-=delta; if(z.hitCooldowns[uid]<=0) delete z.hitCooldowns[uid]; }
     for(let j=0;j<enemies.length;j++){
       const e=enemies[j];
-      if(z.hitCooldowns[e.uid]) continue;
-      if(dist(z,e)<z.r+e.r){ dealDmg(e,z.dmg); z.hitCooldowns[e.uid]=0.5; spawnParticles(e.x,e.y,'#74b9ff',4,70,.3); }
+      if(waterHits[e.uid]) continue;
+      if(dist(z,e)<z.r+e.r){ dealDmg(e,z.dmg); waterHits[e.uid]=0.5; spawnParticles(e.x,e.y,'#74b9ff',4,70,.3); }
     }
   }
 }
@@ -2715,43 +2569,42 @@ function updateHolyWater(delta){
 let lightningCooldown = 0;
 let lightningBolts = []; // [{x,y,life,maxLife,r,evolved}] 用于渲染
 
+let lightningEchoes = []; // 雷电环带的延迟爆炸 [{x,y,t,dmg}]
+const LIGHTNING_SPLASH = 64;
+
 function updateLightning(delta){
   const wi = player.weapons.find(w=>w.defId==='lightning');
-  if(!wi) return;
-  const rate = (WEAPON_DEFS.lightning.fireRate + wi.bonusRate) * playerStats.cooldown;
-  lightningCooldown -= delta;
-  // 更新闪电视觉
   for(let i=lightningBolts.length-1;i>=0;i--){ lightningBolts[i].life-=delta; if(lightningBolts[i].life<=0) lightningBolts.splice(i,1); }
-  if(lightningCooldown<=0){
-    lightningCooldown = 1/rate;
-    const count = 1 + (wi.bonusCount||0) + Math.floor(playerStats.amount);
-    const range = (WEAPON_DEFS.lightning.range + wi.bonusRange) * playerStats.area;
-    const dmg   = (WEAPON_DEFS.lightning.damage+wi.bonusDmg)*player.dmgMult*playerStats.might;
-    // 只在屏幕可见范围内找目标（闪电不打屏外的怪）
-    const hw=CW/2/camZoom, hh=CH/2/camZoom;
-    const cands = enemies.filter(e=>{
-      const inScreen = Math.abs(e.x-cam.x)<hw && Math.abs(e.y-cam.y)<hh;
-      return inScreen && dist(player,e)<range*2;
-    });
-    shuffle(cands).slice(0,count).forEach(e=>{
-      dealDmg(e, dmg);
-      lightningBolts.push({x:e.x,y:e.y,life:.3,maxLife:.3,r:20,evolved:wi.evolved});
-      spawnParticles(e.x,e.y,'#ffeaa7',12,160,.4);
-      // 雷电环带：二次爆炸
-      if(wi.evolved){
-        setTimeout(()=>{
-          spawnShockwave(e.x,e.y,80,'#ffeaa7');
-          for(let k=0;k<enemies.length;k++) if(dist(e,enemies[k])<80) dealDmg(enemies[k], dmg*0.6);
-          spawnParticles(e.x,e.y,'#fff',10,130,.4);
-        },400);
-      }
-    });
-    if(cands.length===0){
-      // 没有屏幕内目标则随机打屏幕内某处
-      const hw2=CW/2/camZoom*0.8, hh2=CH/2/camZoom*0.8;
-      const tx=cam.x+rng(-hw2,hw2), ty=cam.y+rng(-hh2,hh2);
-      lightningBolts.push({x:tx,y:ty,life:.3,maxLife:.3,r:20,evolved:wi.evolved});
+  for(let i=lightningEchoes.length-1;i>=0;i--){
+    const q=lightningEchoes[i];
+    q.t-=delta; if(q.t>0) continue;
+    lightningEchoes.splice(i,1);
+    spawnShockwave(q.x,q.y,80,'#c9a8ff');
+    for(const e of enemies) if(dist(q,e)<80+e.r) dealDmg(e,q.dmg);
+  }
+  if(!wi) return;
+  lightningCooldown -= delta;
+  if(lightningCooldown>0) return;
+  const def=WEAPON_DEFS.lightning;
+  lightningCooldown = weaponInterval(def,wi);
+  const count = def.count + (wi.bonusCount||0) + Math.floor(playerStats.amount);
+  const range = (def.range + (wi.bonusRange||0)) * playerStats.area;
+  const splash= LIGHTNING_SPLASH * playerStats.area * (wi.evolved?1.2:1);
+  const dmg   = (def.damage+wi.bonusDmg)*player.dmgMult*playerStats.might;
+  // 只在屏幕可见范围内找目标（闪电不打屏外的怪）
+  const hw=CW/2/camZoom, hh=CH/2/camZoom;
+  const cands = enemies.filter(e=>Math.abs(e.x-cam.x)<hw && Math.abs(e.y-cam.y)<hh && dist(player,e)<range*2);
+  shuffle(cands).slice(0,count).forEach(t=>{
+    for(const e of enemies){
+      if(e===t) dealDmg(e,dmg);
+      else if(dist(t,e)<splash+e.r) dealDmg(e,dmg*0.5);
     }
+    lightningBolts.push({x:t.x,y:t.y,life:.3,maxLife:.3,r:20,evolved:wi.evolved});
+    if(wi.evolved) lightningEchoes.push({x:t.x,y:t.y,t:.4,dmg:dmg*0.6});
+  });
+  if(cands.length===0){
+    // 没有屏幕内目标则随机打屏幕内某处
+    lightningBolts.push({x:cam.x+rng(-hw*.8,hw*.8),y:cam.y+rng(-hh*.8,hh*.8),life:.3,maxLife:.3,r:20,evolved:wi.evolved});
   }
 }
 
@@ -2783,8 +2636,7 @@ function updateBirds(delta){
     const bombR   = (def.bulletR + (wi.bonusR||0)) * areaScale;
     const dmg     = (def.damage + (wi.bonusDmg||0)) * player.dmgMult * playerStats.might * (isVandalier ? 2 : 1);
     // CD与持续时间
-    const baseCd  = def.cd;
-    const effectCd= baseCd / Math.max(0.4,(1+(wi.bonusRate||0))*playerStats.cooldown);
+    const effectCd= weaponInterval(def,wi);
     const durBase = def.duration + (wi.bonusDur||0);
     const dur     = durBase * playerStats.duration;
     const bombsPerRound = def.count + (wi.bonusCount||0) + Math.floor(playerStats.amount);
@@ -2801,8 +2653,11 @@ function updateBirds(delta){
     if(birdCooldowns[cdKey] <= 0){
       birdCooldowns[cdKey] = effectCd;
       // 激活一个新轰炸圈
-      const cx = player.x + Math.cos(birdAngle[angleKey]) * orbitR;
-      const cy = player.y + Math.sin(birdAngle[angleKey]) * orbitR;
+      let cx = player.x + Math.cos(birdAngle[angleKey]) * orbitR;
+      let cy = player.y + Math.sin(birdAngle[angleKey]) * orbitR;
+      // 优先轰炸飞鸟附近的敌人，附近没有敌人时落在飞行位置
+      const near = findNearestTarget(cx,cy,170);
+      if(near){ cx=near.x; cy=near.y; }
       const color = isVandalier ? '#f9ca24' : (wi.defId==='peachone' ? '#fdcb6e' : '#a29bfe');
       birdBombZones.push({
         cx, cy, r: bombR * 2.0,   // 圆圈可见半径
@@ -2962,6 +2817,7 @@ function spawnBoss(tier='standard'){
   }else if(tier==='final'){
     boss.maxHp*=1.45;boss.hp=boss.maxHp;
   }
+  boss.maxHp*=STAGE_PRESSURE[currentMission].boss[wave]||1;boss.hp=boss.maxHp;
   arena.bossUid=boss.uid;
   return boss;
 }
@@ -2976,7 +2832,7 @@ function showWaveAnnounce(n,txt){
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
 
-const MAX_WEAPON_LEVEL = 8;
+const MAX_WEAPON_LEVEL = 6; // 一颗星对应一级
 
 // ── 升级池 ──
 // 武器升级选项（从 WEAPON_DEFS 动态生成）
@@ -3004,7 +2860,8 @@ function buildPassiveUpgrades(){
   }));
 }
 
-function pickUpgrades(n=3){
+// 当前可获得的卡牌：满足条件的超武，以及未满级的武器与被动
+function eligibleUpgrades(){
   // 1. 超武合成（满足条件时强制出现）
   const superOptions = [];
   Object.entries(EVOLVE_RECIPES).forEach(([eid, recipe])=>{
@@ -3040,22 +2897,33 @@ function pickUpgrades(n=3){
     return lv < PASSIVE_DEFS[u.passiveId].max;
   });
 
-  const forced = superOptions.slice(0,2);
-  const rest = shuffle([...wUpgs,...pUpgs]).slice(0, n - forced.length);
-  return [...forced, ...rest].slice(0,n);
+  return {supers:superOptions, rest:[...wUpgs,...pUpgs]};
 }
+function pickUpgrades(n=3){
+  const {supers,rest} = eligibleUpgrades();
+  const forced = supers.slice(0,2);
+  const cards = [...forced, ...shuffle(rest).slice(0, n - forced.length)].slice(0,n);
+  return [...cards, ...SUPPLY_CARDS.slice(0, n - cards.length)]; // 技能全部满星后用补给填满
+}
+const SUPPLY_CARDS=[
+  {id:'supply_heal', name:'治疗药剂', icon:'potion', rarity:'common', type:'supply', desc:'立即恢复 40% 生命', apply(){ player.hp=Math.min(player.maxHp,player.hp+player.maxHp*0.4); }},
+  {id:'supply_gold', name:'金币袋',   icon:'moneybag', rarity:'common', type:'supply', desc:'获得 60 金币', apply(){ runGold+=60; document.getElementById('irGold').textContent=formatResourceCount(runGold); }},
+  {id:'supply_shard',name:'碎片包',   icon:'shard',  rarity:'common', type:'supply', desc:'获得 10 碎片', apply(){ runFragments+=10; }},
+];
 
 function applyUpgrade(upg){
+  if(upg.type==='supply'){ upg.apply(); updateHUD(); return; }
   if(upg.type==='super'){
     const recipe = EVOLVE_RECIPES[upg.evolveId];
     if(upg.evolveId==='vandalier'){
+      const parent = player.weapons.find(w=>w.defId==='peachone'); // 继承满级和平鸽的全部成长
       player.weapons = player.weapons.filter(w=>w.defId!=='peachone'&&w.defId!=='ebonywings');
-      player.weapons.push({...createWeapon('peachone'), defId:'vandalier', evolved:true, level:MAX_WEAPON_LEVEL, superSpec:recipe?.special});
+      player.weapons.push({...parent, defId:'vandalier', evolved:true, level:MAX_WEAPON_LEVEL, evolvedInto:'vandalier', bonusCount:parent.bonusCount+6, superSpec:recipe?.special});
     } else {
       const ex=player.weapons.find(w=>w.defId===upg.weaponId);
       if(ex){
         ex.evolved=true;
-        ex.level=MAX_WEAPON_LEVEL+1;
+        ex.evolvedInto=upg.evolveId;
         ex.superSpec=recipe?.special||'';
         // 进化后基础伤害按超武配方设定
         if(recipe?.damage>0) ex.bonusDmg = recipe.damage - (WEAPON_DEFS[upg.weaponId]?.damage||0);
@@ -3095,7 +2963,7 @@ function applyUpgrade(upg){
     applyPassive(upg.passiveId);
   }
   syncBibleOrbs();
-  updateWeaponUI();
+  Evolutions.notify();
 }
 
 // ── Keyboard (desktop fallback) ──
@@ -3104,6 +2972,8 @@ window.addEventListener('keydown',e=>{
   if(!document.getElementById('gameScreen').classList.contains('active')) return;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
   if(e.repeat) return;
+  if(gState==='roulette'&&['Space','Enter'].includes(e.code)){SlotMachine.tap();return;}
+  if(e.code==='Escape'&&!document.getElementById('codexPanel').hidden){Evolutions.closeCodex();return;}
   if(e.code==='Escape'||e.code==='KeyP'){togglePause();return;}
   if(e.code==='Space'||e.code==='ShiftLeft'||e.code==='ShiftRight'){tryDash();return;}
   if(gState==='play') keys[e.code]=true;
@@ -3294,6 +3164,7 @@ function updateHiddenPassives(delta){
     if(dd<player.r+h.r+4){
       h.collected=true;
       applyPassive(h.def.passiveId);
+      Evolutions.notify();
       Audio.pickup();
       spawnParticles(h.x,h.y,'#f9ca24',18,180,.7);
       spawnParticles(h.x,h.y,'#fff',10,120,.5);
@@ -3596,6 +3467,10 @@ function findNearestTarget(px,py,maxR){
   return target;
 }
 
+// bonusRate 为每秒额外次数；冷却系数越小，间隔越短。
+function weaponInterval(def,w){
+  return Math.max(0.08, playerStats.cooldown/(1/def.cd+(w.bonusRate||0)));
+}
 function updateWeapons(delta){
   player.weapons.forEach(w=>{
     const def=WEAPON_DEFS[w.defId];
@@ -3604,11 +3479,8 @@ function updateWeapons(delta){
     if(['bible','garlic','holywater','lightning','peachone','ebonywings','vandalier'].includes(w.defId)) return;
 
     w.cooldown=(w.cooldown||0)-delta;
-    // 使用 def.cd 精确对应原版冷却；bonusRate 为绝对加成(次/秒)
-    const baseCd = def.cd || (1/(def.fireRate||1));
-    const effectiveCd = baseCd / Math.max(0.2, (1 + (w.bonusRate||0)) * playerStats.cooldown);
     if(w.cooldown>0) return;
-    w.cooldown = w.evolved && w.superSpec==='zero_cooldown' ? 0.08 : effectiveCd;
+    w.cooldown = w.evolved && w.superSpec==='zero_cooldown' ? (w.defId==='wand' ? 0.12 : 0.08) : weaponInterval(def,w);
 
     const count = (def.count||1) + (w.bonusCount||0) + Math.floor(playerStats.amount);
     const dmg   = (def.damage + (w.bonusDmg||0)) * player.dmgMult * playerStats.might;
@@ -3629,7 +3501,6 @@ function updateWeapons(delta){
       const whipDmg  = isBloody ? dmg*2 : dmg;
       const whipLen  = rng2; // 鞭子长度
       const whipHalfAngle = 0.45 + (w.bonusArea||0)*0.3; // 扇形半角
-      const hits = count + (isBloody?1:0);
       // 左右各扫一次（左=朝左，右=朝右）
       [-1, 1].forEach(side=>{
         const baseAng = side < 0 ? Math.PI : 0; // 左=180°，右=0°
@@ -3650,10 +3521,6 @@ function updateWeapons(delta){
         }
         PixelBattle.slash(side,whipLen,whipHalfAngle,w.evolved);
       });
-      // 生成视觉弹（快速横扫，实际已AOE判定，弹只作视觉）
-      const whipDef={...def,damage:0,bulletSpeed:900,bulletColor:isBloody?'#e74c3c':'#f39c12',bulletR:bulletR*0.7,pierce:-1};
-      spawnBullet(player.x,player.y, 0,          whipDef,'player',null,bulletR*0.7);
-      spawnBullet(player.x,player.y, Math.PI,    whipDef,'player',null,bulletR*0.7);
       return;
     }
 
@@ -3700,7 +3567,7 @@ function updateWeapons(delta){
             vx:Math.cos(ang)*spd*0.9, vy:Math.sin(ang)*spd*0.9,
             r:bulletR, color:'#636e72',
             damage:dmg, range:rng2, traveled:0,
-            owner:'player', aoe:0, pierce:1,
+            owner:'player', aoe:0, pierce:def.pierce,
             hit:new Set(), trail:[],
             isAxe:true, spinAngle:rng(0,TAU),
             isLaser:false, isGrenade:false, isBouncer:false,
@@ -3715,12 +3582,12 @@ function updateWeapons(delta){
       const target=findNearestTarget(player.x,player.y,rng2*2);
       const ang=target?Math.atan2(target.y-player.y,target.x-player.x):player.facing;
       for(let i=0;i<count;i++){
-        const a=ang+(i-(count-1)/2)*0.25;
+        const a=ang+(i-(count-1)/2)*0.16;
         const b={
           x:player.x,y:player.y,ox:player.x,oy:player.y,
           vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,
           r:bulletR,color:w.evolved?'#f9ca24':'#fdcb6e',
-          damage:dmg*(w.evolved?2.5:1),
+          damage:dmg*(w.evolved?2:1),
           range:rng2, traveled:0,
           owner:'player',aoe:0,pierce:3,
           hit:new Set(),trail:[],
@@ -3740,8 +3607,8 @@ function updateWeapons(delta){
         // 小刀：朝移动方向
         const ang=player.facing;
         for(let i=0;i<count;i++){
-          const a=ang+(i-(count-1)/2)*0.18;
-          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,def.bulletColor,def.pierce||1,0,w.evolved);
+          const a=ang+(i-(count-1)/2)*0.12;
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,def.bulletColor,def.pierce+(w.bonusPierce||0),0,w.evolved);
           if(shot) shot.fx='knife';
         }
       } else if(w.defId==='firewand'){
@@ -3751,21 +3618,24 @@ function updateWeapons(delta){
         const ang = t2 ? Math.atan2(t2.y-player.y,t2.x-player.x) : rng(0,TAU);
         for(let i=0;i<count;i++){
           const a=ang+rng(-def.spread,def.spread);
-          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,w.evolved?'#ff2200':'#e17055',1,w.evolved?100:0,w.evolved);
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR*(w.evolved?1.6:1),w.evolved?'#ff2200':'#e17055',w.evolved?3:1,(w.evolved?90:48)*areaScale,w.evolved);
           if(shot) shot.fx='fire';
         }
       } else if(w.defId==='runetracer'){
         // 符文追踪器：随机方向，全屏反弹
-        const ang=rng(0,TAU);
-        for(let i=0;i<count;i++){
+        // 同屏最多 6 颗（进化后 4 道射线）；放不下的把伤害并入其余弹珠
+        const room=(w.evolved?MAX_RUNE_RAYS:MAX_RUNE_ORBS)-bullets.filter(b=>b.isBouncer).length;
+        if(room<=0){ w.cooldown=0.3; return; }
+        const orbs=Math.min(count,room), ang=rng(0,TAU), pace=spd*(w.evolved?1.7:1);
+        for(let i=0;i<orbs;i++){
           const b2={
             x:player.x,y:player.y,ox:player.x,oy:player.y,
-            vx:Math.cos(ang+i*0.3)*spd,vy:Math.sin(ang+i*0.3)*spd,
-            r:bulletR,color:'#a29bfe',
-            damage:dmg,range:99999,traveled:0,
-            owner:'player',aoe:w.evolved?60:0,pierce:999,
+            vx:Math.cos(ang+i*(w.evolved?TAU/orbs:0.3))*pace,vy:Math.sin(ang+i*(w.evolved?TAU/orbs:0.3))*pace,
+            r:bulletR,color:RUNE_ORB_COLOR,isRay:w.evolved,blast:w.evolved?95*areaScale:0,
+            damage:dmg*count/orbs,range:99999,traveled:0,
+            owner:'player',aoe:0,pierce:999,
             hit:new Set(),trail:[],
-            isBouncer:true,bounceLeft:w.evolved?99:12,
+            isBouncer:true,bounceLeft:w.evolved?8:5,
             isLaser:false,isGrenade:false,
           };
           bullets.push(b2);
@@ -3776,8 +3646,8 @@ function updateWeapons(delta){
         if(!target) return;
         const ang=Math.atan2(target.y-player.y,target.x-player.x);
         for(let i=0;i<count;i++){
-          const a=ang+(i-(count-1)/2)*0.18+rng(-def.spread||0,def.spread||0);
-          const shot=spawnBulletCustom(player.x,player.y,a,dmg*(w.evolved?2:1),spd*(w.evolved?1.5:1),rng2,bulletR,def.bulletColor,w.evolved?999:1,0,w.evolved);
+          const a=ang+(i-(count-1)/2)*0.09+rng(-def.spread||0,def.spread||0);
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd*(w.evolved?1.5:1),rng2,bulletR,def.bulletColor,(w.evolved?3:def.pierce)+(w.bonusPierce||0),0,w.evolved);
           if(shot) shot.fx='arcane';
         }
       }
@@ -3802,7 +3672,7 @@ function spawnBulletCustom(x,y,angle,damage,speed,range,r,color,pierce,aoe,evolv
 function updateBullets(delta){
   for(let i=bullets.length-1;i>=0;i--){
     const b=bullets[i];
-    b.trail.push({x:b.x,y:b.y}); if(b.trail.length>8) b.trail.shift();
+    b.trail.push({x:b.x,y:b.y}); if(b.trail.length>(b.isRay?16:8)) b.trail.shift();
 
     // 斧头重力（普通斧头有抛物线，死亡旋风进化后纯外扩不下落）
     if(b.isAxe){
@@ -3877,7 +3747,10 @@ function updateBullets(delta){
       if(bounced){
         b.bounceLeft--;
         b.hit.clear(); // 反弹后可重新击中已击中的敌人
-        b.color = BOUNCER_COLORS[(_bouncerColorIdx++)%BOUNCER_COLORS.length]; // 反弹变色
+        if(b.blast){
+          PixelBattle.rayBlast(b.x,b.y,b.blast);
+          for(const e of enemies) if(dist(b,e)<b.blast+e.r) dealDmg(e,b.damage*1.2);
+        }
         spawnParticles(b.x,b.y,b.color,8,100,.3);
         if(b.bounceLeft<0){ bullets.splice(i,1); continue; }
       }
@@ -3906,12 +3779,10 @@ function updateBullets(delta){
           b.hit.add(e.uid);
           PixelBattle.hit(b,e);
           if(b.aoe>0){
-            spawnShockwave(b.x,b.y,b.aoe*1.2,'#f39c12'); spawnShockwave(b.x,b.y,b.aoe*.7,'#fff');
-            spawnParticles(b.x,b.y,'#f9ca24',18,200,.55); spawnParticles(b.x,b.y,'#e17055',14,140,.45);
-            spawnParticles(b.x,b.y,'#fff',8,90,.30);
-            for(let k=0;k<10;k++){const sa=rng(-.5,.5)-Math.PI/2,ss=rng(40,120);particles.push({x:b.x+rng(-15,15),y:b.y+rng(-15,15),vx:Math.cos(sa)*ss,vy:Math.sin(sa)*ss,r:rng(5,11),color:'#2d3436',life:.7,maxLife:.7});}
+            spawnShockwave(b.x,b.y,b.aoe,'#f39c12');
             for(let k=0;k<enemies.length;k++) if(dist(b,enemies[k])<b.aoe) dealDmg(enemies[k],b.damage*(enemies[k].uid===e.uid?1:.65));
-            bullets.splice(i,1); break;
+            b.pierce--;if(b.pierce<=0) bullets.splice(i,1);
+            break;
           }
           dealDmg(e,b.damage);
           if(b.isLaser){spawnParticles(b.x,b.y,'#ff4757',6,120,.25);spawnParticles(b.x,b.y,'#fff',4,80,.18);}
@@ -3936,6 +3807,7 @@ function dealDmg(e,dmg){
   spawnParticles(e.x,e.y,e.color,4,60,.28);
   if(e.hp<=0){
      e.alive=false; killCount++; save.totalKills++;
+     addDaily('kills'); if(e.isBoss) addDaily('bosses');
      PixelBattle.death(e);
      awardEnemyUpgradeLoot(e);
      feedback.combo=feedback.comboTimer>0?feedback.combo+1:1;feedback.comboTimer=2.5;
@@ -3952,7 +3824,7 @@ function dealDmg(e,dmg){
        bossesDefeated++;
        Audio.bossKill();
         spawnBossDrop(e.x, e.y);
-        spawnChest(e.x, e.y); // Boss 必定掉宝箱
+        spawnChest(e.x, e.y, {boss:true, final:!!e.chapterBoss&&e.bossTier==='final'});
        if(arena.bossUid===e.uid){
          arena.active=false;
          arena.bossUid=-1;
@@ -4166,7 +4038,7 @@ function renderLevelUpInventory(){
     wBox.innerHTML = '';
     for(let i=0;i<6;i++){
       const w = player.weapons[i];
-      const def = w ? WEAPON_DEFS[w.defId] : null;
+      const def = w ? weaponInfo(w) : null;
       const cell = document.createElement('div');
       cell.className = 'lu-slot' + (def ? ' filled' : '');
       if(def) cell.innerHTML = PixelIcons.html(def.icon);
@@ -4196,16 +4068,19 @@ function renderLevelUpCards(cards){
     const isSuper = upg.type==='super';
     const isPassive = upg.type==='passive';
     const existingWeapon = upg.type==='weapon' ? player.weapons.find(w=>w.defId===upg.weaponId) : null;
-    const currentLv = isSuper ? 5 : isPassive ? (playerPassives[upg.passiveId]||0) : (existingWeapon ? existingWeapon.level : 0);
-    const isNew = !isSuper && currentLv === 0;
-    const targetStars = isSuper ? 5 : Math.min(5, currentLv + 1);
+    const currentLv = isSuper ? MAX_WEAPON_LEVEL : isPassive ? (playerPassives[upg.passiveId]||0) : (existingWeapon ? existingWeapon.level : 0);
+    const isSupply = upg.type==='supply';
+    const isNew = !isSuper && !isSupply && currentLv === 0;
+    const maxStars = isPassive ? PASSIVE_DEFS[upg.passiveId].max : MAX_WEAPON_LEVEL;
+    const targetStars = isSuper ? maxStars : currentLv + 1;
+    const gains = existingWeapon && !isSuper ? growthText(upg.weaponId, targetStars) : '';
 
     el.className = `card ${rClass}${isSuper?' card-super':''}${isPassive?' card-passive':' card-weapon'}`;
 
     let starsHtml = '';
-    for(let s=1; s<=5; s++){
+    for(let s=1; s<=(isSupply?0:maxStars); s++){
       const on = s <= targetStars;
-      starsHtml += `${PixelIcons.html(on?(isSuper?'starsuper':'star'):'staroff',18,'lu-star')}`;
+      starsHtml += `${PixelIcons.html(on?(isSuper?'starsuper':'star'):'staroff',17,'lu-star')}`;
     }
 
     const watermarkSvg = isPassive
@@ -4219,9 +4094,10 @@ function renderLevelUpCards(cards){
       </div>
       <div class="card-body">
         <div class="card-icon">${PixelIcons.html(upg.icon)}</div>
-        <div class="card-desc">${upg.desc}</div>
+        <div class="card-desc">${gains||upg.desc}</div>
         ${watermarkSvg}
       </div>
+      ${Evolutions.cardHint(upg)}
       <div class="card-stars">${starsHtml}</div>`;
 
     function pickThis(ev){
@@ -4361,9 +4237,17 @@ function trySweepSpawn(){
   }
 }
 
+// 最终 Boss 倒下后保持安全，直到玩家打开宝箱；45 秒未开则直接结算。
+let finalVictoryTime=0;
+function holdFinalVictory(delta){
+  finalVictoryTime+=delta;
+  player.invincible=Math.max(player.invincible,.3);
+  enemies.length=0; bullets=bullets.filter(b=>b.owner!=='enemy');
+  if(finalVictoryTime>45||!chestDrops.some(c=>c.final)) finishChapterMission();
+}
 function finishChapterMission(){
   if(!getMissionRules().chapter||pendingChapterBoss!=='final'||gState!=='play') return;
-  // The final victory screen opens immediately, so secure the remaining loot first.
+  // Secure loot still lying on the ground before the victory screen opens.
   for(const f of fragPickups) runFragments+=Math.round(f.amount*playerStats.gold);
   for(const e of equipDrops) runEquips.push(e.eq);
   fragPickups=[];equipDrops=[];
@@ -4390,7 +4274,7 @@ function advanceChapterWave(){
 }
 
 function updateChapterSpawner(delta){
-  if(pendingChapterBoss==='final'){finishChapterMission();return;}
+  if(pendingChapterBoss==='final'||chestTruceActive(delta)) return;
   if(pendingChapterBoss==='mini'){
     pendingChapterBoss=null;advanceChapterWave();return;
   }
@@ -4428,6 +4312,7 @@ function updateSpawner(delta){
   }
   if(gameTime>=MISSION_DURATION){ endRun(true); return; }
 
+  if(chestTruceActive(delta)) return;
   // boss阶段不刷普通怪
   if(!arena.active){
     spawnTimer-=delta;
@@ -4464,133 +4349,13 @@ function updateHUD(){
   document.getElementById('timerVal').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
   updateCombatHUD();
 }
-function updateWeaponUI(){
-  const bar = document.getElementById('weaponBar');
-  bar.innerHTML = '';
-
-  // ── 上排：武器（每行最多6格）──
-  if(player.weapons.length > 0){
-    const wLabel = document.createElement('div');
-    wLabel.className = 'wbar-row-label';
-    wLabel.textContent = '武器';
-    bar.appendChild(wLabel);
-
-    const wRow = document.createElement('div');
-    wRow.className = 'wbar-row';
-    player.weapons.forEach(w=>{
-      const def = WEAPON_DEFS[w.defId];
-      if(!def) return;
-      const el = document.createElement('div');
-      el.className = 'weapon-slot' + (w.evolved?' w-evolved':'');
-      el.innerHTML = `${PixelIcons.html(w.evolved&&EVOLVE_RECIPES[def.evolveTo]?.weapon===w.defId?def.evolveTo:def.icon)}<div class="weapon-lvl">Lv${w.level}</div>`;
-      wRow.appendChild(el);
-    });
-    bar.appendChild(wRow);
-  }
-
-  // ── 下排：被动（每行最多6格，超过6个自动换行）──
-  const passiveIds = Object.keys(playerPassives).filter(pid=>playerPassives[pid]>0);
-  if(passiveIds.length > 0){
-    const pLabel = document.createElement('div');
-    pLabel.className = 'wbar-row-label';
-    pLabel.textContent = '被动';
-    bar.appendChild(pLabel);
-
-    // 每6个一行，自动换行，不截断
-    for(let rowStart=0; rowStart<passiveIds.length; rowStart+=6){
-      const pRow = document.createElement('div');
-      pRow.className = 'wbar-row';
-      passiveIds.slice(rowStart, rowStart+6).forEach(pid=>{
-        const def = PASSIVE_DEFS[pid];
-        if(!def) return;
-        const lv = playerPassives[pid];
-        const el = document.createElement('div');
-        el.className = 'weapon-slot p-slot';
-        el.innerHTML = `${PixelIcons.html(def.icon)}<div class="weapon-lvl">Lv${lv}</div>`;
-        pRow.appendChild(el);
-      });
-      bar.appendChild(pRow);
-    }
-  }
-}
-
 // ── RENDER ──
 function render(){
   ctx.setTransform(renderDensity,0,0,renderDensity,0,0);
   ctx.clearRect(0,0,CW,CH);
   PixelBattle.render();
   drawCombatScreenFX();
-  drawRoulette();
-}
-
-function drawRoulette(){
-  if(!chestRoulette||gState!=='roulette') return;
-  const r=chestRoulette;
-  const progress=Math.min(1,r.spinTime/r.spinDuration);
-
-  // 半透明背景
-  ctx.fillStyle=`rgba(0,0,0,${0.7+progress*0.15})`;
-  ctx.fillRect(0,0,CW,CH);
-
-  // 标题
-  const tierLabel=r.tier===5?'神级宝箱！':r.tier===3?'大运宝箱！':'普通宝箱';
-  const tierColor=r.tier===5?'#f9ca24':r.tier===3?'#a29bfe':'#74b9ff';
-  ctx.font='bold 22px Courier New';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle=tierColor;ctx.fillText(tierLabel,CW/2,250);
-
-  // 轮盘格子
-  const cardW=100, cardH=70, gap=12;
-  const total=r.tier;
-  const startX=CW/2 - (total*(cardW+gap)-gap)/2;
-
-  r.picks.forEach((pick,idx)=>{
-    const cx=startX+idx*(cardW+gap)+cardW/2;
-    const cy=CH/2;
-    // 抖动动画（旋转快时）
-    const shake=(1-progress)*rng(-3,3);
-    const spinRot=(1-progress)*(Math.sin(shockRingTime*12+idx*2)*0.15);
-    ctx.save();
-    ctx.translate(cx+shake,cy);
-    ctx.rotate(spinRot);
-    // 卡片背景
-    const alpha=0.3+progress*0.7;
-    ctx.fillStyle=`rgba(20,20,40,${alpha})`;
-    ctx.strokeStyle=progress>0.9?tierColor:'rgba(255,255,255,0.3)';
-    ctx.lineWidth=progress>0.9?3:1.5;
-    ctx.beginPath();ctx.roundRect(-cardW/2,-cardH/2,cardW,cardH,10);ctx.fill();ctx.stroke();
-    // 图标
-    if(progress>0.3){
-      PixelIcons.draw(ctx,pick.icon,0,-8,32);
-      ctx.font=`bold 10px Courier New`;ctx.fillStyle='#fff';
-      ctx.fillText(pick.name,0,18);
-    } else {
-      // 旋转中显示问号
-      ctx.font='bold 28px monospace';ctx.fillStyle='rgba(255,255,255,0.5)';
-      ctx.fillText('?',0,0);
-    }
-    // 进度完成后显示升级提示
-    if(progress>=1){
-      ctx.font='bold 11px monospace';ctx.fillStyle=tierColor;
-      ctx.fillText('+1',0,30);
-    }
-    ctx.restore();
-  });
-
-  // 底部进度条
-  ctx.fillStyle='rgba(255,255,255,0.15)';
-  ctx.beginPath();ctx.roundRect(CW/2-100,CH-80,200,6,3);ctx.fill();
-  ctx.fillStyle=tierColor;
-  ctx.beginPath();ctx.roundRect(CW/2-100,CH-80,200*progress,6,3);ctx.fill();
-
-  // 提示文字
-  if(progress>=1){
-    ctx.font='bold 14px Courier New';ctx.textAlign='center';ctx.fillStyle='#fff';
-    ctx.fillText('升级完成！',CW/2,CH-55);
-  } else {
-    const dots='.'.repeat(Math.floor(shockRingTime*4)%4);
-    ctx.font='12px Courier New';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.5)';
-    ctx.fillText(`抽奖中${dots}`,CW/2,CH-55);
-  }
+  SlotMachine.draw(ctx);
 }
 
 // ── GAME LOOP ──
@@ -4612,7 +4377,7 @@ function gameLoop(ts){
       updateOrbitalSatellites(dt); updateDurianOrbs(dt); updateAxeProjectiles(dt);
       updateEnemies(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
-      if(pendingChapterBoss==='final'){finishChapterMission();feedback.accumulator=0;break;}
+      if(pendingChapterBoss==='final') holdFinalVictory(dt);
       updateGems(dt); updateFragPickups(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
       updateParticles(dt); updateShockwaves(dt); PixelBattle.update(dt); BossSkills.update(dt); updateArena(dt); updateBossDropItems(dt); updateEquipDrops(dt); updateTorches(dt); updateHiddenPassives(dt);
@@ -4621,7 +4386,7 @@ function gameLoop(ts){
       if(gState==='play') updateSpawner(dt);
       updateHUD();
     }
-    if(gState==='roulette'){ updateRoulette(dt); shockRingTime+=dt; updateParticles(dt); }
+    if(gState==='roulette'){ SlotMachine.update(dt); shockRingTime+=dt; updateParticles(dt); }
     }
     if(gState!=='play'&&gState!=='roulette'){feedback.accumulator=0;break;}
   }
@@ -4647,6 +4412,7 @@ function togglePause(){
   if(gState==='play'){
     clearControls();
     gState='pause';
+    Evolutions.closeCodex(); Evolutions.renderSkills();
     Audio.pauseBGM();
     document.getElementById('pauseWave').textContent  = wave+' / '+getMissionRules().maxWaves;
     document.getElementById('pauseKills').textContent = killCount;
@@ -4671,21 +4437,21 @@ function startMission(type){
 }
 
 function startGame(){
-  resetFeedback();PixelBattle.reset();BossSkills.reset();clearControls();
+  resetFeedback();PixelBattle.reset();BossSkills.reset();Evolutions.reset();clearControls();
   Audio.stopBGM();
   document.getElementById('pauseScreen').style.display='none';
   document.getElementById('resultsScreen').style.display='none';
   document.getElementById('levelupScreen').style.display='none';
   gameTime=0;dt=0;lastTs=0; killCount=0;totalDmgDealt=0;runFragments=0;runGold=0;runUpgradeMaterials=emptyUpgradeMaterials();runCompleted=false;
-  skillRefreshesLeft=1; save._patrolClaimed=false;
-  wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;pendingChapterBoss=null;
+  skillRefreshesLeft=1;
+  wave=1;waveTimer=0;spawnTimer=0.1; bossesDefeated=0;pendingChapterBoss=null;finalVictoryTime=0;
   bullets=[];enemies=[];gems=[];particles=[];shockwaves=[];fragPickups=[];orbitalSatellites=[];bossDropItems=[];equipDrops=[];runEquips=[];
   durianOrbs=[]; axeProjectiles=[]; durianAngle=0;
-  bibleOrbs=[]; bibleAngle=0; waterZones=[]; waterCooldown=0; _waterAngle=0;
-  lightningCooldown=0; lightningBolts=[]; birdBombs=[]; birdBombZones=[]; birdAngle=[0,Math.PI];
+  bibleOrbs=[]; bibleAngle=0; waterZones=[]; waterHits={}; waterCooldown=0; _waterAngle=0;
+  lightningCooldown=0; lightningBolts=[]; lightningEchoes=[]; birdBombs=[]; birdBombZones=[]; birdAngle=[0,Math.PI];
   birdCooldowns={peachone:0,ebonywings:0,vandalier:0};
   birdCooldowns={peachone:0,ebonywings:0}; garlicAura={hitCooldowns:{},timer:0};
-  chestDrops=[]; chestRoulette=null; eliteScheduleIdx=0;
+  chestDrops=[]; SlotMachine.reset(); eliteScheduleIdx=0;
   torches=[]; torchDrops=[]; torchSpawnTimer=0; magnetActive=0; freezeActive=0; freezeTimer=0;
   // 重置被动属性
   playerPassives={};
@@ -4711,14 +4477,16 @@ function startGame(){
     hpRegen:b.regen+(eb.regen||0),
     pickupRange:52+b.pickupRange,
     armorPct:Math.min(0.85, b.armor+(eb.armor||0)),
-    extraShot:0, _shroudActive:false,
+    _shroudActive:false,
   });
   if(save.shopPurchased['extraHp50']){player.hp+=50;player.maxHp+=50;}
   if(save.shopPurchased['startWithGem']) player.pickupRange+=80;
   if(save.shopPurchased['startRegen'])   player.hpRegen+=2;
-  player.weapons.push(createWeapon('wand')); // 初始武器：魔杖
+  const starter={type:'weapon',weaponId:'wand'}; // 初始武器：魔杖
+  applyUpgrade(starter);
+  if(save.shopPurchased['startPistolLv2']) applyUpgrade(starter); // 商店「魔杖精通」
   cam.x=player.x; cam.y=player.y;
-  genMap(); updateHUD(); updateWeaponUI();
+  genMap(); updateHUD();
   document.getElementById('waveVal').textContent=1;
   document.getElementById('irFragments').textContent=0;
   document.getElementById('irGold').textContent=0;
@@ -4732,6 +4500,7 @@ function startGame(){
 function endRun(completed){
   if(gState==='results'||gState==='lobby') return;
   runCompleted=completed;
+  addDaily('runs'); save._patrolClaimed=false; writeSave();
   clearControls();
   gState='results'; cancelAnimationFrame(animFrame);
   Audio.stopBGM();
@@ -4944,6 +4713,9 @@ const Audio = (() => {
     setMuted(muted){if(masterGain)masterGain.gain.setTargetAtTime(muted?0:.38,ctx.currentTime,.03);},
     bossWarn(){if(!ctx)return;const t=ctx.currentTime;playOsc(196,'sawtooth',t,.16,.12);playOsc(147,'sawtooth',t+.15,.26,.14);},
     bossSlam(){if(!ctx)return;const t=ctx.currentTime;playNoise(t,.22,.2,140);playOsc(72,'sine',t,.26,.3);},
+    chestOpen(){if(!ctx)return;const t=ctx.currentTime;[392,523,659].forEach((f,i)=>playOsc(f,'triangle',t+i*.08,.16,.2));},
+    slotPull(){if(!ctx)return;const t=ctx.currentTime;playNoise(t,.1,.2,900);playOsc(150,'square',t+.05,.12,.16);},
+    slotStop(n){if(!ctx)return;const t=ctx.currentTime;playOsc(330+n*110,'square',t,.09,.16);playNoise(t,.05,.18,1800);},
     dash(){if(!ctx)return;playNoise(ctx.currentTime,.12,.12,1600);playOsc(360,'sine',ctx.currentTime,.08,.12);},
     startBGM() {
       init();
@@ -5098,6 +4870,7 @@ document.addEventListener('click',      ()=>Audio.init(), {once:true});
 
 PixelIcons.hydrate();
 PixelActors.hydrate();
+PixelScenes.init();
 renderLobby();
 initializePolish();
 PixelBattle.startTrial();

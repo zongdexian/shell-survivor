@@ -144,6 +144,7 @@ const PixelIcons=(()=>{
     back:full(`......w....... .....ww....... ....www....... ...wwwwwwwww.. ..wwwwwwwwww.. ...wwwwwwwWW.. ....www....... .....ww....... ......w.......`),
     check:full(`............l. ...........ll. ..........lle. .l.......lle.. .ll.....lle... ..lle..lle.... ...llllle..... ....llle...... .....le.......`),
     shard:half(`......l .....ll ....lwl ...llwe ..llwle ..llwee ..elwee ..elleE ..eeleE ...eeEE ....eEE .....EE`),
+    ray:full(`............VV ...........VvV ..........VvwV .v......VvwvV. ..v....VvwvV.. ...v..VvwvV... ....vVvwvV.... ....VvwwvV.... ...VvwwwvvVv.. ..VvwYYwvV..v. ..VvwYYwvV.... ..VvvwwvvV.... ...VVvvVV..... .....VV.......`),
     spark:half(`......v ......v .....vw ...vvww vvvwwww vvvwwww ...vvww .....vw ......v ......v`),
   };
   // Each game id maps to a drawing plus optional colour swaps, so an evolved weapon stays recognisable.
@@ -151,13 +152,13 @@ const PixelIcons=(()=>{
   const ICONS={
     bible:['book'],emptytome:['book',{b:COLORS.r,B:COLORS.R,y:COLORS.R}],unholyvespers:['book',{b:COLORS.V,B:COLORS.u,y:COLORS.v}],
     holywater:['flask'],laborra:['flask',{b:COLORS.V,c:COLORS.v,B:COLORS.u}],potion:['flask',{b:COLORS.r,c:COLORS.p,B:COLORS.R}],
-    runetracer:['orb'],lightning:['bolt',{y:COLORS.v,Y:'#ffffff'}],thunderloop:['bolt',{y:COLORS.c,Y:'#ffffff'}],energy:['bolt'],
+    runetracer:['orb'],nofuture:['ray'],lightning:['bolt',{y:COLORS.v,Y:'#ffffff'}],thunderloop:['bolt',{y:COLORS.c,Y:'#ffffff'}],energy:['bolt'],
     mana:['lyre'],mannajewel:['gem',{c:COLORS.Y,b:COLORS.y,B:COLORS.g}],
     peachone:['bird'],ebonywings:['bird',{w:'#5a5282',W:'#7f76b0',k:COLORS.y,o:'#d9995a'}],vandalier:['bird',{w:COLORS.v,W:COLORS.y}],
     bloodytear:['whip',{m:COLORS.r,M:COLORS.R}],holywand:['wand',{y:COLORS.c,Y:'#ffffff',m:COLORS.W,M:COLORS.s,v:COLORS.b}],
     thousandedge:['daggers'],deathspiral:['axe',{s:COLORS.V,W:COLORS.v,w:'#f0e2ff',S:COLORS.u}],heavensword:['sword',GOLD],
     hellfire:['fire',{r:COLORS.u,o:COLORS.V,y:COLORS.v,Y:'#ffffff'}],souleater:['garlic',{w:COLORS.V,W:COLORS.u,e:COLORS.r,m:COLORS.r}],
-    corridor:['watch',{w:COLORS.u,k:COLORS.c,g:COLORS.V,y:COLORS.v}],shroud:['cape'],
+shroud:['cape'],
     spinach:['leaf'],candelabrador:['candles'],spellbinder:['amulet'],rosary:['amulet',{v:COLORS.r}],duplicator:['cards'],pummarola:['heart'],stonemask:['mask'],
     attractorb:['magnet'],tiramisu:['cake'],speed:['boots',{m:COLORS.b,M:COLORS.B,n:COLORS.c}],
     staroff:['star',{y:'#4a5170',Y:'#5a6284',g:'#3b4260'}],starsuper:['star',{y:COLORS.r,Y:COLORS.p,g:COLORS.R}],stopwatch:['watch'],

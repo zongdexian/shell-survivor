@@ -35,6 +35,7 @@ const PixelActors=(()=>{
       if(size)img.style.cssText=`width:${size}px;height:${size}px`;
       el.replaceWith(img);
     }
+    for(const el of document.querySelectorAll('[data-boss]'))el.src=PixelIcons.url('boss-'+el.dataset.boss,boss(el.dataset.boss).canvases[0],3);
   }
 
   // ── Monsters ──

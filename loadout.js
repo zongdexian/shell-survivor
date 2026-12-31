@@ -1,16 +1,8 @@
 'use strict';
 
-// The same six silhouettes are used in equipment slots, inventory and detail cards.
-const EQUIPMENT_ICON_PATHS={
-  weapon:'<path d="m28 5 5 1-1 5-14 16-6-6Z" fill="#c8e8ea"/><path d="m28 5-12 19m-7-6 12 12M6 31l8-8"/><path d="m5 30 3-3 5 5-3 3Z" fill="#b58a5c"/>',
-  gloves:'<path d="M13 30 9 21l-3-7q0-4 3-3l4 6V8q0-4 3-3l1 10V5q3-3 4 1l1 10V8q3-3 4 1v9l2-5q3-3 4 1l-2 10-5 7Z" fill="#bb9c80"/><path d="M13 28h14v7H13Z" fill="#779fa3"/><path d="M17 19v5m5-5v5"/>',
-  ring:'<ellipse cx="20" cy="25" rx="10" ry="10" fill="none" stroke="#e2bd78" stroke-width="5"/><path d="m13 9 4-5h6l4 5-7 9Z" fill="#9be0cf"/><path d="m13 9 7 9 7-9M13 9h14m-7-5v14" stroke="#e0fff0" stroke-width="1"/>',
-  helmet:'<path d="M8 28V17a12 12 0 0 1 24 0v11l-8 5h-8Z" fill="#98b8c1"/><path d="M20 5v25M9 17l9 4v6l-9-3m22-7-9 4v6l9-3"/><path d="M18 5V2h4v3" stroke="#e3c78c" stroke-width="3"/>',
-  armor:'<path d="m12 6 8 4 8-4 9 7-5 9-5-3 2 16H11l2-16-5 3-5-9Z" fill="#789ca8"/><path d="m12 6 8 9 8-9M20 15v19m-8-6h16"/><path d="m17 17 3-2 3 2v6l-3 3-3-3Z" fill="#e0c58b"/>',
-  boots:'<path d="M10 5h16l-1 17 9 5v7H8l-2-7 5-7Z" fill="#a98d73"/><path d="M10 5h17v7H10Z" fill="#8cb6b2"/><path d="M8 30h25M16 16h8m-8 5h7"/><path d="m27 26 5 3" stroke="#e7d3a8"/>',
-};
+// The same six drawings are used in equipment slots, inventory and detail cards.
 function equipmentIcon(slot){
-  return `<svg class="gear-icon" viewBox="0 0 40 40" fill="none" stroke="#263440" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EQUIPMENT_ICON_PATHS[slot]||EQUIPMENT_ICON_PATHS.ring}</svg>`;
+  return PixelIcons.html(EQUIP_SLOTS[slot]?.icon||'ring',0,'gear-icon');
 }
 
 function migrateEquipmentSave(data){

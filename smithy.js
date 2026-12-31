@@ -42,7 +42,7 @@ function renderInventoryMaterials(grid){
     cell.dataset.material=resource.id;
     cell.setAttribute('aria-label',`${resource.name}，数量 ${resource.amount}`);
     cell.title=`${resource.name} × ${resource.amount}`;
-    cell.innerHTML=(resource.id==='gold'?'<span class="inventory-coin" aria-hidden="true">✦</span>':`<span class="blueprint-icon">${equipmentIcon(resource.id)}</span>`)+`<b class="inventory-stack-count">${formatResourceCount(resource.amount)}</b>`;
+    cell.innerHTML=(resource.id==='gold'?PixelIcons.html('coin',0,'inventory-coin'):`<span class="blueprint-icon">${equipmentIcon(resource.id)}</span>`)+`<b class="inventory-stack-count">${formatResourceCount(resource.amount)}</b>`;
     cell.onclick=()=>showInventoryMaterial(resource.id);
     grid.appendChild(cell);
   }
@@ -52,7 +52,7 @@ function showInventoryMaterial(id){
   if(gState!=='lobby'||(id!=='gold'&&!UPGRADE_MATERIAL_NAMES[id]))return;
   const isGold=id==='gold',name=isGold?'金币':UPGRADE_MATERIAL_NAMES[id],amount=isGold?save.gold:save.upgradeMaterials[id];
   const card=document.getElementById('equipModalCard');card.classList.remove('equipment-detail');
-  card.innerHTML=`<div class="forge-eyebrow">INVENTORY / MATERIAL</div><div class="material-detail-icon">${isGold?'<span class="inventory-coin">✦</span>':`<span class="blueprint-icon">${equipmentIcon(id)}</span>`}</div><h2 class="material-detail-title">${name}</h2><div class="material-detail-count">拥有 <b>${amount.toLocaleString('zh-CN')}</b></div><p class="material-detail-description">${isGold?'用于装备升级。击败敌人、拾取金币和完成副本均可获得。':`用于升级${EQUIP_SLOTS[id].name}装备。<br>小怪有 5% 概率掉落 1 张随机图纸；Boss 必定掉落 1–5 张随机部位图纸。`}<br>战斗所得需在结算页提取。</p><button class="btn-close-modal" onclick="closeEquipModal()">关闭</button>`;
+  card.innerHTML=`<div class="forge-eyebrow">INVENTORY / MATERIAL</div><div class="material-detail-icon">${isGold?PixelIcons.html('coin',0,'inventory-coin'):`<span class="blueprint-icon">${equipmentIcon(id)}</span>`}</div><h2 class="material-detail-title">${name}</h2><div class="material-detail-count">拥有 <b>${amount.toLocaleString('zh-CN')}</b></div><p class="material-detail-description">${isGold?'用于装备升级。击败敌人、拾取金币和完成副本均可获得。':`用于升级${EQUIP_SLOTS[id].name}装备。<br>小怪有 5% 概率掉落 1 张随机图纸；Boss 必定掉落 1–5 张随机部位图纸。`}<br>战斗所得需在结算页提取。</p><button class="btn-close-modal" onclick="closeEquipModal()">关闭</button>`;
   const modal=document.getElementById('equipModal');modal.setAttribute('aria-label',name+'详情');modal.style.display='flex';
 }
 function renderEquipmentDetail(eq){
@@ -70,7 +70,7 @@ function renderEquipmentDetail(eq){
     <div class="equipment-hero"><div class="modal-ico" style="--rarity:${rarity.color}">${equipmentIcon(eq.slotType)}</div><div><div class="modal-name" style="color:${rarity.color}">${eq.name}</div><div class="modal-rar">${rarity.name} · ${EQUIP_SLOTS[eq.slotType].name}${isEquipped?' · 已装备':''}</div><div class="equipment-level">Lv.<b>${eq.level}</b><span> / ${MAX_EQUIPMENT_LEVEL}</span>${cost?`<i>→ Lv.${eq.level+1}</i>`:'<i>MAX</i>'}</div></div></div>
     <div class="equipment-level-track"><span style="width:${eq.level}%"></span></div>
     <div class="upgrade-stats">${statRows}</div>
-    ${cost?`<div class="upgrade-costs"><div class="${goldEnough?'':'insufficient'}"><span>◉ 金币</span><b>${cost.gold}</b><small>拥有 ${save.gold.toLocaleString('zh-CN')}</small></div><div class="${materialEnough?'':'insufficient'}"><span>${UPGRADE_MATERIAL_NAMES[eq.slotType]}</span><b>${cost.materials}</b><small>拥有 ${save.upgradeMaterials[eq.slotType]}</small></div></div>`:'<div class="max-level-message">✦ Lv.100 · 满级装备</div>'}
+    ${cost?`<div class="upgrade-costs"><div class="${goldEnough?'':'insufficient'}"><span>${PixelIcons.html('coin',16)} 金币</span><b>${cost.gold}</b><small>拥有 ${save.gold.toLocaleString('zh-CN')}</small></div><div class="${materialEnough?'':'insufficient'}"><span>${UPGRADE_MATERIAL_NAMES[eq.slotType]}</span><b>${cost.materials}</b><small>拥有 ${save.upgradeMaterials[eq.slotType]}</small></div></div>`:'<div class="max-level-message">Lv.100 · 满级装备</div>'}
     <p class="upgrade-status" role="status">${status}</p>
     <button class="upgrade-equipment-button" id="upgradeEquipmentButton" ${canUpgrade?'':'disabled'} onclick="upgradeEquipment(${eq.uid})">${cost?'升级装备 · Lv.'+(eq.level+1):'已达最高等级'}</button>
     <p class="upgrade-explain">每级增加基础属性的 5% · 图纸通过战斗与副本获取</p>
@@ -175,10 +175,10 @@ function awardEnemyUpgradeLoot(enemy){
   document.getElementById('irGold').textContent=formatResourceCount(runGold);
 }
 function appendUpgradeLootResults(container){
-  const gold=document.createElement('div');gold.className='loot-chip gold-loot';gold.textContent='◉ 金币 ×'+runGold;container.appendChild(gold);
+  const gold=document.createElement('div');gold.className='loot-chip gold-loot';gold.innerHTML=PixelIcons.html('coin',16)+' 金币 ×'+runGold;container.appendChild(gold);
   for(const [slot,name] of Object.entries(UPGRADE_MATERIAL_NAMES)){
     if(runUpgradeMaterials[slot]<=0)continue;
-    const chip=document.createElement('div');chip.className='loot-chip material-loot';chip.textContent=name+' ×'+runUpgradeMaterials[slot];container.appendChild(chip);
+    const chip=document.createElement('div');chip.className='loot-chip material-loot';chip.innerHTML=equipmentIcon(slot)+' '+name+' ×'+runUpgradeMaterials[slot];container.appendChild(chip);
   }
 }
 document.addEventListener('keydown',event=>{

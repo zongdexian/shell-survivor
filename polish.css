@@ -673,3 +673,18 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ffd819;outli
 .loot-chip{background:#ffffff08;border:1px solid #a9edce30;padding:7px;border-radius:8px;font-size:10px;color:#d1e2d8}
 @media(max-width:500px){#phoneFrame{border-radius:0;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Pixel icons */
+.px-icon{display:inline-block;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex-shrink:0;user-select:none}
+.weapon-slot .px-icon{width:27px;height:27px}
+.lu-slot .px-icon{width:100%;height:100%}
+.card-icon .px-icon{width:64px!important;height:64px!important}
+.lu-star.px-icon{filter:none}
+.bot-side-btn .px-icon{margin-top:-16px}
+.lobby-side-col .px-icon,.mid-act-ico .px-icon,.balloon-gift-float .px-icon,.nav-btn .px-icon{filter:drop-shadow(0 2px 0 #0a0d1a99)}
+.nav-battle-emblem .px-icon{margin-top:-26px}
+.lobby-side-col,.lobby-mid-actions{background:#1a2342b8;box-shadow:inset 0 0 0 2px #46578a80}
+.chapter-select-modal{background:linear-gradient(180deg,#141b38,#22305a 45%,#0f152b)}
+.cs-desc-box{background:#1a2342d9;box-shadow:inset 0 0 0 2px #46578a80}
+.loot-chip .gear-icon{width:18px;height:18px}
+.piggy-tag .px-icon{margin-right:2px}

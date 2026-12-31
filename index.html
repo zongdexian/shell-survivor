@@ -10,14 +10,11 @@
 <meta name="theme-color" content="#111922">
 <title>弹壳特攻</title>
 <!-- iOS 主屏幕图标 -->
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="apple-touch-icon" sizes="152x152" href="icon.png">
-<link rel="apple-touch-icon" sizes="167x167" href="icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=mage-1">
 <!-- Android / 通用图标 -->
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=mage-1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=mage-1">
+<link rel="manifest" href="manifest.json?v=mage-1">
 <style>
 /* ===== RESET & BASE ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -727,9 +724,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 }
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
-<link rel="stylesheet" href="polish.css?v=lock-tabs-1">
-<link rel="stylesheet" href="loadout.css?v=survivor-ui-1">
-<link rel="stylesheet" href="smithy.css?v=loot-2">
+<link rel="stylesheet" href="polish.css?v=pixel-6">
+<link rel="stylesheet" href="loadout.css?v=pixel-6">
+<link rel="stylesheet" href="smithy.css?v=pixel-6">
 </head>
 <body>
 <div id="app">
@@ -740,7 +737,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   <div id="statusBar">
     <div class="survivor-profile">
       <div class="profile-avatar" aria-hidden="true">
-        <img src="assets/lemon-alchemist.png" alt="" width="30" height="32" style="object-fit:contain" draggable="false">
+        <i data-hero="bust" data-size="34"></i>
       </div>
       <div class="profile-info">
         <div class="profile-name">玩家62834173</div>
@@ -753,21 +750,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <div class="res-chips">
       <div class="res-chip energy-chip" title="体力">
         <span class="rc-ico" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="20" height="20"><path d="M16 2 5 15h7l-2 11 13-14h-7Z" fill="#ffd41d" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+          <i data-px="energy" data-size="22"></i>
           <i class="rc-plus">+</i>
         </span>
         <span class="res-chip-val" id="resEnergy">66/60</span>
       </div>
       <div class="res-chip gem-chip" title="绿宝石/碎片">
         <span class="rc-ico" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="20" height="20"><polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#52ec27" stroke="#151515" stroke-width="2"/><polygon points="14,6 21,10 21,18 14,22 7,18 7,10" fill="#a8ff78"/></svg>
+          <i data-px="shard" data-size="22"></i>
           <i class="rc-plus">+</i>
         </span>
         <span class="res-chip-val" id="resFragments">0</span>
       </div>
       <div class="res-chip gold-chip" title="金币">
         <span class="rc-ico" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="20" height="20"><circle cx="14" cy="14" r="11" fill="#ffd31a" stroke="#151515" stroke-width="2"/><circle cx="14" cy="14" r="7" fill="#f3a808"/></svg>
+          <i data-px="coin" data-size="22"></i>
           <i class="rc-plus">+</i>
         </span>
         <span class="res-chip-val" id="resGold">0</span>
@@ -790,54 +787,54 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
         <!-- 顶部章节标题与最高生存时间 -->
         <div class="lobby-chapter-header" onclick="openChapterSelect()">
-          <div class="mission-map-badge" id="missionMapBadge">6.城郊绿地</div>
+          <div class="mission-map-badge" id="missionMapBadge">6.夜色深林</div>
           <div class="lobby-best-time" id="missionBestTime">最高生存时间: 14分 35秒</div>
         </div>
 
         <!-- 左侧悬浮功能栏 -->
         <div class="lobby-side-col left-col">
           <button class="side-ico-btn" onclick="switchTab('shop')">
-            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="8" y="18" width="26" height="22" rx="4" fill="#2589f5" stroke="#151515" stroke-width="2.5"/><rect x="6" y="13" width="30" height="8" rx="3" fill="#4aa3ff" stroke="#151515" stroke-width="2.5"/><rect x="18" y="13" width="6" height="27" fill="#ff4242" stroke="#151515" stroke-width="2"/><path d="M21 13c-6-8-12-3-8 0m8 0c6-8 12-3 8 0" fill="none" stroke="#ff4242" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="36" r="6" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="26" cy="39" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="gift" data-size="42"></i>
             <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn" onclick="switchTab('shop')">
-            <svg viewBox="0 0 48 48" width="40" height="40"><g transform="rotate(-10 24 24)"><rect x="6" y="11" width="36" height="26" rx="5" fill="#ffc917" stroke="#151515" stroke-width="2.5"/><rect x="10" y="15" width="28" height="18" rx="3" fill="#ffe46b"/><text x="24" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="#b87400" stroke-width="1">M</text></g></svg>
+            <i data-px="ticket" data-size="42"></i>
           </button>
           <button class="side-ico-btn" onclick="switchTab('agent')">
-            <svg viewBox="0 0 48 48" width="40" height="40"><path d="M26 7 39 20h-7v16H20V20h-7Z" fill="#ff4747" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><polygon points="14,22 22,27 19,36 10,34 8,25" fill="#52ec27" stroke="#151515" stroke-width="2"/><circle cx="29" cy="36" r="6" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="21" cy="39" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="growth" data-size="42"></i>
           </button>
           <button class="side-ico-btn" onclick="switchTab('shop')">
-            <svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 12h6l5 20h19l5-14H14" fill="#2596ff" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="38" r="4" fill="#444" stroke="#151515" stroke-width="2"/><circle cx="33" cy="38" r="4" fill="#444" stroke="#151515" stroke-width="2"/><circle cx="23" cy="16" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/><circle cx="31" cy="17" r="5" fill="#ffd21e" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="cart" data-size="42"></i>
             <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn piggy-btn" onclick="claimPiggyBank()">
-            <span class="piggy-tag"><i>◆</i>2400</span>
-            <svg viewBox="0 0 48 48" width="40" height="40"><ellipse cx="24" cy="29" rx="15" ry="12" fill="#ffc419" stroke="#151515" stroke-width="2.5"/><circle cx="12" cy="28" r="5" fill="#ffda54" stroke="#151515" stroke-width="2"/><circle cx="16" cy="24" r="2" fill="#151515"/><path d="M18 16 14 11l7 2m10 3 4-5-7 2" fill="#ffc419" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="piggy-tag"><i data-px="shard" data-size="12"></i>2400</span>
+            <i data-px="piggy" data-size="42"></i>
           </button>
         </div>
 
         <!-- 右侧悬浮功能栏 -->
         <div class="lobby-side-col right-col">
           <button class="side-ico-btn labeled" onclick="showToast('每日任务进行中：击败怪物可获得碎片与图纸')">
-            <svg viewBox="0 0 48 48" width="38" height="38"><rect x="10" y="7" width="26" height="32" rx="4" fill="#f7e2bf" stroke="#151515" stroke-width="2.5"/><line x1="15" y1="15" x2="29" y2="15" stroke="#8c6d46" stroke-width="2.5"/><line x1="15" y1="22" x2="27" y2="22" stroke="#8c6d46" stroke-width="2.5"/><path d="M16 12 36 28l-4 5L12 17Z" fill="#ff9224" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="tasks" data-size="40"></i>
             <span>任务中心</span>
             <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn labeled" onclick="showToast('公会驻地已开启')">
-            <svg viewBox="0 0 48 48" width="38" height="38"><path d="M10 22v18h28V22" fill="#e6ecf5" stroke="#151515" stroke-width="2.5"/><path d="M6 23 24 8l18 15-4 4-14-12-14 12Z" fill="#2395ff" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="12" rx="2" fill="#6b788c" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="castle" data-size="40"></i>
             <span>公会</span>
           </button>
           <button class="side-ico-btn labeled" onclick="showToast('好友支援在线')">
-            <svg viewBox="0 0 48 48" width="38" height="38"><circle cx="30" cy="17" r="7" fill="#2395ff" stroke="#151515" stroke-width="2.5"/><path d="M20 36c0-6 5-10 11-10s10 4 10 10Z" fill="#2395ff" stroke="#151515" stroke-width="2.5"/><circle cx="19" cy="18" r="8" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/><path d="M8 38c0-7 5-12 12-12s12 5 12 12Z" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/></svg>
+            <i data-px="friends" data-size="40"></i>
             <span>我的好友</span>
             <i class="red-bang">!</i>
           </button>
           <button class="side-ico-btn labeled" onclick="switchTab('character')">
-            <svg viewBox="0 0 48 48" width="38" height="38"><rect x="10" y="10" width="28" height="29" rx="8" fill="#ffd21e" stroke="#151515" stroke-width="2.5"/><path d="M10 25h28v10a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z" fill="#e8453c" stroke="#151515" stroke-width="2.5"/><rect x="15" y="22" width="5" height="9" rx="2" fill="#d9e2ec" stroke="#151515" stroke-width="2"/><rect x="28" y="22" width="5" height="9" rx="2" fill="#d9e2ec" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="backpack" data-size="40"></i>
             <span>我的背包</span>
           </button>
           <button class="side-ico-btn labeled" onclick="switchTab('dungeon')">
-            <svg viewBox="0 0 48 48" width="38" height="38"><path d="M12 36 22 12l16 14Z" fill="#ffd21e" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="12" r="4" fill="#ff4747" stroke="#151515" stroke-width="2"/><circle cx="14" cy="16" r="3" fill="#52ec27" stroke="#151515" stroke-width="2"/></svg>
+            <i data-px="event" data-size="40"></i>
             <span>活动中心</span>
             <i class="red-bang">!</i>
           </button>
@@ -845,13 +842,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
         <!-- 气球礼盒浮标 -->
         <button class="balloon-gift-float" onclick="claimPatrolReward()" aria-label="限时活动">
-          <svg viewBox="0 0 56 64" width="48" height="54">
-            <circle cx="28" cy="14" r="9" fill="#46a8ff" stroke="#151515" stroke-width="2.2"/>
-            <circle cx="17" cy="19" r="9" fill="#ff4d6b" stroke="#151515" stroke-width="2.2"/>
-            <circle cx="39" cy="20" r="9" fill="#63e832" stroke="#151515" stroke-width="2.2"/>
-            <rect x="15" y="34" width="24" height="20" rx="3" fill="#2994ff" stroke="#151515" stroke-width="2.4"/>
-            <rect x="24" y="34" width="6" height="20" fill="#ff4d79" stroke="#151515" stroke-width="2"/>
-          </svg>
+          <i data-px="balloons" data-size="50"></i>
           <span>03天 07时</span>
         </button>
 
@@ -862,23 +853,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <div class="lobby-mid-actions">
           <button class="mid-act-btn" onclick="openChapterSelect()">
             <div class="mid-act-ico">
-              <svg viewBox="0 0 56 50" width="48" height="42">
-                <rect x="6" y="10" width="44" height="32" rx="5" fill="#3a4152" stroke="#151515" stroke-width="3"/>
-                <rect x="8" y="12" width="40" height="12" rx="3" fill="#d9e4f2" stroke="#151515" stroke-width="2.5"/>
-                <rect x="21" y="10" width="14" height="26" rx="2" fill="#18b8ff" stroke="#151515" stroke-width="2.5"/>
-                <rect x="24" y="17" width="8" height="14" rx="1" fill="#49f227" stroke="#151515" stroke-width="2"/>
-              </svg>
+              <i data-px="chest" data-size="46"></i>
             </div>
             <span>章节宝箱</span>
           </button>
           <button class="mid-act-btn" onclick="claimPatrolReward()">
             <div class="mid-act-ico">
-              <svg viewBox="0 0 56 50" width="48" height="42">
-                <circle cx="28" cy="24" r="20" fill="#ffd21e" stroke="#151515" stroke-width="3"/>
-                <path d="M15 35V22h7v-6h8v10h7v9Z" fill="#363e4f" stroke="#151515" stroke-width="2"/>
-                <circle cx="16" cy="34" r="8" fill="#fff" stroke="#151515" stroke-width="2.4"/>
-                <path d="M16 30v4l3 2" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
+              <i data-px="compass" data-size="46"></i>
               <i class="red-bang">!</i>
             </div>
             <span>巡逻</span>
@@ -888,26 +869,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <!-- 底部操作区：日常挑战 + 开始游戏 + 每日活动 -->
         <div class="lobby-bottom-actions">
           <button class="bot-side-btn left-trap" onclick="switchTab('dungeon')">
-            <svg viewBox="0 0 56 48" width="44" height="38">
-              <path d="M16 28c-6-2-8-10-2-14 4-8 18-10 24-2 5 6 2 16-6 18l-4 8-12-4Z" fill="#e83828" stroke="#151515" stroke-width="2.8" stroke-linejoin="round"/>
-            </svg>
+            <i data-px="demon" data-size="44"></i>
             <span>日常挑战</span>
           </button>
 
           <button class="btn-go" id="btnGo" onclick="onBtnGoTap()">
             <span class="btn-go-title">开始游戏</span>
             <span class="btn-go-cost">
-              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 2 4 13h6l-2 9 11-12h-6Z" fill="#ffd41d" stroke="#151515" stroke-width="2" stroke-linejoin="round"/></svg>
+              <i data-px="energy" data-size="18"></i>
               x 5
             </span>
           </button>
 
           <button class="bot-side-btn right-trap" onclick="switchTab('dungeon')">
-            <svg viewBox="0 0 56 48" width="44" height="38">
-              <polygon points="8,36 16,14 28,18 40,12 48,34 34,40 22,35" fill="#58d638" stroke="#151515" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M36 6c5 0 8 4 8 8 0 6-8 15-8 15s-8-9-8-15c0-4 3-8 8-8Z" fill="#a8b5c8" stroke="#151515" stroke-width="2.5"/>
-              <circle cx="36" cy="14" r="3" fill="#151515"/>
-            </svg>
+            <i data-px="map" data-size="44"></i>
             <span>每日活动</span>
             <i class="red-bang">!</i>
           </button>
@@ -916,7 +891,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <!-- 章节选择界面（点击中央浮岛弹出，完全对应 出击主界面2.png） -->
         <div class="chapter-select-modal hidden" id="chapterSelectModal">
           <div class="cs-ribbon">
-            <span id="csRibbonTitle">6.城郊绿地</span>
+            <span id="csRibbonTitle">6.夜色深林</span>
           </div>
           <div class="cs-stage-row">
             <button class="cs-side-island left" id="mapArrowL" onclick="slideMission(-1)" aria-label="上一章"></button>
@@ -924,10 +899,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             <button class="cs-side-island right" id="mapArrowR" onclick="slideMission(1)" aria-label="下一章"></button>
           </div>
           <div class="cs-desc-box" id="csDescBox">
-            这里已经距离城市很远了，一些城市中不常见的生物也没能幸免......
+            月光照不进的古老深林，沉睡的遗迹与苔藓守卫正在苏醒......
           </div>
           <button class="cs-select-btn" onclick="closeChapterSelect()">选择</button>
-          <button class="cs-back-btn" onclick="closeChapterSelect()" aria-label="返回">⬅</button>
+          <button class="cs-back-btn" onclick="closeChapterSelect()" aria-label="返回"><i data-px="back" data-size="34"></i></button>
         </div>
 
         <!-- 兼容旧逻辑的隐藏节点 -->
@@ -952,8 +927,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             </div>
             <div class="character-showcase">
               <div class="character-halo"></div>
-              <img class="character-portrait" src="assets/lemon-alchemist.png" alt="柠檬炼金师，头顶三片绿叶、佩戴圆框护目镜、手持酸柠药剂瓶的炼金法师" draggable="false">
-              <div class="character-caption"><strong>柠檬炼金师</strong><span>酸柠气泡 · 法师</span></div>
+              <i data-hero="full" class="character-portrait"></i>
+              <div class="character-caption"><strong>星焰法师</strong><span>火焰与雷霆 · 法师</span></div>
             </div>
             <div class="equipment-column" id="equipmentRight">
               <button class="equip-slot" id="slot-helmet" onclick="openEquipSlot('helmet')" aria-label="头盔装备位"></button>
@@ -969,7 +944,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
         <div>
           <div class="inventory-header">
             <div class="inv-title">装备背包 <span>INVENTORY</span></div>
-            <button class="synthesis-entry" id="synthesisButton" onclick="openSynthesis()"><span>✦</span> 装备合成</button>
+            <button class="synthesis-entry" id="synthesisButton" onclick="openSynthesis()"><span><i data-px="anvil" data-size="18"></i></span> 装备合成</button>
           </div>
           <div class="inventory-grid" id="inventoryGrid"></div>
           <p class="inventory-empty" id="inventoryEmpty" hidden>背包暂无装备，完成战役或挑战副本即可获得。</p>
@@ -980,10 +955,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <!-- 特工强化 -->
     <div class="tab-page" id="tab-agent">
       <div class="agent-hero">
-        <div class="agent-avatar"><img src="assets/lemon-alchemist.png" alt="柠檬炼金师" width="54" height="58" style="object-fit:contain" draggable="false"></div>
+        <div class="agent-avatar"><i data-hero="bust" data-size="58"></i></div>
         <div class="agent-meta">
-          <div class="agent-name">柠檬炼金师</div>
-          <div class="agent-stars" id="agentStars">★★★☆☆</div>
+          <div class="agent-name">星焰法师</div>
+          <div class="agent-stars" id="agentStars"></div>
           <div class="agent-lv">等级 <span id="agentLevel">1</span></div>
         </div>
       </div>
@@ -994,11 +969,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <div class="tab-page" id="tab-dungeon">
       <div class="loadout-heading"><div><span>EXPEDITIONS</span><h2>副本挑战</h2></div><span class="dungeon-badge">可重复挑战</span></div>
       <section class="dungeon-card">
-        <div class="dungeon-art" aria-hidden="true"><div class="portal-rings"></div><div class="portal-door"><span>✦</span></div><div class="portal-ground"></div><i class="portal-star star-one">✧</i><i class="portal-star star-two">✧</i><span class="portal-label">THE ECLIPSE VAULT</span></div>
+        <div class="dungeon-art" aria-hidden="true"><div class="portal-rings"></div><div class="portal-door"><span><i data-px="spark" data-size="72"></i></span></div><div class="portal-ground"></div><i class="portal-star star-one"><i data-px="spark" data-size="18"></i></i><i class="portal-star star-two"><i data-px="spark" data-size="18"></i></i><span class="portal-label">THE ECLIPSE VAULT</span></div>
         <div class="dungeon-copy"><div class="dungeon-kicker">01 / 装备试炼</div><h3>月蚀遗迹</h3><p>穿过星门，击败遗迹守卫，带回属于你的宝藏。</p>
           <div class="dungeon-facts"><span><b>5</b>挑战波次</span><span><b>2</b>守关 Boss</span><span><b>免费</b>不限次数</span></div>
-          <div class="dungeon-rewards"><span>通关额外奖励</span><strong>◈ 60 碎片</strong><strong>◉ 200 金币</strong><strong class="rare-reward">稀有装备 × 1</strong><strong class="rare-reward">六类图纸各 × 2</strong></div>
-          <button class="btn-go" id="btnDungeon" onclick="startMission('dungeon')">进入副本 <span>↗</span></button>
+          <div class="dungeon-rewards"><span>通关额外奖励</span><strong><i data-px="shard" data-size="16"></i> 60 碎片</strong><strong><i data-px="coin" data-size="16"></i> 200 金币</strong><strong class="rare-reward">稀有装备 × 1</strong><strong class="rare-reward">六类图纸各 × 2</strong></div>
+          <button class="btn-go" id="btnDungeon" onclick="startMission('dungeon')">进入副本</button>
           <p class="dungeon-record">已提取通关奖励 <b id="dungeonClearCount">0</b> 次</p>
         </div>
       </section>
@@ -1020,71 +995,40 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   <div id="bottomNav">
     <button class="nav-btn locked" onclick="switchTab('shop')" id="nav-shop" aria-label="商店（未开放）">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <rect x="11" y="24" width="34" height="22" rx="3" fill="#638756" stroke="#151515" stroke-width="3"/>
-          <rect x="8" y="42" width="40" height="6" rx="2" fill="#7c8799" stroke="#151515" stroke-width="2.6"/>
-          <rect x="18" y="30" width="20" height="10" rx="2" fill="#a8eefc" stroke="#151515" stroke-width="2.2"/>
-          <path d="M8 14h40l3 11H5Z" fill="#ff8914" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 14h8v11h-8zm16 0h8v11h-8z" fill="#fff" stroke="#151515" stroke-width="2.4"/>
-        </svg>
+        <i data-px="stall" data-size="42"></i>
       </span>
       <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+        <i data-px="lock" data-size="20"></i>
       </span>
     </button>
     <button class="nav-btn locked" onclick="switchTab('character')" id="nav-character" aria-label="装备（未开放）">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <path d="M16 10h24l-5 14H21Z" fill="#7d8ea3" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M14 22 28 16l14 6v14c0 9-14 15-14 15S14 45 14 36Z" fill="#d9e4f0" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M19 25 28 21l9 4v10c0 6-9 10-9 10s-9-4-9-10Z" fill="#189aff" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/>
-          <polygon points="28,25 30,30 35,32 30,34 28,39 26,34 21,32 26,30" fill="#fff"/>
-        </svg>
+        <i data-px="helmet" data-size="42"></i>
       </span>
       <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+        <i data-px="lock" data-size="20"></i>
       </span>
     </button>
     <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission" aria-label="战斗">
       <span class="nav-icon nav-battle-emblem">
-        <svg viewBox="0 0 88 76" width="68" height="58">
-          <!-- 交叉双剑 -->
-          <path d="M16 8 68 60m0-52L16 60" stroke="#151515" stroke-width="11" stroke-linecap="round"/>
-          <path d="M18 10 66 58M66 10 18 58" stroke="#99aab8" stroke-width="6" stroke-linecap="round"/>
-          <rect x="13" y="5" width="12" height="8" rx="2" transform="rotate(45 19 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
-          <rect x="63" y="5" width="12" height="8" rx="2" transform="rotate(-45 69 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
-          <!-- 中央大金星 -->
-          <polygon points="44,10 53,27 72,29 58,42 62,60 44,51 26,60 30,42 16,29 35,27" fill="#ffd91a" stroke="#151515" stroke-width="3.6" stroke-linejoin="round"/>
-          <polygon points="44,14 51,28 66,30 55,40 58,54 44,47" fill="#f5ad00"/>
-        </svg>
+        <i data-px="battle" data-size="52"></i>
       </span>
       <span class="nav-battle-txt">战斗</span>
     </button>
     <button class="nav-btn locked" onclick="switchTab('agent')" id="nav-agent" aria-label="强化（未开放）">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <circle cx="28" cy="28" r="19" fill="#2388f5" stroke="#151515" stroke-width="3"/>
-          <path d="M13 18a19 19 0 0 1 30 0c-6 6-24 6-30 0Z" fill="#e83838" stroke="#151515" stroke-width="2.4"/>
-          <polygon points="28,17 31,24 38,25 33,30 34,37 28,33 22,37 23,30 18,25 25,24" fill="#e6effa" stroke="#151515" stroke-width="2.2" stroke-linejoin="round"/>
-        </svg>
+        <i data-px="anvil" data-size="42"></i>
       </span>
       <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+        <i data-px="lock" data-size="20"></i>
       </span>
     </button>
     <button class="nav-btn locked" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战（未开放）">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <g transform="rotate(-38 28 28)">
-            <rect x="17" y="8" width="22" height="40" rx="5" fill="#6ae826" stroke="#151515" stroke-width="3"/>
-            <rect x="15" y="7" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
-            <rect x="15" y="41" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
-            <path d="M22 20c5 4 7 12 12 16m0-16c-5 4-7 12-12 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
-        </svg>
+        <i data-px="portal" data-size="42"></i>
       </span>
       <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
+        <i data-px="lock" data-size="20"></i>
       </span>
     </button>
   </div>
@@ -1109,13 +1053,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <div id="hudRight">
         <div class="rr-chip gold-chip">
           <span class="rr-chip-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#ffd41a" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="12" r="6" fill="#eba007"/></svg>
+            <i data-px="coin" data-size="20"></i>
           </span>
           <span id="irGold">0</span>
         </div>
         <div class="rr-chip kill-chip">
           <span class="rr-chip-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="4" fill="#7ca86e" stroke="#151515" stroke-width="2.2"/><path d="M6 10l4 4m0-4-4 4m8-4 4 4m0-4-4 4" stroke="#151515" stroke-width="2" stroke-linecap="round"/></svg>
+            <i data-px="skull" data-size="20"></i>
           </span>
           <span id="combatKills">0</span>
         </div>
@@ -1129,13 +1073,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       </div>
       <div id="lvBadge">LV.1</div>
       <div class="xp-chest-badge" aria-hidden="true">
-        <svg viewBox="0 0 44 38" width="36" height="31">
-          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#fff" stroke-width="4"/>
-          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#151515" stroke-width="2.4"/>
-          <path d="M5 17h34" stroke="#151515" stroke-width="2.5"/>
-          <rect x="18" y="13" width="8" height="10" rx="3" fill="#ffd926" stroke="#151515" stroke-width="2.2"/>
-          <circle cx="22" cy="18" r="1.8" fill="#151515"/>
-        </svg>
+        <i data-px="chest" data-size="38"></i>
       </div>
     </div>
 
@@ -1180,23 +1118,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <div class="lu-inv-row" id="luInventoryBar">
         <div class="lu-tray weapons-tray">
           <div class="lu-tray-cap weapon-cap" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="20" height="20">
-              <circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="14" cy="14" r="2.5" fill="#fff"/>
-              <path d="M14 2v5m0 14v5M2 14h5m14 0h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
+            <i data-px="sword" data-size="22"></i>
           </div>
           <div class="lu-tray-slots" id="luWeaponSlots"></div>
         </div>
         <div class="lu-tray passives-tray">
           <div class="lu-tray-slots" id="luPassiveSlots"></div>
           <div class="lu-tray-cap passive-cap" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="20" height="20">
-              <rect x="4" y="4" width="20" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/>
-              <path d="M9 14h5v-5m0 5 5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="14" cy="9" r="2" fill="#fff"/>
-              <circle cx="19" cy="19" r="2" fill="#fff"/>
-            </svg>
+            <i data-px="shield" data-size="22"></i>
           </div>
         </div>
       </div>
@@ -1221,7 +1150,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     </div>
     <!-- Pause overlay -->
     <div class="g-overlay" id="pauseScreen">
-      <div class="pause-title">⏸ 暂停</div>
+      <div class="pause-title">暂停</div>
       <div class="pause-subtitle">游戏已暂停</div>
       <div class="pause-stats">
         <div class="pause-stat">当前波次 <span id="pauseWave">1 / 50</span></div>
@@ -1231,7 +1160,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       </div>
       <div class="comfort-settings"><button id="soundToggle" onclick="toggleSound()" aria-pressed="true">声音 开</button><button id="motionToggle" onclick="toggleMotion()" aria-pressed="true">震动 开</button></div>
       <p class="pause-controls">WASD / 方向键移动 · 空格冲刺 · Esc 暂停<br>手机：拖动移动，另一只手点击冲刺</p>
-      <button class="g-btn" onclick="togglePause()">继续行动 →</button>
+      <button class="g-btn" onclick="togglePause()">继续行动</button>
       <button class="g-btn secondary" style="margin-top:6px;" onclick="abandonAndReturn()">返回基地</button>
     </div>
     <!-- Results overlay -->
@@ -1249,9 +1178,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="polish.js?v=monsters-1"></script>
-<script src="loadout.js?v=forge-1"></script>
-<script src="smithy.js?v=loot-2"></script>
+<script src="pixelicons.js?v=pixel-6"></script>
+<script src="pixelactors.js?v=pixel-6"></script>
+<script src="polish.js?v=pixel-6"></script>
+<script src="loadout.js?v=pixel-6"></script>
+<script src="smithy.js?v=pixel-6"></script>
+<script src="pixelfx.js?v=pixel-6"></script>
+<script src="bossskills.js?v=pixel-6"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1296,12 +1229,12 @@ function defaultSave(){
 
 // ── 装备系统定义 ──
 const EQUIP_SLOTS = {
-  weapon:  { name:'武器',   icon:'⚔️',  statKey:'damage',      desc:'提升武器伤害' },
-  gloves:  { name:'手套',   icon:'🧤',  statKey:'damage',      desc:'提升武器伤害' },
-  ring:    { name:'戒指',   icon:'💍',  statKey:'regen',       desc:'提升生命回复' },
-  helmet:  { name:'头盔',   icon:'⛑️',  statKey:'maxHp',       desc:'提升最大HP' },
-  armor:   { name:'衣服',   icon:'👕',  statKey:'armor',       desc:'提升护甲减伤' },
-  boots:   { name:'鞋子',   icon:'👟',  statKey:'speed',       desc:'提升移动速度' },
+  weapon:  { name:'武器',   icon:'sword',  statKey:'damage',      desc:'提升武器伤害' },
+  gloves:  { name:'手套',   icon:'gloves',  statKey:'damage',      desc:'提升武器伤害' },
+  ring:    { name:'戒指',   icon:'ring',  statKey:'regen',       desc:'提升生命回复' },
+  helmet:  { name:'头盔',   icon:'helmet',  statKey:'maxHp',       desc:'提升最大HP' },
+  armor:   { name:'衣服',   icon:'armor',  statKey:'armor',       desc:'提升护甲减伤' },
+  boots:   { name:'鞋子',   icon:'boots',  statKey:'speed',       desc:'提升移动速度' },
 };
 
 const EQUIP_RARITIES = {
@@ -1390,31 +1323,31 @@ function writeSave(){ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }
 loadSave();
 
 const AGENT_STAT_DEFS = {
-  maxHp:      {icon:'❤️', name:'最大生命值', desc:'+30 HP / 级', costBase:30, costMult:1.4, apply:lv=>lv*30},
-  damage:     {icon:'⚔️', name:'武器伤害',   desc:'+8% / 级',    costBase:40, costMult:1.5, apply:lv=>lv*0.08},
-  speed:      {icon:'👟', name:'移动速度',   desc:'+5% / 级',    costBase:30, costMult:1.4, apply:lv=>lv*0.05},
-  armor:      {icon:'🛡️',name:'护甲减伤',   desc:'+6% / 级',    costBase:50, costMult:1.6, apply:lv=>lv*0.06},
-  regen:      {icon:'💊', name:'生命回复',   desc:'+1 HP/s / 级',costBase:45, costMult:1.5, apply:lv=>lv*1},
-  pickupRange:{icon:'🧲', name:'吸取范围',   desc:'+50 / 级',    costBase:25, costMult:1.3, apply:lv=>lv*50},
+  maxHp:      {icon:'heart', name:'最大生命值', desc:'+30 HP / 级', costBase:30, costMult:1.4, apply:lv=>lv*30},
+  damage:     {icon:'sword', name:'武器伤害',   desc:'+8% / 级',    costBase:40, costMult:1.5, apply:lv=>lv*0.08},
+  speed:      {icon:'speed', name:'移动速度',   desc:'+5% / 级',    costBase:30, costMult:1.4, apply:lv=>lv*0.05},
+  armor:      {icon:'shield',name:'护甲减伤',   desc:'+6% / 级',    costBase:50, costMult:1.6, apply:lv=>lv*0.06},
+  regen:      {icon:'potion', name:'生命回复',   desc:'+1 HP/s / 级',costBase:45, costMult:1.5, apply:lv=>lv*1},
+  pickupRange:{icon:'magnet', name:'吸取范围',   desc:'+50 / 级',    costBase:25, costMult:1.3, apply:lv=>lv*50},
 };
 function statCost(k){ const d=AGENT_STAT_DEFS[k],lv=save.agentStats[k].level; return Math.round(d.costBase*Math.pow(d.costMult,lv)); }
 function getPermBonus(){ const b={}; for(const k in AGENT_STAT_DEFS) b[k]=AGENT_STAT_DEFS[k].apply(save.agentStats[k].level); return b; }
 function agentLevel(){ let t=0; for(const k in save.agentStats) t+=save.agentStats[k].level; return Math.max(1,t); }
-function agentStars(){ const s=Math.min(5,Math.floor(agentLevel()/4)+1); return '★'.repeat(s)+'☆'.repeat(5-s); }
+function agentStars(){ const s=Math.min(5,Math.floor(agentLevel()/4)+1); return Array.from({length:5},(_,i)=>PixelIcons.html(i<s?'star':'staroff',20)).join(''); }
 
 const SHOP_ITEMS = [
-  {id:'startPistolLv2',icon:'🔫',name:'手枪初始Lv2', desc:'每局手枪初始已是2级', cost:80},
-  {id:'extraHp50',     icon:'❤️',name:'紧急医疗包',  desc:'每局初始+50 HP',    cost:60},
-  {id:'startWithGem',  icon:'🧲',name:'初始磁场',    desc:'初始吸取范围+80',    cost:50},
-  {id:'bossDropMore',  icon:'💎',name:'精英战利品',  desc:'BOSS掉落碎片×2',    cost:120},
-  {id:'xpBoost',       icon:'⭐',name:'经验加速器',  desc:'局内经验获取+25%',   cost:100},
-  {id:'startRegen',    icon:'💊',name:'战斗回复剂',  desc:'初始2HP/s回复',      cost:90},
+  {id:'startPistolLv2',icon:'pistol',name:'手枪初始Lv2', desc:'每局手枪初始已是2级', cost:80},
+  {id:'extraHp50',     icon:'heartplus',name:'紧急医疗包',  desc:'每局初始+50 HP',    cost:60},
+  {id:'startWithGem',  icon:'magnet',name:'初始磁场',    desc:'初始吸取范围+80',    cost:50},
+  {id:'bossDropMore',  icon:'gem',name:'精英战利品',  desc:'BOSS掉落碎片×2',    cost:120},
+  {id:'xpBoost',       icon:'star',name:'经验加速器',  desc:'局内经验获取+25%',   cost:100},
+  {id:'startRegen',    icon:'potion',name:'战斗回复剂',  desc:'初始2HP/s回复',      cost:90},
 ];
 
 // ── Lobby UI ──
 function switchTab(tab){
   if(tab!=='mission'){
-    showToast('🔒 该功能暂未开放');
+    showToast('该功能暂未开放');
     return;
   }
   document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
@@ -1457,15 +1390,15 @@ function renderEquipStats(){
   const bar = document.getElementById('equipStatsBar');
   const fmt = formatEquipmentStat;
   const rows = [
-    {icon:'⚔️', label:'伤害加成', key:'damage'},
-    {icon:'❤️', label:'生命值',   key:'maxHp'},
-    {icon:'🛡️',label:'护甲减伤', key:'armor'},
-    {icon:'👟', label:'移动速度', key:'speed'},
-    {icon:'💊', label:'生命回复', key:'regen'},
+    {icon:'sword', label:'伤害加成', key:'damage'},
+    {icon:'heart', label:'生命值',   key:'maxHp'},
+    {icon:'shield',label:'护甲减伤', key:'armor'},
+    {icon:'speed', label:'移动速度', key:'speed'},
+    {icon:'potion', label:'生命回复', key:'regen'},
   ];
   bar.innerHTML = rows.map(r=>`
     <div class="equip-stat-item">
-      <span class="equip-stat-ico">${r.icon}</span>
+      <span class="equip-stat-ico">${PixelIcons.html(r.icon,18)}</span>
       <span style="color:#888;flex:1">${r.label}</span>
       <span class="equip-stat-val">${b[r.key]>0?fmt(r.key,b[r.key]):'—'}</span>
     </div>`).join('');
@@ -1560,33 +1493,30 @@ function showToast(msg){
 // ── 关卡定义 ──
 const MISSIONS = [
   {
-    id:'normal', name:'6.城郊绿地', icon:'🌿',
+    id:'normal', name:'6.夜色深林', icon:'leaf',
     bestTime:'14分 35秒',
-    desc:'这里已经距离城市很远了，一些城市中不常见的生物也没能幸免......',
+    desc:'月光照不进的古老深林，沉睡的遗迹与苔藓守卫正在苏醒......',
     diff:'普通难度', diffClass:'diff-normal',
     bg:{ sky:'#4a7c3f', ground:'#2d5a27', accent:'#6aaa5a' },
-    char:'🧑‍✈️',
-    rewards:['🔩 金属碎片','⚔️ 装备'],
+    rewards:['金属碎片','装备'],
     req:0, reqText:'',
   },
   {
-    id:'hard', name:'7.荒漠沙丘', icon:'🏜️',
+    id:'hard', name:'7.荒漠沙丘', icon:'fire',
     bestTime:'09分 20秒',
     desc:'烈日炙烤着荒芜的沙丘，潜伏在黄沙下的变异虫群正在苏醒......',
     diff:'精英难度', diffClass:'diff-hard',
     bg:{ sky:'#c4903a', ground:'#8b6020', accent:'#e6b050' },
-    char:'🧑‍✈️',
-    rewards:['🔩 更多碎片','⚔️ 稀有装备↑'],
+    rewards:['更多碎片','稀有装备↑'],
     req:100, reqText:'累计击杀 100 敌人解锁',
   },
   {
-    id:'boss', name:'8.极寒冰原', icon:'🧊',
+    id:'boss', name:'8.极寒冰原', icon:'gem',
     bestTime:'06分 15秒',
     desc:'暴风雪封锁了整片冰原，唯有最强特工才能突破凛冬领主的防线......',
     diff:'地狱难度', diffClass:'diff-boss',
     bg:{ sky:'#2a4a8a', ground:'#1a3060', accent:'#4a80d0' },
-    char:'🧑‍✈️',
-    rewards:['🌟 传说装备','🔩 极大量碎片'],
+    rewards:['传说装备','极大量碎片'],
     req:500, reqText:'累计击杀 500 敌人解锁',
   },
 ];
@@ -1598,7 +1528,7 @@ function renderLobby(){
   updateGoldDisplay();
   document.getElementById('resFragments').textContent = save.fragments;
   document.getElementById('resTotalKills').textContent = save.totalKills;
-  document.getElementById('agentStars').textContent = agentStars();
+  document.getElementById('agentStars').innerHTML = agentStars();
   document.getElementById('agentLevel').textContent  = agentLevel();
   const lvEl = document.getElementById('lobbyLvNum');
   if(lvEl) lvEl.textContent = Math.max(10, agentLevel());
@@ -1613,19 +1543,17 @@ function renderMissionTab(){
   // 地图背景 Canvas 绘制
   const canvas = document.getElementById('missionMapCanvas');
   if(canvas){
-    const ctx2 = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    drawMissionMap(ctx2, W, H, m);
+    PixelBattle.drawLobby(canvas.getContext('2d'), canvas.width, canvas.height, m.id);
   }
   const csCanvas = document.getElementById('csPreviewCanvas');
-  if(csCanvas && typeof drawChapterSelectIsland === 'function'){
-    drawChapterSelectIsland(csCanvas.getContext('2d'), csCanvas.width, csCanvas.height, m);
+  if(csCanvas){
+    PixelBattle.drawChapterIsland(csCanvas.getContext('2d'), csCanvas.width, csCanvas.height, m.id);
   }
 
   // 关卡名徽章与最高生存时间
   document.getElementById('missionMapBadge').textContent = m.name;
   const bestEl = document.getElementById('missionBestTime');
-  if(bestEl) bestEl.textContent = unlocked ? `最高生存时间: ${m.bestTime}` : `🔒 ${m.reqText}`;
+  if(bestEl) bestEl.textContent = unlocked ? `最高生存时间: ${m.bestTime}` : m.reqText;
   const csTitle = document.getElementById('csRibbonTitle');
   if(csTitle) csTitle.textContent = m.name;
   const csDesc = document.getElementById('csDescBox');
@@ -1647,7 +1575,7 @@ function renderMissionTab(){
   }
 
   // 底部信息卡片
-  document.getElementById('micIcon').textContent = m.icon;
+  document.getElementById('micIcon').innerHTML = PixelIcons.html(m.icon,24);
   document.getElementById('micName').textContent = m.name;
   document.getElementById('micGoal').textContent = m.id==='normal'?'15 波 · 击败最终 Boss':'60 波 · 生存挑战';
   const diffEl = document.getElementById('micDiff');
@@ -1683,94 +1611,13 @@ function claimPatrolReward(){
     save.gold = (save.gold||0) + 120;
     save.fragments = (save.fragments||0) + 25;
     writeSave(); renderLobby();
-    showToast('✨ 领取巡逻收益：金币 +120 · 绿宝石 +25');
+    showToast('领取巡逻收益：金币 +120 · 绿宝石 +25');
   } else {
     showToast('巡逻队伍正在搜集物资，完成一局战斗可再次领取');
   }
 }
 function claimPiggyBank(){
-  showToast('🐷 存钱罐已累积 2400 绿宝石！参与战斗可继续积累');
-}
-
-function drawMissionMap(ctx2, W, H, m){
-  drawMissionIllustration(ctx2,W,H,m);
-}
-
-function drawMapDecorations(ctx2, W, H, m){
-  ctx2.save();
-  if(m.id === 'normal'){
-    // 绿野：树木
-    const trees = [[0.1,0.45],[0.2,0.42],[0.75,0.44],[0.85,0.41],[0.92,0.47]];
-    trees.forEach(([xr,yr])=>{
-      // 树干
-      ctx2.fillStyle='#5a3a1a';
-      ctx2.fillRect(W*xr-4, H*yr, 8, H*0.14);
-      // 树冠
-      ctx2.beginPath();
-      ctx2.arc(W*xr, H*(yr-0.04), W*0.06, 0, Math.PI*2);
-      ctx2.fillStyle = m.bg.accent;
-      ctx2.fill();
-    });
-    // 草地纹理
-    for(let i=0;i<20;i++){
-      ctx2.beginPath();
-      const gx = W*(0.05+i*0.05), gy = H*0.55;
-      ctx2.moveTo(gx, gy);
-      ctx2.lineTo(gx-3, gy-8);
-      ctx2.lineTo(gx+3, gy-8);
-      ctx2.closePath();
-      ctx2.fillStyle = shiftColor(m.bg.accent, 10);
-      ctx2.fill();
-    }
-  } else if(m.id === 'hard'){
-    // 沙漠：沙丘 + 仙人掌
-    ctx2.beginPath();
-    ctx2.moveTo(0, H*0.55);
-    for(let i=0;i<=10;i++){
-      const sx = W*i/10;
-      const sy = H*0.55 - Math.sin(i*0.8)*H*0.05;
-      ctx2.lineTo(sx, sy);
-    }
-    ctx2.lineTo(W, H*0.55); ctx2.closePath();
-    ctx2.fillStyle = m.bg.accent;
-    ctx2.fill();
-    // 仙人掌
-    [[0.15,0.5],[0.8,0.48]].forEach(([xr,yr])=>{
-      ctx2.fillStyle='#3a6a20';
-      ctx2.fillRect(W*xr-5, H*(yr-0.1), 10, H*0.15);
-      ctx2.fillRect(W*xr-18, H*(yr-0.06), 14, 7);
-      ctx2.fillRect(W*xr+5, H*(yr-0.04), 14, 7);
-    });
-  } else if(m.id === 'boss'){
-    // 冰川：冰块 + 雪地
-    // 雪地
-    ctx2.beginPath();
-    ctx2.moveTo(0, H*0.56);
-    for(let i=0;i<=20;i++){
-      const sx=W*i/20, sy=H*0.56 - Math.abs(Math.sin(i*1.3))*H*0.02;
-      ctx2.lineTo(sx,sy);
-    }
-    ctx2.lineTo(W,H*0.56);ctx2.lineTo(W,H);ctx2.lineTo(0,H);ctx2.closePath();
-    ctx2.fillStyle='#ccddf0';
-    ctx2.fill();
-    // 冰柱
-    [[0.1,0.54],[0.2,0.5],[0.7,0.52],[0.85,0.48]].forEach(([xr,yr])=>{
-      ctx2.beginPath();
-      const cx=W*xr, cy=H*yr, tw=W*0.04, th=H*0.1;
-      ctx2.moveTo(cx-tw/2,cy);ctx2.lineTo(cx+tw/2,cy);ctx2.lineTo(cx,cy-th);ctx2.closePath();
-      ctx2.fillStyle='rgba(180,220,255,0.8)';
-      ctx2.fill();
-      ctx2.strokeStyle='rgba(255,255,255,0.5)';ctx2.lineWidth=1;ctx2.stroke();
-    });
-  }
-  ctx2.restore();
-}
-
-function shiftColor(hex, amount){
-  const r = Math.min(255, Math.max(0, parseInt(hex.slice(1,3),16)+amount));
-  const g = Math.min(255, Math.max(0, parseInt(hex.slice(3,5),16)+amount));
-  const b = Math.min(255, Math.max(0, parseInt(hex.slice(5,7),16)+amount));
-  return `rgb(${r},${g},${b})`;
+  showToast('存钱罐已累积 2400 绿宝石！参与战斗可继续积累');
 }
 
 function slideMission(dir){
@@ -1799,7 +1646,7 @@ function renderAgentTab(){
       :`+${b[k]} HP`;
     rows.innerHTML+=`
       <div class="stat-card">
-        <div class="stat-ico">${def.icon}</div>
+        <div class="stat-ico">${PixelIcons.html(def.icon,32)}</div>
         <div class="stat-body">
           <div class="stat-lbl">${def.name} <span style="color:#444">Lv${st.level}/${st.max}</span></div>
           <div class="stat-val">${bonusTxt}</div>
@@ -1807,7 +1654,7 @@ function renderAgentTab(){
         </div>
         <div>
           <button class="btn-upg" ${maxed||!canAfford?'disabled':''} onclick="upgradeAgentStat('${k}')">${maxed?'满':'升级'}</button>
-          ${!maxed?`<div class="upg-cost">🔩${cost}</div>`:''}
+          ${!maxed?`<div class="upg-cost">${PixelIcons.html('shard',14)}${cost}</div>`:''}
         </div>
       </div>`;
   }
@@ -1824,10 +1671,10 @@ function renderShopTab(){
   SHOP_ITEMS.forEach(item=>{
     const owned=save.shopPurchased[item.id], can=save.fragments>=item.cost;
     grid.innerHTML+=`<div class="shop-card">
-      <div class="shop-ico">${item.icon}</div>
+      <div class="shop-ico">${PixelIcons.html(item.icon,40)}</div>
       <div class="shop-body"><div class="shop-nm">${item.name}</div><div class="shop-desc">${item.desc}</div></div>
       <div style="text-align:center;flex-shrink:0;">
-        <button class="btn-buy" ${owned||!can?'disabled':''} onclick="buyItem('${item.id}')">${owned?'✅':'🔩'+item.cost}</button>
+        <button class="btn-buy" ${owned||!can?'disabled':''} onclick="buyItem('${item.id}')">${owned?PixelIcons.html('check',18):PixelIcons.html('shard',16)+item.cost}</button>
         ${owned?'<div class="shop-owned">已激活</div>':''}
       </div>
     </div>`;
@@ -1887,11 +1734,6 @@ const CELL_H = 1280;
 // 世界坐标保持大数，但对 CELL_W/H 取模实现无限循环
 const WORLD_W=9999999, WORLD_H=9999999;  // 伪无限大，实际通过取模循环
 
-// ── 主角图片资源 ──
-const _playerImg = new Image();
-_playerImg.src = 'assets/lemon-alchemist.png';
-// 图片原始尺寸 80×122，绘制时按角色半径缩放
-const PLAYER_IMG_W = 80, PLAYER_IMG_H = 122;
 let _breathPhase = 0; // 呼吸动画计时器
 
 let gState='lobby', gameTime=0, dt=0, lastTs=0, animFrame=0;
@@ -1938,29 +1780,6 @@ const joystick={active:false,touchId:null,bx:0,by:0,dx:0,dy:0,magnitude:0,maxR:4
 //  武器系统 — 参考《吸血鬼幸存者》重设计
 //  武器类型：bullet(子弹) | orbit(环绕) | zone(范围) | throw(投掷)
 // ════════════════════════════════════════════════════════════
-// 图片在定义技能时预加载，界面与战斗共用同一份资源。
-function loadSkillIcon(src,fallback){
-  const image=new Image();
-  image.alt=fallback;
-  image.draggable=false;
-  image.src=src;
-  return image;
-}
-function skillIconHTML(icon){
-  return typeof icon==='string'?icon:icon.outerHTML;
-}
-function drawSkillIcon(icon,x,y,size){
-  if(typeof icon==='string'||!icon.complete||!icon.naturalWidth){
-    ctx.font=`${size}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(icon.alt||icon,x,y);
-    return;
-  }
-  const scale=size/Math.max(icon.naturalWidth,icon.naturalHeight);
-  const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
-  ctx.imageSmoothingQuality='high';
-  ctx.drawImage(icon,x-w/2,y-h/2,w,h);
-}
-
 // ════════════════════════════════════════════════════════════
 //  武器基础定义（1级原版数值矩阵）
 //  cd=冷却秒数 | dmg=基础伤害 | cnt=初始数量 | prc=穿透数(-1=无限)
@@ -1968,14 +1787,14 @@ function drawSkillIcon(icon,x,y,size){
 // ════════════════════════════════════════════════════════════
 const WEAPON_DEFS={
   // 鞭子：CD=1.35s，伤害15，1次，穿透无限，体积1.0，瞬发0.15s
-  whip:      {id:'whip',      name:'鞭子',      icon:'🪱',type:'whip',
+  whip:      {id:'whip',      name:'鞭子',      icon:'whip',type:'whip',
               cd:1.35, fireRate:1/1.35, damage:15, range:150, count:1,
               bulletColor:'#f39c12',bulletR:10, pierce:-1, duration:0.15,
               desc:'左右水平挥击，穿透所有敌人',
               evolveWith:'pummarola', evolveTo:'bloodytear'},
 
   // 魔杖：CD=1.2s，伤害10，1发，穿透1人，体积1.0
-  wand:      {id:'wand',      name:'魔杖',      icon:'🪄',type:'bullet',
+  wand:      {id:'wand',      name:'魔杖',      icon:'wand',type:'bullet',
               cd:1.2,  fireRate:1/1.2,  damage:10, range:320, count:1,
               bulletColor:'#a29bfe',bulletR:5, spread:.04, bulletSpeed:420,
               pierce:1, duration:3.0,
@@ -1983,7 +1802,7 @@ const WEAPON_DEFS={
               evolveWith:'emptytome', evolveTo:'holywand'},
 
   // 小刀：CD=1.0s，伤害10，1发，穿透1，体积1.0，弹速快
-  knife:     {id:'knife',     name:'小刀',      icon:'🔪',type:'bullet',
+  knife:     {id:'knife',     name:'小刀',      icon:'knife',type:'bullet',
               cd:1.0,  fireRate:1/1.0,  damage:10, range:380, count:1,
               bulletColor:'#dfe6e9',bulletR:4, spread:.02, bulletSpeed:560,
               pierce:1, duration:3.0,
@@ -1991,14 +1810,14 @@ const WEAPON_DEFS={
               evolveWith:'bracer', evolveTo:'thousandedge'},
 
   // 斧头：CD=2.0s，伤害40，1把，穿透无限，抛物线落下
-  axe:       {id:'axe',       name:'斧头',      icon:loadSkillIcon('assets/flying-axe.png','🪓'),type:'axe',
+  axe:       {id:'axe',       name:'斧头',      icon:'axe',type:'axe',
               cd:2.0,  fireRate:1/2.0,  damage:40, range:420, count:1,
               bulletColor:'#636e72',bulletR:12, pierce:-1,
               desc:'向上抛出，抛物线落下，高伤害但攻速慢',
               evolveWith:'candelabrador', evolveTo:'deathspiral'},
 
   // 十字架：CD=2.0s，伤害25，1把，穿透1，折返出屏
-  cross:     {id:'cross',     name:'十字架',    icon:'✝️',type:'boomerang',
+  cross:     {id:'cross',     name:'十字架',    icon:'cross',type:'boomerang',
               cd:2.0,  fireRate:1/2.0,  damage:25, range:300, count:1,
               bulletColor:'#fdcb6e',bulletR:9, bulletSpeed:340,
               pierce:1, duration:99,
@@ -2006,14 +1825,14 @@ const WEAPON_DEFS={
               evolveWith:'clover', evolveTo:'heavensword'},
 
   // 国王圣经：CD=3.0s，伤害15，1本，穿透无限，持续3.0s
-  bible:     {id:'bible',     name:'国王圣经',  icon:'📖',type:'orbit',
+  bible:     {id:'bible',     name:'国王圣经',  icon:'bible',type:'orbit',
               cd:3.0,  fireRate:0,      damage:15, range:58,  count:1,
               bulletColor:'#f9ca24',bulletR:15, pierce:-1, duration:3.0,
               desc:'圣经在玩家周围旋转，形成防御圈，带微弱击退',
               evolveWith:'spellbinder', evolveTo:'unholyvespers'},
 
   // 火焰魔杖：CD=4.5s，伤害40，1发，穿透1，持续5.0s
-  firewand:  {id:'firewand',  name:'火焰魔杖',  icon:'🔥',type:'bullet',
+  firewand:  {id:'firewand',  name:'火焰魔杖',  icon:'firewand',type:'bullet',
               cd:4.5,  fireRate:1/4.5,  damage:40, range:380, count:1,
               bulletColor:'#e17055',bulletR:14, spread:.32, bulletSpeed:270,
               pierce:1, duration:5.0,
@@ -2021,21 +1840,21 @@ const WEAPON_DEFS={
               evolveWith:'spinach', evolveTo:'hellfire'},
 
   // 大蒜：CD=1.0s（判定），伤害5，1圈，穿透无限，永久持续
-  garlic:    {id:'garlic',    name:'大蒜',      icon:'🧄',type:'aura',
+  garlic:    {id:'garlic',    name:'大蒜',      icon:'garlic',type:'aura',
               cd:1.0,  fireRate:0,      damage:5,  range:85,  count:1,
               bulletColor:'#fff',bulletR:0, pierce:-1, duration:-1,
               desc:'永久伤害光环，每秒判定，击退弱小敌人',
               evolveWith:'armor', evolveTo:'souleater'},
 
   // 圣水：CD=4.5s，伤害20，1瓶，穿透无限，持续3.5s地面火海
-  holywater: {id:'holywater', name:'圣水',      icon:'💧',type:'zone',
+  holywater: {id:'holywater', name:'圣水',      icon:'holywater',type:'zone',
               cd:4.5,  fireRate:1/4.5,  damage:20, range:55,  count:1,
               bulletColor:'#74b9ff',bulletR:0, pierce:-1, duration:3.5,
               desc:'在地面砸出持续灼烧的火海，每秒多次判定',
               evolveWith:'attractorb', evolveTo:'laborra'},
 
   // 符文追踪器：CD=3.0s，伤害15，1箭，穿透无限，碰边缘反弹
-  runetracer:{id:'runetracer',name:'符文追踪器',icon:'🔮',type:'bullet',
+  runetracer:{id:'runetracer',name:'符文追踪器',icon:'runetracer',type:'bullet',
               cd:3.0,  fireRate:1/3.0,  damage:15, range:99999,count:1,
               bulletColor:'#a29bfe',bulletR:7, spread:.02, bulletSpeed:400,
               pierce:999, duration:5.0,
@@ -2043,14 +1862,14 @@ const WEAPON_DEFS={
               evolveWith:'duplicator', evolveTo:'thunderloop'},
 
   // 闪电戒指：CD=4.5s，伤害15，2雷，范围判定，瞬发0.2s
-  lightning: {id:'lightning', name:'闪电戒指',  icon:'⚡',type:'lightning',
+  lightning: {id:'lightning', name:'闪电戒指',  icon:'lightning',type:'lightning',
               cd:4.5,  fireRate:1/4.5,  damage:15, range:320, count:2,
               bulletColor:'#ffeaa7',bulletR:0, pierce:-1, duration:0.2,
               desc:'随机召唤2道闪电劈向屏幕内的敌人',
               evolveWith:'duplicator', evolveTo:'thunderloop'},
 
   // 法老之歌：CD=3.5s，伤害20，1柱，全穿透
-  mana:      {id:'mana',      name:'法老之歌',  icon:'🎵',type:'mana',
+  mana:      {id:'mana',      name:'法老之歌',  icon:'mana',type:'mana',
               cd:3.5,  fireRate:1/3.5,  damage:20, range:99999,count:1,
               bulletColor:'#55efc4',bulletR:18, pierce:999, duration:3.5,
               desc:'纵向发射巨大光柱，全穿透高频打击',
@@ -2058,14 +1877,14 @@ const WEAPON_DEFS={
 
   // 和平鸽：CD=3.0s，伤害15，4发，穿透无限，轰炸持续4.0s
   // 轰炸圈在玩家周围旋转，圈内持续砸下导弹
-  peachone:  {id:'peachone',  name:'和平鸽',    icon:'🕊️',type:'bird',
+  peachone:  {id:'peachone',  name:'和平鸽',    icon:'peachone',type:'bird',
               cd:3.0,  fireRate:0,      damage:15, range:160, count:4,
               bulletColor:'#fdcb6e',bulletR:14, pierce:-1, duration:4.0,
               bombInterval:0.18, // 每发导弹间隔
               desc:'在旋转轰炸圈内持续砸下导弹，穿透无限',
               evolveWith:'ebonywings', evolveTo:'vandalier'},
   // 乌鸦：与和平鸽数值相同，反向旋转
-  ebonywings:{id:'ebonywings',name:'乌鸦',      icon:'🐦',type:'bird',
+  ebonywings:{id:'ebonywings',name:'乌鸦',      icon:'ebonywings',type:'bird',
               cd:3.0,  fireRate:0,      damage:15, range:160, count:4,
               bulletColor:'#a29bfe',bulletR:14, pierce:-1, duration:4.0,
               bombInterval:0.18,
@@ -2240,19 +2059,19 @@ const WEAPON_LEVEL_GROWTH = {
 //  每种被动影响全局属性 playerStats
 // ════════════════════════════════════════════════════════════
 const PASSIVE_DEFS={
-  spinach:     {id:'spinach',     name:'菠菜',      icon:'🌿',desc:'所有武器伤害+10%（最高+50%）', max:5, stat:'might',      perLevel:0.10},
-  emptytome:   {id:'emptytome',   name:'空之书',    icon:'📕',desc:'武器冷却时间-8%（最高-40%）',  max:5, stat:'cooldown',   perLevel:-0.08},
-  armor:       {id:'armor',       name:'护甲',      icon:'🛡️',desc:'受到伤害减少8%',              max:5, stat:'armor',     perLevel:0.08},
-  candelabrador:{id:'candelabrador',name:'烛台',   icon:'🕯️',desc:'武器攻击范围+10%',             max:5, stat:'area',      perLevel:0.10},
-  bracer:      {id:'bracer',      name:'护腕',      icon:'🥊',desc:'弹道飞行速度+10%',            max:5, stat:'speed',     perLevel:0.10},
-  spellbinder: {id:'spellbinder', name:'拼写器',   icon:'📿',desc:'技能持续时间+10%',             max:5, stat:'duration',  perLevel:0.10},
-  duplicator:  {id:'duplicator',  name:'复制器',   icon:'📋',desc:'弹道武器发射数量+1',           max:4, stat:'amount',    perLevel:1},
-  pummarola:   {id:'pummarola',   name:'红心',      icon:'❤️',desc:'每秒自动回血+0.5',            max:5, stat:'regen',     perLevel:0.5},
-  stonemask:   {id:'stonemask',   name:'面具',      icon:'🎭',desc:'金币/碎片获取+20%',           max:3, stat:'gold',      perLevel:0.20},
-  crown:       {id:'crown',       name:'皇冠',      icon:'👑',desc:'拾取经验宝石时×(1+8%)，最高+40%，领先20~30级', max:5, stat:'xpGain',    perLevel:0.08},
-  attractorb:  {id:'attractorb',  name:'吸引器',   icon:'🧲',desc:'拾取范围+60',                 max:5, stat:'pickup',    perLevel:60},
-  tiramisu:    {id:'tiramisu',    name:'提拉米苏', icon:'🍰',desc:'获得复活机会（最多2次）',      max:2, stat:'revive',    perLevel:1},
-  clover:      {id:'clover',      name:'幸运三叶草',icon:'🍀',desc:'幸运+10%（提升暴击/宝箱率）',max:5, stat:'luck',      perLevel:0.10},
+  spinach:     {id:'spinach',     name:'菠菜',      icon:'spinach',desc:'所有武器伤害+10%（最高+50%）', max:5, stat:'might',      perLevel:0.10},
+  emptytome:   {id:'emptytome',   name:'空之书',    icon:'emptytome',desc:'武器冷却时间-8%（最高-40%）',  max:5, stat:'cooldown',   perLevel:-0.08},
+  armor:       {id:'armor',       name:'护甲',      icon:'shield',desc:'受到伤害减少8%',              max:5, stat:'armor',     perLevel:0.08},
+  candelabrador:{id:'candelabrador',name:'烛台',   icon:'candelabrador',desc:'武器攻击范围+10%',             max:5, stat:'area',      perLevel:0.10},
+  bracer:      {id:'bracer',      name:'护腕',      icon:'bracer',desc:'弹道飞行速度+10%',            max:5, stat:'speed',     perLevel:0.10},
+  spellbinder: {id:'spellbinder', name:'拼写器',   icon:'spellbinder',desc:'技能持续时间+10%',             max:5, stat:'duration',  perLevel:0.10},
+  duplicator:  {id:'duplicator',  name:'复制器',   icon:'duplicator',desc:'弹道武器发射数量+1',           max:4, stat:'amount',    perLevel:1},
+  pummarola:   {id:'pummarola',   name:'红心',      icon:'pummarola',desc:'每秒自动回血+0.5',            max:5, stat:'regen',     perLevel:0.5},
+  stonemask:   {id:'stonemask',   name:'面具',      icon:'stonemask',desc:'金币/碎片获取+20%',           max:3, stat:'gold',      perLevel:0.20},
+  crown:       {id:'crown',       name:'皇冠',      icon:'crown',desc:'拾取经验宝石时×(1+8%)，最高+40%，领先20~30级', max:5, stat:'xpGain',    perLevel:0.08},
+  attractorb:  {id:'attractorb',  name:'吸引器',   icon:'attractorb',desc:'拾取范围+60',                 max:5, stat:'pickup',    perLevel:60},
+  tiramisu:    {id:'tiramisu',    name:'提拉米苏', icon:'tiramisu',desc:'获得复活机会（最多2次）',      max:2, stat:'revive',    perLevel:1},
+  clover:      {id:'clover',      name:'幸运三叶草',icon:'clover',desc:'幸运+10%（提升暴击/宝箱率）',max:5, stat:'luck',      perLevel:0.10},
 };
 
 // 玩家战斗属性（被动技能修改这里）
@@ -2300,84 +2119,84 @@ function applyPassive(pid){
 const EVOLVE_RECIPES = {
   // 血鞭：鞭子+红心。伤害40，必定暴击100%(×2=80)，吸血8/hit
   bloodytear:    {weapon:'whip',      passive:'pummarola',
-                  name:'血鞭',        icon:'🩸',
+                  name:'血鞭',        icon:'bloodytear',
                   damage:40, cd:1.35, count:2, pierce:-1,
                   desc:'必定暴击(80伤害)，命中吸血8点，每秒上限8点',
                   special:'crit2x_lifesteal'},
 
   // 圣魔杖：魔杖+空之书。伤害30，CD≈0(约0.08s连发)，1发，穿透1
   holywand:      {weapon:'wand',      passive:'emptytome',
-                  name:'圣魔杖',      icon:'✨',
+                  name:'圣魔杖',      icon:'holywand',
                   damage:30, cd:0.08, count:1, pierce:1,
                   desc:'冷却≈0，每帧连发，蓝色加特林',
                   special:'zero_cooldown'},
 
   // 千刃：小刀+护腕。伤害15，CD≈0，极高频，穿透1
   thousandedge:  {weapon:'knife',     passive:'bracer',
-                  name:'千刃',        icon:'🗡️',
+                  name:'千刃',        icon:'thousandedge',
                   damage:15, cd:0.05, count:1, pierce:1,
                   desc:'冷却归零，无限连发飞刀，移动即绞肉机',
                   special:'zero_cooldown'},
 
   // 死亡旋风：斧头+烛台。伤害60，CD=2.0s，9把，穿透无限，体积×1.5
   deathspiral:   {weapon:'axe',       passive:'candelabrador',
-                  name:'死亡旋风',    icon:'🌀',
+                  name:'死亡旋风',    icon:'deathspiral',
                   damage:60, cd:2.0, count:9, pierce:-1, areaBonus:1.5,
                   desc:'360°同时发射9把穿透镰刀，全屏清怪',
                   special:'spiral_360'},
 
   // 天堂之剑：十字架+幸运三叶草。伤害40，CD=2.0s，1把，暴击100%
   heavensword:   {weapon:'cross',     passive:'clover',
-                  name:'天堂之剑',    icon:'⚔️',
+                  name:'天堂之剑',    icon:'heavensword',
                   damage:40, cd:2.0, count:1,
                   desc:'必定暴击×2(80伤害)，巨大飞剑折返',
                   special:'crit2x'},
 
   // 邪恶晚祷：圣经+拼写器。伤害30，CD=3.0s，1本，穿透无限，永久
   unholyvespers: {weapon:'bible',     passive:'spellbinder',
-                  name:'邪恶晚祷',    icon:'🌑',
+                  name:'邪恶晚祷',    icon:'unholyvespers',
                   damage:30, cd:3.0, count:1, pierce:-1,
                   desc:'圣经永不消失，转速+40%，绝对领域',
                   special:'permanent_orbit'},
 
   // 地狱火：火焰魔杖+菠菜。伤害80，CD=4.5s，1发，穿透无限，体积×2.5
   hellfire:      {weapon:'firewand',  passive:'spinach',
-                  name:'地狱火',      icon:'💀',
+                  name:'地狱火',      icon:'hellfire',
                   damage:80, cd:4.5, count:1, pierce:-1, areaBonus:2.5,
                   desc:'巨大流星穿透无限敌人，全游戏常规最高单发',
                   special:'pierce_infinite'},
 
   // 灵魂吞噬者：大蒜+护甲。伤害20，CD=1.0s，穿透无限，体积×1.4
   souleater:     {weapon:'garlic',    passive:'armor',
-                  name:'灵魂吞噬者',  icon:'👁️',
+                  name:'灵魂吞噬者',  icon:'souleater',
                   damage:20, cd:1.0, pierce:-1, areaBonus:1.4,
                   desc:'击退翻倍，每60点回血+1伤害(上限+60)',
                   special:'soul_stack'},
 
   // 净罪圣水：圣水+吸引器。伤害30，CD=4.5s，1瓶，穿透无限，体积×1.5，追踪
   laborra:       {weapon:'holywater', passive:'attractorb',
-                  name:'净罪圣水',    icon:'🌊',
+                  name:'净罪圣水',    icon:'laborra',
                   damage:30, cd:4.5, count:1, pierce:-1, areaBonus:1.5,
                   desc:'火海极大且追踪玩家，实际DPS全游戏第一',
                   special:'tracking_zone'},
 
   // 雷电环带：闪电+复制器。伤害40，CD=4.5s，2雷，体积×1.2，0.4s后二次爆炸
   thunderloop:   {weapon:'lightning', passive:'duplicator',
-                  name:'雷电环带',    icon:'🌩️',
+                  name:'雷电环带',    icon:'thunderloop',
                   damage:40, cd:4.5, count:2, areaBonus:1.2,
                   desc:'落雷0.4s后再次AOE爆炸，双重判定',
                   special:'double_explode'},
 
   // 法老宝石：法老之歌+拼写器
   mannajewel:    {weapon:'mana',      passive:'spellbinder',
-                  name:'法老宝石',    icon:'💎',
+                  name:'法老宝石',    icon:'mannajewel',
                   damage:40,
                   desc:'光柱持续时间翻倍，宽度×2，高频全穿透',
                   special:'wide_pillar'},
 
   // 破坏者：两只鸟满级合成，无需被动
   vandalier:     {weapon:'peachone',  passive:'ebonywings',
-                  name:'破坏者',      icon:'🦚',
+                  name:'破坏者',      icon:'vandalier',
                   damage:30,
                   desc:'彩虹鸟全屏高频轰炸，合成后空出1个武器格',
                   special:'fullscreen_bomb'},
@@ -2385,14 +2204,14 @@ const EVOLVE_RECIPES = {
   // ── 特殊超武（终局级）──
   // 无尽走廊：每转完一圈扣50%当前HP（对死神有效）
   corridor:      {weapon:'knife',     passive:'bracer',
-                  name:'无尽走廊',    icon:'🌀',
+                  name:'无尽走廊',    icon:'corridor',
                   damage:0,
                   desc:'冻结全屏后彩色光圈每圈扣除50%当前HP，无视血量',
                   special:'half_hp', isUltimate:true},
 
   // 绯红圣骸布：将受到的伤害×100反弹
   shroud:        {weapon:'bible',     passive:'armor',
-                  name:'绯红圣骸布',  icon:'🩸',
+                  name:'绯红圣骸布',  icon:'shroud',
                   damage:0,
                   desc:'受到伤害时将伤害×100反弹给攻击者',
                   special:'damage_reflect', isUltimate:true},
@@ -2417,7 +2236,7 @@ function spawnBullet(x,y,angle,def,owner,wi,overrideR){
     damage:(def.damage+(wi?wi.bonusDmg:0))*(owner==='player'?player.dmgMult:1),
     range:def.range+(wi?wi.bonusRange:0),
     traveled:0, owner, aoe, pierce, hit:new Set(), trail:[],
-    isLaser:def.id==='laser', isGrenade:def.id==='grenade',
+    fx:owner==='player'?def.id:null, isLaser:def.id==='laser', isGrenade:def.id==='grenade',
     isBouncer, bounceLeft: isBouncer?6:0,
     isAxe:false, isBoomerang:false, spinAngle:0,
   });
@@ -2429,41 +2248,41 @@ function spawnBullet(x,y,angle,def,owner,wi,overrideR){
 // ══════════════════════════════════════════════════
 const ENEMY_TYPES={
   // ── 普通小怪 ──
-  bat:    {typeId:'bat',    emoji:'🦇',r:5, hp:15, speed:80, color:'#6c5ce7',c2:'#4a3a9e',xp:3, dmg:6, isMelee:true, fragDrop:0, moveType:'chase'},
-  ghost:  {typeId:'ghost',  emoji:'👻',r:6, hp:20, speed:55, color:'#dfe6e9',c2:'#b2bec3',xp:4, dmg:7, isMelee:true, fragDrop:0, moveType:'chase', canPassWall:true},
-  zombie: {typeId:'zombie', emoji:'🧟',r:7, hp:40, speed:28, color:'#55efc4',c2:'#00b894',xp:5, dmg:9, isMelee:true, fragDrop:0, moveType:'chase'},
-  skeleton:{typeId:'skeleton',emoji:'💀',r:6,hp:30, speed:42, color:'#dfe6e9',c2:'#95a5a6',xp:4, dmg:8, isMelee:true, fragDrop:0, moveType:'chase'},
-  wolf:   {typeId:'wolf',   emoji:'🐺',r:7, hp:50, speed:65, color:'#636e72',c2:'#2d3436',xp:7, dmg:12,isMelee:true, fragDrop:0, moveType:'chase'},
+  bat:    {typeId:'bat',    r:5, hp:15, speed:80, color:'#6c5ce7',c2:'#4a3a9e',xp:3, dmg:6, isMelee:true, fragDrop:0, moveType:'chase'},
+  ghost:  {typeId:'ghost',  r:6, hp:20, speed:55, color:'#dfe6e9',c2:'#b2bec3',xp:4, dmg:7, isMelee:true, fragDrop:0, moveType:'chase', canPassWall:true},
+  zombie: {typeId:'zombie', r:7, hp:40, speed:28, color:'#55efc4',c2:'#00b894',xp:5, dmg:9, isMelee:true, fragDrop:0, moveType:'chase'},
+  skeleton:{typeId:'skeleton',r:6,hp:30, speed:42, color:'#dfe6e9',c2:'#95a5a6',xp:4, dmg:8, isMelee:true, fragDrop:0, moveType:'chase'},
+  wolf:   {typeId:'wolf',   r:7, hp:50, speed:65, color:'#636e72',c2:'#2d3436',xp:7, dmg:12,isMelee:true, fragDrop:0, moveType:'chase'},
   // ── 远程攻击怪 ──
-  witch:  {typeId:'witch',  emoji:'🧙',r:7, hp:60, speed:28, color:'#a29bfe',c2:'#6c5ce7',xp:10,dmg:14,isMelee:false,shootRate:0.6, fragDrop:1, moveType:'ranged'},
-  dragon: {typeId:'dragon', emoji:'🐉',r:9, hp:100,speed:30, color:'#e17055',c2:'#d63031',xp:15,dmg:18,isMelee:false,shootRate:0.8, fragDrop:1, moveType:'ranged'},
+  witch:  {typeId:'witch',  r:7, hp:60, speed:28, color:'#a29bfe',c2:'#6c5ce7',xp:10,dmg:14,isMelee:false,shootRate:0.6, fragDrop:1, moveType:'ranged'},
+  dragon: {typeId:'dragon', r:9, hp:100,speed:30, color:'#e17055',c2:'#d63031',xp:15,dmg:18,isMelee:false,shootRate:0.8, fragDrop:1, moveType:'ranged'},
   // ── 围墙/阵型怪 ──
-  armor:  {typeId:'armor',  emoji:'⚔️',r:10,hp:120,speed:18, color:'#636e72',c2:'#2d3436',xp:12,dmg:16,isMelee:true, fragDrop:1, moveType:'swarm'},
-  flower: {typeId:'flower', emoji:'🌺',r:8, hp:80, speed:20, color:'#fd79a8',c2:'#e84393',xp:10,dmg:14,isMelee:false,shootRate:0.5, fragDrop:1, moveType:'swarm'},
+  armor:  {typeId:'armor',  r:10,hp:120,speed:18, color:'#636e72',c2:'#2d3436',xp:12,dmg:16,isMelee:true, fragDrop:1, moveType:'swarm'},
+  flower: {typeId:'flower', r:8, hp:80, speed:20, color:'#fd79a8',c2:'#e84393',xp:10,dmg:14,isMelee:false,shootRate:0.5, fragDrop:1, moveType:'swarm'},
   // ── 穿屏横冲怪 ──
-  batswarm:{typeId:'batswarm',emoji:'🦇',r:5,hp:12,speed:160,color:'#6c5ce7',c2:'#4a3a9e',xp:2, dmg:5, isMelee:true, fragDrop:0, moveType:'sweep'},
-  medusa: {typeId:'medusa', emoji:'🐍',r:6, hp:25, speed:120,color:'#55efc4',c2:'#00b894',xp:4, dmg:8, isMelee:true, fragDrop:0, moveType:'sweep'},
+  batswarm:{typeId:'batswarm',r:5,hp:12,speed:160,color:'#6c5ce7',c2:'#4a3a9e',xp:2, dmg:5, isMelee:true, fragDrop:0, moveType:'sweep'},
+  medusa: {typeId:'medusa', r:6, hp:25, speed:120,color:'#55efc4',c2:'#00b894',xp:4, dmg:8, isMelee:true, fragDrop:0, moveType:'sweep'},
   // ── Boss ──
-  boss:   {typeId:'boss',   emoji:'👑',r:22,hp:3000,speed:30,color:'#fd79a8',c2:'#e84393',xp:200,dmg:40,isMelee:false,shootRate:1.0,isBoss:true,fragDrop:20,moveType:'chase'},
-  reaper: {typeId:'reaper', emoji:'💀',r:24,hp:99999999,speed:160,color:'#2d3436',c2:'#000',xp:0, dmg:9999,isMelee:true, fragDrop:0, isBoss:true, isReaper:true, moveType:'chase'},
+  boss:   {typeId:'boss',   r:22,hp:3000,speed:30,color:'#fd79a8',c2:'#e84393',xp:200,dmg:40,isMelee:false,shootRate:1.0,isBoss:true,fragDrop:20,moveType:'chase'},
+  reaper: {typeId:'reaper', r:24,hp:99999999,speed:160,color:'#2d3436',c2:'#000',xp:0, dmg:9999,isMelee:true, fragDrop:0, isBoss:true, isReaper:true, moveType:'chase'},
 };
 
 // ── 精英怪时间表（游戏时间秒数触发）──
 const ELITE_SCHEDULE = [
-  {t:60,   name:'发光蝙蝠王',    emoji:'🦇', color:'#a29bfe', glowColor:'#9b59b6', scale:2.2, dropChest:true},
-  {t:180,  name:'发光巨型螳螂',  emoji:'🦗', color:'#00b894', glowColor:'#55efc4', scale:2.5, dropChest:true},
-  {t:300,  name:'发光铠甲幽灵',  emoji:'👻', color:'#dfe6e9', glowColor:'#74b9ff', scale:2.3, dropChest:true},
-  {t:540,  name:'发光巨型骷髅',  emoji:'💀', color:'#f9ca24', glowColor:'#f39c12', scale:2.4, dropChest:true},
-  {t:660,  name:'发光食尸鬼',    emoji:'🧟', color:'#2ecc71', glowColor:'#27ae60', scale:2.2, dropChest:true},
-  {t:780,  name:'发光花妖',      emoji:'🌺', color:'#fd79a8', glowColor:'#e84393', scale:2.3, dropChest:true},
-  {t:900,  name:'发光蝙蝠领主',  emoji:'🦇', color:'#6c5ce7', glowColor:'#a29bfe', scale:2.8, dropChest:true},
-  {t:1140, name:'发光牛头人',    emoji:'🐂', color:'#e17055', glowColor:'#d63031', scale:2.5, dropChest:true},
-  {t:1260, name:'发光双头飞龙',  emoji:'🐉', color:'#f39c12', glowColor:'#f9ca24', scale:2.6, dropChest:true},
-  {t:1380, name:'发光地狱犬',    emoji:'🐕', color:'#e74c3c', glowColor:'#c0392b', scale:2.4, dropChest:true},
-  {t:1500, name:'发光恶魔守卫',  emoji:'😈', color:'#9b59b6', glowColor:'#8e44ad', scale:2.7, dropChest:true},
-  {t:1680, name:'发光巨型死灵',  emoji:'💀', color:'#2d3436', glowColor:'#636e72', scale:3.0, dropChest:true},
-  {t:1740, name:'终极发光Boss·甲',emoji:'🐂',color:'#e74c3c', glowColor:'#ff0000', scale:3.2, dropChest:true},
-  {t:1770, name:'终极发光Boss·乙',emoji:'👾',color:'#9b59b6', glowColor:'#ff00ff', scale:3.2, dropChest:true},
+  {t:60,   name:'发光蝙蝠王',    look:'bat', color:'#a29bfe', glowColor:'#9b59b6', scale:2.2, dropChest:true},
+  {t:180,  name:'发光巨型螳螂',  look:'mantis', color:'#00b894', glowColor:'#55efc4', scale:2.5, dropChest:true},
+  {t:300,  name:'发光铠甲幽灵',  look:'ghost', color:'#dfe6e9', glowColor:'#74b9ff', scale:2.3, dropChest:true},
+  {t:540,  name:'发光巨型骷髅',  look:'skeleton', color:'#f9ca24', glowColor:'#f39c12', scale:2.4, dropChest:true},
+  {t:660,  name:'发光食尸鬼',    look:'zombie', color:'#2ecc71', glowColor:'#27ae60', scale:2.2, dropChest:true},
+  {t:780,  name:'发光花妖',      look:'flower', color:'#fd79a8', glowColor:'#e84393', scale:2.3, dropChest:true},
+  {t:900,  name:'发光蝙蝠领主',  look:'bat', color:'#6c5ce7', glowColor:'#a29bfe', scale:2.8, dropChest:true},
+  {t:1140, name:'发光牛头人',    look:'minotaur', color:'#e17055', glowColor:'#d63031', scale:2.5, dropChest:true},
+  {t:1260, name:'发光双头飞龙',  look:'dragon', color:'#f39c12', glowColor:'#f9ca24', scale:2.6, dropChest:true},
+  {t:1380, name:'发光地狱犬',    look:'wolf', color:'#e74c3c', glowColor:'#c0392b', scale:2.4, dropChest:true},
+  {t:1500, name:'发光恶魔守卫',  look:'demon', color:'#9b59b6', glowColor:'#8e44ad', scale:2.7, dropChest:true},
+  {t:1680, name:'发光巨型死灵',  look:'skeleton', color:'#2d3436', glowColor:'#636e72', scale:3.0, dropChest:true},
+  {t:1740, name:'终极发光Boss·甲',look:'minotaur',color:'#e74c3c', glowColor:'#ff0000', scale:3.2, dropChest:true},
+  {t:1770, name:'终极发光Boss·乙',look:'demon',color:'#9b59b6', glowColor:'#ff00ff', scale:3.2, dropChest:true},
 ];
 let eliteScheduleIdx = 0; // 当前处理到第几个精英
 let enemies=[], _uid=0;
@@ -2486,7 +2305,7 @@ function spawnEnemy(typeId,x,y,overrides){
   const scale=overrides?.scale||1;
   const e={
     typeId, uid:++_uid, name:overrides?.name||def.typeId,
-    emoji:def.emoji||'👾',
+    look:overrides?.look||null, // 指定像素造型；为空时使用怪物类型
     r:def.r*scale,
     maxHp:def.hp*sc.hp*mm.hp*(scale*scale), hp:def.hp*sc.hp*mm.hp*(scale*scale),
     speed:def.speed*sc.spd*(1/Math.sqrt(scale)),
@@ -2519,25 +2338,25 @@ function spawnElite(schedule){
   const e=spawnEnemy(baseType,ex,ey,{
     name:schedule.name, scale:schedule.scale,
     color:schedule.color, glowColor:schedule.glowColor,
-    isElite:true, dropChest:schedule.dropChest,
+    isElite:true, dropChest:schedule.dropChest, look:schedule.look,
   });
   if(e){
     // 播报精英出现
-    showWaveAnnounce(0, `⚠️ ${schedule.name} 来袭！`);
+    showWaveAnnounce(0, `${schedule.name} 来袭！`);
     Audio.bossAppear();
   }
 }
 
 // ---------- Boss 掉落道具 ----------
 const BOSS_DROP_POOL = [
-  {id:'hp_full',   icon:'❤️',  name:'完全治疗',  color:'#e74c3c', apply(){ player.hp=player.maxHp; }},
-  {id:'hp_up',     icon:'💗',  name:'生命强化',  color:'#fd79a8', apply(){ player.maxHp+=30; player.hp=Math.min(player.maxHp,player.hp+30); }},
-  {id:'dmg_up',    icon:'🔥',  name:'火力强化',  color:'#f39c12', apply(){ player.dmgMult*=1.25; }},
-  {id:'speed_up',  icon:'👟',  name:'急速移动',  color:'#74b9ff', apply(){ player.speedMult*=1.15; }},
-  {id:'armor',     icon:'🛡️', name:'护甲强化',  color:'#95a5a6', apply(){ player.armorPct=Math.min(.72,player.armorPct+.15); }},
-  {id:'regen',     icon:'💊',  name:'生命回复',  color:'#2ecc71', apply(){ player.hpRegen+=2; }},
-  {id:'magnet',    icon:'🧲',  name:'宝石磁铁',  color:'#a29bfe', apply(){ player.pickupRange+=70; }},
-  {id:'multishot', icon:'🌟',  name:'多重射击',  color:'#f9ca24', apply(){ player.extraShot=(player.extraShot||0)+1; }},
+  {id:'hp_full',   icon:'heart',  name:'完全治疗',  color:'#e74c3c', apply(){ player.hp=player.maxHp; }},
+  {id:'hp_up',     icon:'heartplus',  name:'生命强化',  color:'#fd79a8', apply(){ player.maxHp+=30; player.hp=Math.min(player.maxHp,player.hp+30); }},
+  {id:'dmg_up',    icon:'fire',  name:'火力强化',  color:'#f39c12', apply(){ player.dmgMult*=1.25; }},
+  {id:'speed_up',  icon:'speed',  name:'急速移动',  color:'#74b9ff', apply(){ player.speedMult*=1.15; }},
+  {id:'armor',     icon:'shield', name:'护甲强化',  color:'#95a5a6', apply(){ player.armorPct=Math.min(.72,player.armorPct+.15); }},
+  {id:'regen',     icon:'potion',  name:'生命回复',  color:'#2ecc71', apply(){ player.hpRegen+=2; }},
+  {id:'magnet',    icon:'magnet',  name:'宝石磁铁',  color:'#a29bfe', apply(){ player.pickupRange+=70; }},
+  {id:'multishot', icon:'star',  name:'多重射击',  color:'#f9ca24', apply(){ player.extraShot=(player.extraShot||0)+1; }},
 ];
 let bossDropItems=[];
 function spawnBossDrop(x, y){
@@ -2707,7 +2526,7 @@ function openChest(){
   // 收集可升级的武器和被动
   const upgradable=[];
   player.weapons.forEach(w=>{
-    if(!w.evolved && w.level<MAX_WEAPON_LEVEL) upgradable.push({type:'weapon',weaponId:w.defId,name:WEAPON_DEFS[w.defId]?.name||w.defId,icon:WEAPON_DEFS[w.defId]?.icon||'⚔️'});
+    if(!w.evolved && w.level<MAX_WEAPON_LEVEL) upgradable.push({type:'weapon',weaponId:w.defId,name:WEAPON_DEFS[w.defId]?.name||w.defId,icon:WEAPON_DEFS[w.defId]?.icon||'sword'});
   });
   Object.keys(playerPassives).forEach(pid=>{
     const def=PASSIVE_DEFS[pid]; if(!def) return;
@@ -3129,17 +2948,19 @@ function spawnBoss(tier='standard'){
   const a=rng(0,TAU);
   const bx=clamp(arena.cx+Math.cos(a)*(ARENA_RADIUS*0.7),100,WORLD_W-100);
   const by=clamp(arena.cy+Math.sin(a)*(ARENA_RADIUS*0.7),100,WORLD_H-100);
+  BossSkills.reset();
   const boss=spawnEnemy('boss',bx,by);
   if(!boss){arena.active=false;arena.bossUid=-1;return;}
   boss.bossTier=tier;
+  const look=PixelActors.bossLook(currentMission,tier,wave);
+  boss.look=look.id;boss.name=look.name;
   boss.chapterBoss=chapterBoss;
   if(tier==='mini'){
-    boss.name=currentMission==='dungeon'?'遗迹守卫':wave===5?'林地守卫':'暮色统领';
     boss.color='#d5aa70';boss.c2='#8f7051';
     boss.r*=.67;boss.maxHp*=.6;boss.hp=boss.maxHp;
     boss.dmg*=.7;boss.speed*=1.15;boss.xp=Math.round(boss.xp*.6);
   }else if(tier==='final'){
-    boss.name=getMissionRules().finalName;boss.maxHp*=1.45;boss.hp=boss.maxHp;
+    boss.maxHp*=1.45;boss.hp=boss.maxHp;
   }
   arena.bossUid=boss.uid;
   return boss;
@@ -3150,7 +2971,7 @@ function showWaveAnnounce(n,txt){
   const rules=getMissionRules();
   document.getElementById('waveAnnTitle').textContent=txt||`第 ${n} / ${rules.maxWaves} 波`;
   const isBossWave=rules.bossWaves.includes(n);
-  const bossText=rules.chapter?(n===rules.maxWaves?`最终 Boss · 击败${rules.finalName}即可通关`:'小 Boss 来袭 · 击败后进入下一波'):'⚠️ BOSS 来袭！';
+  const bossText=rules.chapter?(n===rules.maxWaves?`最终 Boss · 击败${rules.finalName}即可通关`:'小 Boss 来袭 · 击败后进入下一波'):'BOSS 来袭！';
   document.getElementById('waveAnnSub').textContent=txt?'':(isBossWave?bossText:'敌人来袭！');
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
@@ -3357,11 +3178,11 @@ const decorations=[];
 // 出生点 = player初始位置（startX,startY）
 let hiddenPassives = [];
 const HIDDEN_PASSIVE_DEFS = [
-  {dx:   0,  dy:-560, passiveId:'spinach',  icon:'🌿', name:'菠菜'},
-  {dx:   0,  dy: 560, passiveId:'armor',    icon:'🛡️',name:'护甲'},
-  {dx:-560,  dy:   0, passiveId:'emptytome',icon:'📕', name:'空之书'},
-  {dx: 560,  dy:   0, passiveId:'clover',   icon:'🍀', name:'幸运三叶草'},
-  {dx: 420,  dy: 420, passiveId:'pummarola',icon:'❤️', name:'空虚之心'},
+  {dx:   0,  dy:-560, passiveId:'spinach',  icon:'spinach', name:'菠菜'},
+  {dx:   0,  dy: 560, passiveId:'armor',    icon:'shield',name:'护甲'},
+  {dx:-560,  dy:   0, passiveId:'emptytome',icon:'emptytome', name:'空之书'},
+  {dx: 560,  dy:   0, passiveId:'clover',   icon:'clover', name:'幸运三叶草'},
+  {dx: 420,  dy: 420, passiveId:'pummarola',icon:'pummarola', name:'空虚之心'},
 ];
 let hiddenPassivePickups = []; // 当前场景中的隐藏道具实体
 
@@ -3476,7 +3297,7 @@ function updateHiddenPassives(delta){
       Audio.pickup();
       spawnParticles(h.x,h.y,'#f9ca24',18,180,.7);
       spawnParticles(h.x,h.y,'#fff',10,120,.5);
-      spawnDmgText(h.x,h.y-30,`✨ ${h.def.name}！`,'#f9ca24');
+      spawnDmgText(h.x,h.y-30,`${h.def.name}！`,'#f9ca24');
     }
   });
 }
@@ -3500,14 +3321,14 @@ function isInTree(wx,wy){
 // 火台掉落权重池（Luck=0基础状态）
 const TORCH_DROP_POOL = [
   // weight: 固定不动（幸运不影响）| luckScale: 幸运加成倍率
-  {id:'coin10',    icon:'🪙', name:'10金币',     weight:75, luckScale:0,   type:'coin',    amount:10},
-  {id:'coin50',    icon:'💰', name:'50金币',     weight:15, luckScale:0.5, type:'coin',    amount:50},
-  {id:'chicken',   icon:'🍗', name:'烤鸡腿',     weight:15, luckScale:1.0, type:'heal',    amount:20},
-  {id:'magnet',    icon:'🧲', name:'金色磁铁',   weight:5,  luckScale:2.0, type:'magnet'},
-  {id:'cross_all', icon:'📿', name:'念珠',       weight:5,  luckScale:2.0, type:'killall'},
-  {id:'stopwatch', icon:'⏱️',name:'怀表',        weight:5,  luckScale:2.0, type:'freeze',  duration:3},
-  {id:'flamer',    icon:'🔥', name:'火焰喷射器', weight:4,  luckScale:1.5, type:'flamer'},
-  {id:'clover_s',  icon:'🍀', name:'小四叶草',   weight:1,  luckScale:3.0, type:'luckyup', amount:0.2},
+  {id:'coin10',    icon:'coin', name:'10金币',     weight:75, luckScale:0,   type:'coin',    amount:10},
+  {id:'coin50',    icon:'moneybag', name:'50金币',     weight:15, luckScale:0.5, type:'coin',    amount:50},
+  {id:'chicken',   icon:'chicken', name:'烤鸡腿',     weight:15, luckScale:1.0, type:'heal',    amount:20},
+  {id:'magnet',    icon:'magnet', name:'金色磁铁',   weight:5,  luckScale:2.0, type:'magnet'},
+  {id:'cross_all', icon:'rosary', name:'念珠',       weight:5,  luckScale:2.0, type:'killall'},
+  {id:'stopwatch', icon:'stopwatch',name:'怀表',        weight:5,  luckScale:2.0, type:'freeze',  duration:3},
+  {id:'flamer',    icon:'fire', name:'火焰喷射器', weight:4,  luckScale:1.5, type:'flamer'},
+  {id:'clover_s',  icon:'clover', name:'小四叶草',   weight:1,  luckScale:3.0, type:'luckyup', amount:0.2},
 ];
 
 // 火台场景对象数组
@@ -3696,7 +3517,7 @@ function applyTorchDrop(def){
     case 'luckyup':
       // 小四叶草：临时提升幸运值
       playerStats.luck=(playerStats.luck||0)+(def.amount||0.2);
-      spawnDmgText(player.x,player.y-30,'🍀 幸运提升！','#2ecc71');
+      spawnDmgText(player.x,player.y-30,'幸运提升！','#2ecc71');
       break;
   }
 }
@@ -3725,15 +3546,6 @@ const MAP_THEMES = {
 };
 function getMapTheme(){ return MAP_THEMES[currentMission==='dungeon'?'boss':currentMission]||MAP_THEMES.normal; }
 
-const TILE_SIZE=80;
-
-// ── DRAW ENEMIES ──
-function drawEnemyBasic(e){
-  drawCreature(e);
-}
-function drawBoss(e){
-  drawCreature(e);
-}
 
 // ── GAME LOGIC ──
 function updatePlayer(delta){
@@ -3836,20 +3648,7 @@ function updateWeapons(delta){
             if(isBloody){ player.hp=Math.min(player.maxHp,player.hp+whipDmg*0.15); }
           }
         }
-        // 特效：扫击弧线粒子
-        const color = isBloody?'#e74c3c':w.evolved?'#fd79a8':'#f39c12';
-        const arcSteps = 8;
-        for(let k=0;k<=arcSteps;k++){
-          const a = baseAng + (k/arcSteps - 0.5)*whipHalfAngle*2;
-          const px = player.x+Math.cos(a)*whipLen*0.85;
-          const py = player.y+Math.sin(a)*whipLen*0.85;
-          spawnParticles(px,py,color,3,100,.3);
-        }
-        // 视觉冲击：在鞭子末端产生冲击波
-        const tipX=player.x+Math.cos(baseAng)*whipLen;
-        const tipY=player.y+Math.sin(baseAng)*whipLen;
-        spawnShockwave(tipX,tipY,whipLen*0.5,color);
-        spawnParticles(tipX,tipY,color,8,140,.4);
+        PixelBattle.slash(side,whipLen,whipHalfAngle,w.evolved);
       });
       // 生成视觉弹（快速横扫，实际已AOE判定，弹只作视觉）
       const whipDef={...def,damage:0,bulletSpeed:900,bulletColor:isBloody?'#e74c3c':'#f39c12',bulletR:bulletR*0.7,pierce:-1};
@@ -3865,9 +3664,10 @@ function updateWeapons(delta){
       const manaColor= w.evolved ? '#f9ca24' : '#55efc4';
       // 向上下各发射一条光柱（模拟竖向扫射）
       for(let i=0;i<count+(w.bonusCount||0);i++){
-        const off=i*pillarW*0.8-((count+(w.bonusCount||0)-1)*pillarW*0.4);
-        spawnBulletCustom(player.x+off,player.y,-Math.PI/2, dmg, 1200, pillarH, pillarW, manaColor, 999, 0, w.evolved);
-        spawnBulletCustom(player.x+off,player.y, Math.PI/2, dmg, 1200, pillarH, pillarW, manaColor, 999, 0, w.evolved);
+        const beams=[], off=i*pillarW*0.8-((count+(w.bonusCount||0)-1)*pillarW*0.4);
+        beams.push(spawnBulletCustom(player.x+off,player.y,-Math.PI/2, dmg, 1200, pillarH, pillarW, manaColor, 999, 0, w.evolved));
+        beams.push(spawnBulletCustom(player.x+off,player.y, Math.PI/2, dmg, 1200, pillarH, pillarW, manaColor, 999, 0, w.evolved));
+        beams.forEach(b=>{ if(b) b.fx='mana'; });
       }
       return;
     }
@@ -3941,7 +3741,8 @@ function updateWeapons(delta){
         const ang=player.facing;
         for(let i=0;i<count;i++){
           const a=ang+(i-(count-1)/2)*0.18;
-          spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,def.bulletColor,def.pierce||1,0,w.evolved);
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,def.bulletColor,def.pierce||1,0,w.evolved);
+          if(shot) shot.fx='knife';
         }
       } else if(w.defId==='firewand'){
         // 火焰魔杖：随机朝屏幕内敌人
@@ -3950,7 +3751,8 @@ function updateWeapons(delta){
         const ang = t2 ? Math.atan2(t2.y-player.y,t2.x-player.x) : rng(0,TAU);
         for(let i=0;i<count;i++){
           const a=ang+rng(-def.spread,def.spread);
-          spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,w.evolved?'#ff2200':'#e17055',1,w.evolved?100:0,w.evolved);
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg,spd,rng2,bulletR,w.evolved?'#ff2200':'#e17055',1,w.evolved?100:0,w.evolved);
+          if(shot) shot.fx='fire';
         }
       } else if(w.defId==='runetracer'){
         // 符文追踪器：随机方向，全屏反弹
@@ -3975,7 +3777,8 @@ function updateWeapons(delta){
         const ang=Math.atan2(target.y-player.y,target.x-player.x);
         for(let i=0;i<count;i++){
           const a=ang+(i-(count-1)/2)*0.18+rng(-def.spread||0,def.spread||0);
-          spawnBulletCustom(player.x,player.y,a,dmg*(w.evolved?2:1),spd*(w.evolved?1.5:1),rng2,bulletR,def.bulletColor,w.evolved?999:1,0,false);
+          const shot=spawnBulletCustom(player.x,player.y,a,dmg*(w.evolved?2:1),spd*(w.evolved?1.5:1),rng2,bulletR,def.bulletColor,w.evolved?999:1,0,w.evolved);
+          if(shot) shot.fx='arcane';
         }
       }
     }
@@ -3983,15 +3786,17 @@ function updateWeapons(delta){
 }
 
 function spawnBulletCustom(x,y,angle,damage,speed,range,r,color,pierce,aoe,evolved){
-  if(bullets.length>=MAX_BULLETS) return;
-  bullets.push({
+  if(bullets.length>=MAX_BULLETS) return null;
+  const b={
     x,y,ox:x,oy:y,
     vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
     r,color,damage,range,traveled:0,
     owner:'player',aoe,pierce,hit:new Set(),trail:[],
     isLaser:false,isGrenade:aoe>0,isBouncer:false,bounceLeft:0,
-    isBoomerang:false,isAxe:false,
-  });
+    isBoomerang:false,isAxe:false,evolved:!!evolved,
+  };
+  bullets.push(b);
+  return b;
 }
 
 function updateBullets(delta){
@@ -4044,6 +3849,7 @@ function updateBullets(delta){
         if(b.hit.has(e.uid)) continue;
         if(dist(b,e)<b.r+e.r){
           b.hit.add(e.uid);
+          PixelBattle.hit(b,e);
           dealDmg(e,b.damage);
           spawnParticles(b.x,b.y,b.color,5,80,.3);
           // 天堂之剑暴击粒子
@@ -4098,6 +3904,7 @@ function updateBullets(delta){
         if(b.hit.has(e.uid)) continue;
         if(dist(b,e)<b.r+e.r){
           b.hit.add(e.uid);
+          PixelBattle.hit(b,e);
           if(b.aoe>0){
             spawnShockwave(b.x,b.y,b.aoe*1.2,'#f39c12'); spawnShockwave(b.x,b.y,b.aoe*.7,'#fff');
             spawnParticles(b.x,b.y,'#f9ca24',18,200,.55); spawnParticles(b.x,b.y,'#e17055',14,140,.45);
@@ -4129,6 +3936,7 @@ function dealDmg(e,dmg){
   spawnParticles(e.x,e.y,e.color,4,60,.28);
   if(e.hp<=0){
      e.alive=false; killCount++; save.totalKills++;
+     PixelBattle.death(e);
      awardEnemyUpgradeLoot(e);
      feedback.combo=feedback.comboTimer>0?feedback.combo+1:1;feedback.comboTimer=2.5;
      if(e.isBoss||e.isElite){kickCamera(e.isBoss?5:2.5);spawnShockwave(e.x,e.y,e.isBoss?100:40,e.color);}
@@ -4222,7 +4030,11 @@ function updateEnemies(delta){
     }
 
     // ── 移动逻辑（按类型）──
-    if(e.moveType==='sweep'){
+    const casting=e.isBoss&&BossSkills.act(e,delta); // 施法期间暂停追击与普通弹幕
+    if(gState!=='play') return;
+    if(casting){
+      // 位移由技能自身控制
+    } else if(e.moveType==='sweep'){
       // 穿屏怪：沿固定方向直线穿越
       e.x+=e.sweepVx*delta; e.y+=e.sweepVy*delta;
       // 出屏就消失
@@ -4250,10 +4062,10 @@ function updateEnemies(delta){
     }
 
     // ── 接触伤害 ──
-    if(d<e.r+player.r+2) hurtPlayerContact(e.dmg*.35);
+    if(d<e.r+player.r+2&&!e.hop) hurtPlayerContact(e.dmg*.35);
 
     // ── 远程射击 ──
-    if(e.shootRate>0){
+    if(e.shootRate>0&&!casting){
       e.shootCooldown-=delta;
       if(e.shootCooldown<=0){
         e.shootCooldown=1/e.shootRate;
@@ -4357,7 +4169,7 @@ function renderLevelUpInventory(){
       const def = w ? WEAPON_DEFS[w.defId] : null;
       const cell = document.createElement('div');
       cell.className = 'lu-slot' + (def ? ' filled' : '');
-      if(def) cell.innerHTML = skillIconHTML(def.icon);
+      if(def) cell.innerHTML = PixelIcons.html(def.icon);
       wBox.appendChild(cell);
     }
   }
@@ -4369,7 +4181,7 @@ function renderLevelUpInventory(){
       const def = pid ? PASSIVE_DEFS[pid] : null;
       const cell = document.createElement('div');
       cell.className = 'lu-slot' + (def ? ' filled' : '');
-      if(def) cell.innerHTML = skillIconHTML(def.icon);
+      if(def) cell.innerHTML = PixelIcons.html(def.icon);
       pBox.appendChild(cell);
     }
   }
@@ -4393,7 +4205,7 @@ function renderLevelUpCards(cards){
     let starsHtml = '';
     for(let s=1; s<=5; s++){
       const on = s <= targetStars;
-      starsHtml += `<span class="lu-star ${on?'on':'off'}${isSuper?' super-star':''}">★</span>`;
+      starsHtml += `${PixelIcons.html(on?(isSuper?'starsuper':'star'):'staroff',18,'lu-star')}`;
     }
 
     const watermarkSvg = isPassive
@@ -4406,7 +4218,7 @@ function renderLevelUpCards(cards){
         <div class="card-name">${upg.name}</div>
       </div>
       <div class="card-body">
-        <div class="card-icon">${skillIconHTML(upg.icon)}</div>
+        <div class="card-icon">${PixelIcons.html(upg.icon)}</div>
         <div class="card-desc">${upg.desc}</div>
         ${watermarkSvg}
       </div>
@@ -4608,8 +4420,9 @@ function updateSpawner(delta){
     // 清空所有怪，刷死神
     enemies.length=0;
     const a=rng(0,TAU), d=280;
-    spawnEnemy('reaper',clamp(player.x+Math.cos(a)*d,80,WORLD_W-80),clamp(player.y+Math.sin(a)*d,80,WORLD_H-80));
-    showWaveAnnounce(0,'💀 死神降临！');
+    const reaper=spawnEnemy('reaper',clamp(player.x+Math.cos(a)*d,80,WORLD_W-80),clamp(player.y+Math.sin(a)*d,80,WORLD_H-80));
+    if(reaper) reaper.name='终末死神';
+    showWaveAnnounce(0,'死神降临！');
     Audio.bossAppear();
     return;
   }
@@ -4669,7 +4482,7 @@ function updateWeaponUI(){
       if(!def) return;
       const el = document.createElement('div');
       el.className = 'weapon-slot' + (w.evolved?' w-evolved':'');
-      el.innerHTML = `${skillIconHTML(def.icon)}<div class="weapon-lvl">${w.evolved?'★':''}Lv${w.level}</div>`;
+      el.innerHTML = `${PixelIcons.html(w.evolved&&EVOLVE_RECIPES[def.evolveTo]?.weapon===w.defId?def.evolveTo:def.icon)}<div class="weapon-lvl">Lv${w.level}</div>`;
       wRow.appendChild(el);
     });
     bar.appendChild(wRow);
@@ -4693,7 +4506,7 @@ function updateWeaponUI(){
         const lv = playerPassives[pid];
         const el = document.createElement('div');
         el.className = 'weapon-slot p-slot';
-        el.innerHTML = `${def.icon}<div class="weapon-lvl">Lv${lv}</div>`;
+        el.innerHTML = `${PixelIcons.html(def.icon)}<div class="weapon-lvl">Lv${lv}</div>`;
         pRow.appendChild(el);
       });
       bar.appendChild(pRow);
@@ -4705,606 +4518,8 @@ function updateWeaponUI(){
 function render(){
   ctx.setTransform(renderDensity,0,0,renderDensity,0,0);
   ctx.clearRect(0,0,CW,CH);
-  ctx.save();
-  // 动态缩放：以画布中心为锚点 scale，再 translate
-  // 等效于 orthographic size 变化
-  const shake=comfort.motion?feedback.shake:0;
-  ctx.translate(CW/2+Math.sin(shockRingTime*93)*shake, CH/2+Math.cos(shockRingTime*77)*shake*.65);
-  ctx.scale(camZoom, camZoom);
-  ctx.translate(-cam.x, -cam.y);
-
-  // ── 无限循环地图背景 ──
-  // 瓦片以像素坐标无限铺设，只绘制视野内的部分
-  const viewX0=cam.x-CW/2/camZoom-TILE_SIZE, viewY0=cam.y-CH/2/camZoom-TILE_SIZE;
-  const viewX1=cam.x+CW/2/camZoom+TILE_SIZE, viewY1=cam.y+CH/2/camZoom+TILE_SIZE;
-  const tx0=Math.floor(viewX0/TILE_SIZE), tx1=Math.ceil(viewX1/TILE_SIZE);
-  const ty0=Math.floor(viewY0/TILE_SIZE), ty1=Math.ceil(viewY1/TILE_SIZE);
-  for(let tx=tx0;tx<=tx1;tx++) for(let ty=ty0;ty<=ty1;ty++){
-    drawGroundTile(tx,ty);
-  }
-  // Boss 竞技场有边界，其他模式无边界不画围墙
-
-  // ── Boss竞技场 ──
-  if(arena.active && arena.r>0){
-    // 场外深色遮罩
-    ctx.save();
-    ctx.beginPath();
-    // 以当前视野范围作为遮罩背景（避免引用WORLD_W/H）
-    ctx.rect(cam.x-CW*2, cam.y-CH*2, CW*4, CH*4);
-    ctx.arc(arena.cx, arena.cy, arena.r, 0, TAU, true); // 反向切割
-    ctx.fillStyle='rgba(0,0,0,0.55)';
-    ctx.fill();
-    // 边界光圈（内层红 + 外层暗红）
-    ctx.beginPath(); ctx.arc(arena.cx,arena.cy,arena.r,0,TAU);
-    ctx.strokeStyle='#e74c3c';
-    ctx.lineWidth=3;
-    ctx.setLineDash([12,8]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    // 发光描边
-    ctx.beginPath(); ctx.arc(arena.cx,arena.cy,arena.r,0,TAU);
-    ctx.strokeStyle='rgba(231,76,60,0.35)';
-    ctx.lineWidth=18;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // deco
-  const vx0=cam.x-CW/2/camZoom-96, vx1=cam.x+CW/2/camZoom+96, vy0=cam.y-CH/2/camZoom-96, vy1=cam.y+CH/2/camZoom+96;
-  decorations.forEach(d=>{
-    if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
-    drawSceneryProp(d);
-  });
-
-  // ── 火台渲染 ──
-  torches.forEach(t=>{
-    if(!t.alive) return;
-    if(t.x<vx0-20||t.x>vx1+20||t.y<vy0-20||t.y>vy1+20) return;
-    ctx.save(); ctx.translate(t.x,t.y);
-    // 地面光晕
-    const glow=ctx.createRadialGradient(0,0,0,0,0,t.r*3.5);
-    glow.addColorStop(0,'rgba(255,150,0,0.25)');
-    glow.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,t.r*3.5,0,TAU);ctx.fillStyle=glow;ctx.fill();
-    // 火台柱子
-    ctx.fillStyle='#5a3820';
-    ctx.beginPath();ctx.roundRect(-t.r*0.35,-t.r*0.8,t.r*0.7,t.r*2.2,2);ctx.fill();
-    // 顶部托盘
-    ctx.fillStyle='#7a4830';
-    ctx.beginPath();ctx.ellipse(0,-t.r*0.8,t.r*0.6,t.r*0.18,0,0,TAU);ctx.fill();
-    // 火焰（多层叠加）
-    const ft=t.flameTime;
-    const fh=t.flameH;
-    // 外层橙色火焰
-    for(let fi=0;fi<3;fi++){
-      const fx=Math.sin(ft*2.1+fi*2.1)*t.r*0.22;
-      const fscale=0.7+Math.sin(ft*3+fi*1.3)*0.3;
-      const fgrad=ctx.createRadialGradient(fx,-t.r*1.2,0,fx,-t.r*1.2,fh*fscale*0.6);
-      fgrad.addColorStop(0,'rgba(255,220,50,0.9)');
-      fgrad.addColorStop(0.5,'rgba(255,100,0,0.7)');
-      fgrad.addColorStop(1,'transparent');
-      ctx.beginPath();
-      ctx.moveTo(fx-t.r*0.28*fscale,-t.r*0.8);
-      ctx.quadraticCurveTo(fx+t.r*0.15*fscale,-t.r*(1.2+fh*0.06*fscale),fx,-t.r*(0.8+fh*0.12*fscale));
-      ctx.quadraticCurveTo(fx-t.r*0.15*fscale,-t.r*(1.2+fh*0.06*fscale),fx+t.r*0.28*fscale,-t.r*0.8);
-      ctx.closePath();
-      ctx.fillStyle=fgrad;ctx.fill();
-    }
-    // 内层白亮核心
-    const cgrad=ctx.createRadialGradient(0,-t.r*1.0,0,0,-t.r*1.0,t.r*0.3);
-    cgrad.addColorStop(0,'rgba(255,255,200,0.95)');
-    cgrad.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,-t.r*1.0,t.r*0.3,0,TAU);ctx.fillStyle=cgrad;ctx.fill();
-    ctx.restore();
-  });
-
-  // ── 火台掉落物渲染 ──
-  torchDrops.forEach(d=>{
-    if(d.x<vx0-20||d.x>vx1+20||d.y<vy0-20||d.y>vy1+20) return;
-    const bob = d.landed ? Math.sin(d.bobTime)*3 : 0;
-    ctx.save(); ctx.translate(d.x, d.y+bob);
-    // 光晕
-    const glowColor = d.def.type==='coin'?'#f9ca24':d.def.type==='heal'?'#2ecc71':'#a29bfe';
-    const dgl=ctx.createRadialGradient(0,0,0,0,0,18);
-    dgl.addColorStop(0,glowColor+'66');dgl.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,18,0,TAU);ctx.fillStyle=dgl;ctx.fill();
-    // emoji
-    ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(d.def.icon,0,1);
-    // 飞行中的阴影轨迹
-    if(!d.landed){
-      ctx.beginPath();ctx.arc(0,0,8,0,TAU);
-      ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fill();
-    }
-    ctx.restore();
-  });
-
-  // 时间冻结特效：全屏蓝色闪烁
-  if(freezeActive>0){
-    const ft2=Math.sin(shockRingTime*12)*0.5+0.5;
-    ctx.fillStyle=`rgba(116,185,255,${ft2*0.08})`;
-    ctx.fillRect(cam.x-CW/2,cam.y-CH/2,CW,CH);
-    // 冰晶粒子效果（每帧随机几个）
-    if(Math.random()<0.4){
-      const ix=cam.x+rng(-CW/2,CW/2), iy=cam.y+rng(-CH/2,CH/2);
-      spawnParticles(ix,iy,'#74b9ff',2,40,.3);
-    }
-  }
-
-  // ── 隐藏被动道具渲染（固定坐标，发光待拾取）──
-  hiddenPassivePickups.forEach(h=>{
-    if(h.collected) return;
-    if(h.x<vx0||h.x>vx1||h.y<vy0||h.y>vy1) return;
-    const bob=Math.sin(h.bobTime)*4;
-    ctx.save(); ctx.translate(h.x, h.y+bob);
-    // 外层发光
-    const hg=ctx.createRadialGradient(0,0,0,0,0,h.r*3);
-    hg.addColorStop(0,'rgba(249,202,36,0.5)');
-    hg.addColorStop(0.5,'rgba(249,202,36,0.2)');
-    hg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,h.r*3,0,TAU);ctx.fillStyle=hg;ctx.fill();
-    // 旋转光圈
-    ctx.rotate(h.bobTime*0.5);
-    ctx.strokeStyle='rgba(249,202,36,0.6)';ctx.lineWidth=2;
-    ctx.setLineDash([6,5]);
-    ctx.beginPath();ctx.arc(0,0,h.r*1.6,0,TAU);ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.rotate(-h.bobTime*0.5);
-    // 图标
-    ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(h.def.icon,0,1);
-    // 名称
-    ctx.font='bold 9px monospace';ctx.fillStyle='#f9ca24';
-    ctx.fillText(h.def.name,0,h.r+10);
-    ctx.restore();
-  });
-
-  // frag pickups
-  fragPickups.forEach(f=>{
-    if(f.x<vx0||f.x>vx1||f.y<vy0||f.y>vy1) return;
-    const bob=Math.sin(f.bobTime)*2.5;
-    ctx.save(); ctx.translate(f.x,f.y+bob);
-    // 外层光晕
-    const g=ctx.createRadialGradient(0,0,0,0,0,f.r*2.2);
-    g.addColorStop(0,'#f9ca2455'); g.addColorStop(1,'transparent');
-    ctx.beginPath(); ctx.arc(0,0,f.r*2.2,0,TAU); ctx.fillStyle=g; ctx.fill();
-    // 主体六边形（金色）
-    ctx.beginPath();
-    for(let i=0;i<6;i++){
-      const a=TAU/6*i;
-      i===0?ctx.moveTo(Math.cos(a)*f.r,Math.sin(a)*f.r):ctx.lineTo(Math.cos(a)*f.r,Math.sin(a)*f.r);
-    }
-    ctx.closePath();
-    ctx.fillStyle='#f9ca24'; ctx.fill();
-    ctx.strokeStyle='#fff8'; ctx.lineWidth=1; ctx.stroke();
-    // 🔩 图标
-    ctx.font=`${f.r*1.1}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('🔩',0,1);
-    // 数量标签
-    ctx.font=`bold ${f.r*0.8}px monospace`; ctx.fillStyle='#fff';
-    ctx.fillText('+'+f.amount, 0, f.r+8);
-    ctx.restore();
-  });
-  // ── 经验宝石渲染（参考 战斗界面.png 的清爽卡通菱形绿宝石） ──
-  gems.forEach(g=>{
-    if(g.x<vx0-20||g.x>vx1+20||g.y<vy0-20||g.y>vy1+20) return;
-    const bob=Math.sin(g.bobTime)*1.5;
-    const r=Math.max(5.5, g.r*1.05);
-    ctx.save(); ctx.translate(g.x, g.y+bob);
-    const isHigh = g.xp>=20;
-    const outerCol = isHigh ? '#26a0ff' : '#28cc30';
-    const innerCol = isHigh ? '#a8e6ff' : '#a8ff4c';
-    ctx.beginPath();
-    ctx.moveTo(0,-r); ctx.lineTo(r*0.78,0); ctx.lineTo(0,r); ctx.lineTo(-r*0.78,0);
-    ctx.closePath();
-    ctx.fillStyle=outerCol; ctx.fill();
-    ctx.strokeStyle='#142e10'; ctx.lineWidth=1.6; ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0,-r*0.52); ctx.lineTo(r*0.4,0); ctx.lineTo(0,r*0.52); ctx.lineTo(-r*0.4,0);
-    ctx.closePath();
-    ctx.fillStyle=innerCol; ctx.fill();
-    ctx.restore();
-  });
-  // boss drop items
-  bossDropItems.forEach(d=>{
-    if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
-    const bob=Math.sin(d.bobTime)*3;
-    ctx.save(); ctx.translate(d.x, d.y+bob);
-    // 外层脉冲光圈
-    const pulse=0.6+Math.sin(d.bobTime*2)*0.4;
-    const gl=ctx.createRadialGradient(0,0,0,0,0,d.r*2.8*pulse);
-    gl.addColorStop(0,d.item.color+'66'); gl.addColorStop(1,'transparent');
-    ctx.beginPath(); ctx.arc(0,0,d.r*2.8*pulse,0,TAU); ctx.fillStyle=gl; ctx.fill();
-    // 主体六边形
-    ctx.beginPath();
-    for(let i=0;i<6;i++){
-      const a=TAU/6*i-Math.PI/6;
-      i===0?ctx.moveTo(Math.cos(a)*d.r,Math.sin(a)*d.r):ctx.lineTo(Math.cos(a)*d.r,Math.sin(a)*d.r);
-    }
-    ctx.closePath();
-    ctx.fillStyle=d.item.color; ctx.fill();
-    ctx.strokeStyle='#fff8'; ctx.lineWidth=1.5; ctx.stroke();
-    // 图标文字
-    ctx.font=`${d.r}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(d.item.icon,0,0.5);
-    ctx.restore();
-  });
-
-  // equip drops
-  equipDrops.forEach(d=>{
-    if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
-    const bob=Math.sin(d.bobTime)*3;
-    ctx.save(); ctx.translate(d.x,d.y+bob);
-    // 稀有度光晕
-    const pulse=0.65+Math.sin(d.bobTime*1.8)*0.35;
-    const gl=ctx.createRadialGradient(0,0,0,0,0,d.r*3*pulse);
-    gl.addColorStop(0,d.color+'55'); gl.addColorStop(1,'transparent');
-    ctx.beginPath(); ctx.arc(0,0,d.r*3*pulse,0,TAU); ctx.fillStyle=gl; ctx.fill();
-    // 旋转菱形
-    ctx.rotate(d.bobTime*0.4);
-    ctx.beginPath();
-    ctx.moveTo(0,-d.r); ctx.lineTo(d.r*.7,0); ctx.lineTo(0,d.r); ctx.lineTo(-d.r*.7,0);
-    ctx.closePath();
-    ctx.fillStyle=d.color; ctx.fill();
-    ctx.strokeStyle='#fff8'; ctx.lineWidth=1.5; ctx.stroke();
-    ctx.rotate(-d.bobTime*0.4);
-    // 图标
-    ctx.font=`${d.r*1.1}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(d.eq.icon,0,1);
-    // 装备名
-    ctx.font=`bold ${d.r*0.7}px monospace`; ctx.fillStyle='#fff';
-    ctx.fillText(d.eq.name,0,d.r+9);
-    ctx.restore();
-  });
-
-  // ── 宝箱渲染 ──
-  chestDrops.forEach(c=>{
-    const bob=Math.sin(c.bobTime)*4;
-    const pulse=0.6+Math.sin(c.glowPhase)*0.4;
-    ctx.save(); ctx.translate(c.x,c.y+bob);
-    // 外层金色光晕脉冲
-    const cg=ctx.createRadialGradient(0,0,0,0,0,c.r*3.5*pulse);
-    cg.addColorStop(0,'rgba(249,202,36,0.6)');
-    cg.addColorStop(0.5,'rgba(249,202,36,0.2)');
-    cg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,c.r*3.5*pulse,0,TAU);ctx.fillStyle=cg;ctx.fill();
-    // 宝箱主体
-    ctx.rotate(Math.sin(c.spinAngle)*0.12); // 轻微左右晃
-    const bw=c.r*1.8,bh=c.r*1.4;
-    // 箱身
-    const bg2=ctx.createLinearGradient(-bw/2,-bh/2,bw/2,bh/2);
-    bg2.addColorStop(0,'#f9ca24'); bg2.addColorStop(1,'#c4960e');
-    ctx.fillStyle=bg2;
-    ctx.beginPath();ctx.roundRect(-bw/2,-bh/4,bw,bh*0.75,3);ctx.fill();
-    // 箱盖
-    const tg=ctx.createLinearGradient(-bw/2,-bh/2,bw/2,0);
-    tg.addColorStop(0,'#ffe082');tg.addColorStop(1,'#f9ca24');
-    ctx.fillStyle=tg;
-    ctx.beginPath();ctx.roundRect(-bw/2,-bh/2,bw,bh*0.35,3);ctx.fill();
-    // 金属扣
-    ctx.beginPath();ctx.arc(0,-bh*0.08,c.r*0.22,0,TAU);
-    ctx.fillStyle='#c4960e';ctx.fill();
-    ctx.beginPath();ctx.arc(0,-bh*0.08,c.r*0.12,0,TAU);
-    ctx.fillStyle='#f9ca24';ctx.fill();
-    // 光泽线
-    ctx.strokeStyle='rgba(255,255,255,0.4)';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(-bw/2+4,-bh*0.3);ctx.lineTo(bw/2-4,-bh*0.3);ctx.stroke();
-    // ❓提示
-    ctx.font=`bold ${c.r}px monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle='#fff';ctx.fillText('?',0,bh*0.15);
-    ctx.restore();
-    // 上方文字提示
-    ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.textBaseline='bottom';
-    ctx.fillStyle='#f9ca24';ctx.fillText('宝箱',c.x,c.y+bob-c.r*2);
-  });
-
-  // particles
-  particles.forEach(p=>{
-    const t=p.life/p.maxLife, al=Math.floor(t*255).toString(16).padStart(2,'0');
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r*t,0,TAU); ctx.fillStyle=p.color+al; ctx.fill();
-  });
-  // shockwaves
-  shockwaves.forEach(s=>{
-    const t=s.life/s.maxLife, al=Math.floor(t*200).toString(16).padStart(2,'0');
-    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,TAU); ctx.strokeStyle=s.color+al; ctx.lineWidth=(1-t)*12+1; ctx.stroke();
-  });
-  // bullets
-  bullets.forEach(b=>{
-    if(b.isLaser){
-      if(b.traveled<1) return;
-      ctx.save();
-      ctx.strokeStyle='#ff000033'; ctx.lineWidth=b.r*7; ctx.lineCap='round';
-      ctx.beginPath(); ctx.moveTo(b.ox,b.oy); ctx.lineTo(b.x,b.y); ctx.stroke();
-      ctx.strokeStyle=b.color+'aa'; ctx.lineWidth=b.r*3.5;
-      ctx.beginPath(); ctx.moveTo(b.ox,b.oy); ctx.lineTo(b.x,b.y); ctx.stroke();
-      ctx.strokeStyle='#fff'; ctx.lineWidth=b.r*.9;
-      ctx.beginPath(); ctx.moveTo(b.ox,b.oy); ctx.lineTo(b.x,b.y); ctx.stroke();
-      ctx.beginPath(); ctx.arc(b.x,b.y,b.r*2.2,0,TAU);
-      const hg=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*2.2);
-      hg.addColorStop(0,'#fff'); hg.addColorStop(.4,b.color); hg.addColorStop(1,'transparent');
-      ctx.fillStyle=hg; ctx.fill(); ctx.restore();
-    } else if(b.isBouncer){
-      // 彩色弹球：彩虹尾迹 + 发光球体
-      for(let i=0;i<b.trail.length;i++){
-        const t=(i+1)/b.trail.length;
-        const al=Math.floor(t*140).toString(16).padStart(2,'0');
-        const tr=b.r*t*1.1;
-        ctx.beginPath();ctx.arc(b.trail[i].x,b.trail[i].y,tr,0,TAU);
-        ctx.fillStyle=b.color+al;ctx.fill();
-      }
-      // 外层光晕
-      const bg=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*2.8);
-      bg.addColorStop(0,b.color+'88');bg.addColorStop(1,'transparent');
-      ctx.beginPath();ctx.arc(b.x,b.y,b.r*2.8,0,TAU);ctx.fillStyle=bg;ctx.fill();
-      // 主球体
-      const sg=ctx.createRadialGradient(b.x-b.r*.3,b.y-b.r*.3,0,b.x,b.y,b.r);
-      sg.addColorStop(0,'#fff');sg.addColorStop(0.35,b.color);sg.addColorStop(1,b.color+'aa');
-      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fillStyle=sg;ctx.fill();
-      // 高光
-      ctx.beginPath();ctx.arc(b.x-b.r*.28,b.y-b.r*.28,b.r*.3,0,TAU);ctx.fillStyle='rgba(255,255,255,0.7)';ctx.fill();
-      // 反弹次数角标
-      if(b.bounceLeft>0){
-        ctx.font=`bold ${b.r*0.9}px monospace`;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText(b.bounceLeft,b.x,b.y+b.r+7);
-      }
-    } else if(b.isGrenade){
-      const ang=b.traveled*.06;
-      for(let i=0;i<b.trail.length;i++){const t=(i+1)/b.trail.length,al=Math.floor(t*80).toString(16).padStart(2,'0');ctx.beginPath();ctx.arc(b.trail[i].x,b.trail[i].y,b.r*t*1.4,0,TAU);ctx.fillStyle='#f39c12'+al;ctx.fill();}
-      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(ang);
-      const gg=ctx.createRadialGradient(0,0,0,0,0,b.r*2.5);
-      gg.addColorStop(0,'#fd79a855'); gg.addColorStop(1,'transparent');
-      ctx.beginPath();ctx.arc(0,0,b.r*2.5,0,TAU);ctx.fillStyle=gg;ctx.fill();
-      ctx.beginPath();ctx.arc(0,0,b.r,0,TAU);
-      const bg=ctx.createRadialGradient(-b.r*.3,-b.r*.3,0,0,0,b.r);
-      bg.addColorStop(0,'#f9ca24');bg.addColorStop(1,'#e17055');ctx.fillStyle=bg;ctx.fill();
-      ctx.strokeStyle='#fff5';ctx.lineWidth=1.5;ctx.stroke();
-      ctx.strokeStyle='#00000055';ctx.lineWidth=1;
-      ctx.beginPath();ctx.moveTo(-b.r,0);ctx.lineTo(b.r,0);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(0,-b.r);ctx.lineTo(0,b.r);ctx.stroke();
-      ctx.restore();
-    } else if(b.isAxe){
-      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.spinAngle||0);
-      drawSkillIcon(WEAPON_DEFS.axe.icon,0,0,b.r*2);
-      ctx.restore();
-    } else if(b.isBoomerang){
-      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.spinAngle||0);
-      const r=b.r;
-      // 十字架形状
-      const cg=ctx.createLinearGradient(-r,0,r,0);
-      cg.addColorStop(0,b.returning?'#f9ca24':'#fdcb6e'); cg.addColorStop(1,b.returning?'#f0932b':'#e17055');
-      ctx.fillStyle=cg;
-      ctx.fillRect(-r,-r*0.25,r*2,r*0.5);
-      ctx.fillRect(-r*0.25,-r,r*0.5,r*2);
-      ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=1;
-      ctx.strokeRect(-r,-r*0.25,r*2,r*0.5);
-      if(b.returning){
-        const rg=ctx.createRadialGradient(0,0,0,0,0,r*2);
-        rg.addColorStop(0,'rgba(249,202,36,0.4)');rg.addColorStop(1,'transparent');
-        ctx.beginPath();ctx.arc(0,0,r*2,0,TAU);ctx.fillStyle=rg;ctx.fill();
-      }
-      ctx.restore();
-    } else {
-      for(let i=0;i<b.trail.length;i++){const t=(i+1)/b.trail.length,al=Math.floor(t*110).toString(16).padStart(2,'0');ctx.beginPath();ctx.arc(b.trail[i].x,b.trail[i].y,b.r*t*.6,0,TAU);ctx.fillStyle=b.color+al;ctx.fill();}
-      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fillStyle=b.color;ctx.fill();
-    }
-  });
-  // 电流光波渲染
-  orbitalSatellites.forEach((ring,ri)=>{
-    const t   = shockRingTime;
-    const px  = player.x, py = player.y;
-    const R   = ring.r;
-    const flashing = ring.flashTimer > 0;
-
-    // ── 底层柔光圆环 ──
-    const pulse = 0.7 + Math.sin(t*4 + ri*1.2)*0.3;
-    ctx.beginPath(); ctx.arc(px,py,R,0,TAU);
-    ctx.strokeStyle = flashing ? `rgba(255,255,255,${0.55*pulse})` : `rgba(0,210,255,${0.22*pulse})`;
-    ctx.lineWidth   = ring.width * 1.8;
-    ctx.stroke();
-
-    // ── 主圆环（亮边）──
-    ctx.beginPath(); ctx.arc(px,py,R,0,TAU);
-    ctx.strokeStyle = flashing ? '#ffffff' : `rgba(0,210,255,${0.75+0.25*pulse})`;
-    ctx.lineWidth   = ring.width * 0.55;
-    ctx.stroke();
-
-    // ── 内侧高光 ──
-    ctx.beginPath(); ctx.arc(px,py,R,0,TAU);
-    ctx.strokeStyle = `rgba(180,240,255,${0.4*pulse})`;
-    ctx.lineWidth   = ring.width * 0.18;
-    ctx.stroke();
-
-    // ── 电弧锯齿（沿圆弧随机折线段）──
-    const arcSegs = 12 + ri*4;
-    const noise   = flashing ? 14 : 6;
-    ctx.beginPath();
-    for(let i=0;i<=arcSegs;i++){
-      const a   = (TAU/arcSegs)*i;
-      const jit = (i===0||i===arcSegs) ? 0 : (Math.sin(t*9+i*2.7+ri*3.1)*noise);
-      const rr  = R + jit;
-      const x   = px + Math.cos(a)*rr;
-      const y   = py + Math.sin(a)*rr;
-      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = flashing ? 'rgba(255,255,255,0.9)' : `rgba(120,230,255,${0.55+Math.sin(t*7+ri)*0.3})`;
-    ctx.lineWidth   = 1.5;
-    ctx.stroke();
-
-    // ── 闪烁时额外外层白圈 ──
-    if(flashing){
-      ctx.beginPath(); ctx.arc(px,py,R,0,TAU);
-      ctx.strokeStyle='rgba(255,255,255,0.6)';
-      ctx.lineWidth=ring.width*2.2;
-      ctx.stroke();
-    }
-  });
-
-  // ── 大蒜光环 ──
-  {const wi=player.weapons.find(w=>w.defId==='garlic');
-  if(wi){
-    const r=(WEAPON_DEFS.garlic.range+(wi.bonusRange||0))*playerStats.area;
-    const pulse=0.55+Math.sin(shockRingTime*3)*0.25;
-    const gc=ctx.createRadialGradient(player.x,player.y,0,player.x,player.y,r);
-    gc.addColorStop(0,`rgba(255,255,255,${0.08*pulse})`);
-    gc.addColorStop(0.7,`rgba(200,255,200,${0.12*pulse})`);
-    gc.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(player.x,player.y,r,0,TAU);ctx.fillStyle=gc;ctx.fill();
-    if(wi.evolved){ctx.beginPath();ctx.arc(player.x,player.y,r,0,TAU);ctx.strokeStyle=`rgba(255,100,0,${0.3*pulse})`;ctx.lineWidth=3;ctx.stroke();}
-  }}
-
-  // ── 圣水火海 ──
-  waterZones.forEach(z=>{
-    const alpha=(z.life/z.maxLife)*0.6;
-    const fg=ctx.createRadialGradient(z.x,z.y,0,z.x,z.y,z.r);
-    fg.addColorStop(0,`rgba(100,180,255,${alpha})`);
-    fg.addColorStop(0.6,`rgba(50,120,220,${alpha*0.6})`);
-    fg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,TAU);ctx.fillStyle=fg;ctx.fill();
-    // 波纹
-    ctx.beginPath();ctx.arc(z.x,z.y,z.r*(0.6+Math.sin(shockRingTime*4+z.x)*0.2),0,TAU);
-    ctx.strokeStyle=`rgba(150,220,255,${alpha*0.8})`;ctx.lineWidth=2;ctx.stroke();
-  });
-
-  // ── 闪电特效 ──
-  lightningBolts.forEach(lb=>{
-    const t=lb.life/lb.maxLife;
-    ctx.save();
-    // 闪电柱从天而降
-    ctx.beginPath();
-    ctx.moveTo(lb.x, lb.y-200);
-    for(let s=0;s<8;s++){ctx.lineTo(lb.x+rng(-20,20), lb.y-200+s*28);}
-    ctx.lineTo(lb.x, lb.y);
-    ctx.strokeStyle=`rgba(255,255,150,${t*0.9})`;ctx.lineWidth=3+t*4;ctx.stroke();
-    // 外层光晕
-    const lg=ctx.createRadialGradient(lb.x,lb.y,0,lb.x,lb.y,lb.r*3);
-    lg.addColorStop(0,`rgba(255,255,100,${t*0.5})`);lg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(lb.x,lb.y,lb.r*3,0,TAU);ctx.fillStyle=lg;ctx.fill();
-    ctx.restore();
-  });
-
-  // ── 国王圣经环绕 ──
-  bibleOrbs.forEach(orb=>{
-    if(!orb.x) return;
-    ctx.save(); ctx.translate(orb.x,orb.y);
-    ctx.rotate(bibleAngle*2);
-    // 书本形状
-    const evolved=player.weapons.find(w=>w.defId==='bible')?.evolved;
-    const r=orb.r;
-    const bg2=ctx.createRadialGradient(-r*.2,-r*.2,0,0,0,r);
-    bg2.addColorStop(0,evolved?'#4444ff':'#f9ca24'); bg2.addColorStop(1,evolved?'#000088':'#c4960e');
-    ctx.beginPath();ctx.roundRect(-r*0.8,-r*0.6,r*1.6,r*1.2,3);ctx.fillStyle=bg2;ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=1.5;ctx.stroke();
-    // 光晕
-    const og=ctx.createRadialGradient(0,0,0,0,0,r*2);
-    og.addColorStop(0,(evolved?'rgba(80,80,255,':'rgba(249,202,36,')+'0.3)');og.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,r*2,0,TAU);ctx.fillStyle=og;ctx.fill();
-    ctx.restore();
-  });
-
-  // ── 轰炸圈渲染 ──
-  birdBombZones.forEach(z=>{
-    const t=z.life/z.maxLife;
-    const pulse=0.6+Math.sin(shockRingTime*6)*0.4;
-    // 圆圈外边框
-    ctx.beginPath();ctx.arc(z.cx,z.cy,z.r,0,TAU);
-    ctx.strokeStyle=z.color+(Math.floor(t*180).toString(16).padStart(2,'0'));
-    ctx.lineWidth=2.5;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([]);
-    // 圆圈内淡色填充
-    const zg=ctx.createRadialGradient(z.cx,z.cy,0,z.cx,z.cy,z.r);
-    zg.addColorStop(0,z.color+'18');zg.addColorStop(1,z.color+'06');
-    ctx.beginPath();ctx.arc(z.cx,z.cy,z.r,0,TAU);ctx.fillStyle=zg;ctx.fill();
-    // 圆圈中心小鸟图标
-    ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(z.color==='#f9ca24'?'🦚':z.color==='#fdcb6e'?'🕊️':'🐦',z.cx,z.cy);
-  });
-
-  // ── 导弹爆炸体渲染 ──
-  birdBombs.forEach(b=>{
-    const t=b.life/b.maxLife;
-    const al=Math.floor(t*200).toString(16).padStart(2,'0');
-    // 爆炸扩散圈
-    const bg3=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*(2-t));
-    bg3.addColorStop(0,b.color+al);bg3.addColorStop(0.5,b.color+'66');bg3.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(b.x,b.y,b.r*(2-t),0,TAU);ctx.fillStyle=bg3;ctx.fill();
-    // 中心亮核
-    ctx.beginPath();ctx.arc(b.x,b.y,b.r*0.4*t,0,TAU);
-    ctx.fillStyle=`rgba(255,255,255,${t*0.8})`;ctx.fill();
-  });
-
-  // ── 飞鸟图标（跟随轰炸圈位置）──
-  ['peachone','ebonywings','vandalier'].forEach((id,idx)=>{
-    const wi=player.weapons.find(w=>w.defId===id);
-    if(!wi) return;
-    const bi=idx===2?0:idx;
-    const areaS=playerStats.area*(1+(wi.bonusArea||0));
-    const orbitR=(WEAPON_DEFS[id==='vandalier'?'peachone':id]?.range||160+(wi.bonusRange||0))*areaS;
-    const bx=player.x+Math.cos(birdAngle[bi])*orbitR;
-    const by=player.y+Math.sin(birdAngle[bi])*orbitR;
-    ctx.save(); ctx.translate(bx,by);
-    ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(id==='vandalier'?'🦚':idx===0?'🕊️':'🐦',0,0);
-    ctx.restore();
-  });
-
-  // ── 子弹中的斧头和回旋镖特殊渲染 ──
-  // (在下方 bullets 渲染循环中处理)
-
-  // enemies
-  enemies.forEach(e=>{
-    if(e.x<vx0-50||e.x>vx1+50||e.y<vy0-50||e.y>vy1+50) return;
-    if(e.isBoss)drawBoss(e);else drawEnemyBasic(e);
-  });
-  drawCombatWorldFX();
-  // player
-  {
-    const p=player;
-    ctx.save(); ctx.translate(p.x,p.y);
-    // 地面阴影
-    ctx.beginPath();
-    ctx.ellipse(0,p.r*0.55,p.r*0.95,p.r*0.28,0,0,TAU);
-    ctx.fillStyle='rgba(0,0,0,.40)'; ctx.fill();
-    // 脚下血条（参考 战斗界面.png 的黑框亮绿血条）
-    drawPlayerGround();
-    const bw=38, bh=5.5, by=p.r+7;
-    const pct=clamp(p.hp/p.maxHp,0,1);
-    ctx.fillStyle='#1d2229';
-    ctx.fillRect(-bw/2,by,bw,bh);
-    ctx.fillStyle=pct>0.5?'#96eb0e':pct>0.25?'#f9b816':'#ee3824';
-    ctx.fillRect(-bw/2,by,bw*pct,bh);
-    ctx.strokeStyle='#111'; ctx.lineWidth=1.6;
-    ctx.strokeRect(-bw/2,by,bw,bh);
-    // 受击闪烁
-    const isHurt=p.invincible>0;
-    const skipFrame=false;
-    if(isHurt) ctx.globalAlpha=.65+Math.sin(p.invincible*40)*.2;
-    if(!skipFrame){
-      const moving=Math.hypot(p.vx,p.vy)>10;
-      const breathY=moving?-Math.abs(Math.sin(_breathPhase*14))*1.8:0;
-      const animState=isHurt?2:feedback.attackAnim>0?1:0;
-      const animT=isHurt?clamp(1-(p.invincible%0.35)/0.35,0,1):feedback.attackAnim>0?clamp(1-feedback.attackAnim/0.45,0,1):(_breathPhase/1.5)%1;
-      if(typeof drawLemonAlchemist==='function'){
-        ctx.save();
-        ctx.translate(0,-6+breathY);
-        ctx.rotate(clamp(p.vx/100,-1,1)*.05);
-        if(Math.cos(p.facing)<-.1) ctx.scale(-1,1);
-        ctx.scale(0.50,0.50);
-        drawLemonAlchemist(ctx,animState,animT);
-        ctx.restore();
-      } else if(_playerImg.complete&&_playerImg.naturalWidth>0){
-        const drawW=p.r*PLAYER_VISUAL_SCALE;
-        const drawH=(PLAYER_IMG_H/PLAYER_IMG_W)*drawW;
-        ctx.save();
-        if(Math.cos(p.facing)<-.1) ctx.scale(-1,1);
-        ctx.drawImage(_playerImg,-drawW/2,-drawH+p.r*0.5+breathY,drawW,drawH);
-        ctx.restore();
-      }
-    }
-    ctx.restore();
-  }
-  ctx.restore();
+  PixelBattle.render();
   drawCombatScreenFX();
-  drawMinimap();
   drawRoulette();
 }
 
@@ -5318,10 +4533,10 @@ function drawRoulette(){
   ctx.fillRect(0,0,CW,CH);
 
   // 标题
-  const tierLabel=r.tier===5?'🌟 神级宝箱！':r.tier===3?'✨ 大运宝箱！':'🎁 普通宝箱';
+  const tierLabel=r.tier===5?'神级宝箱！':r.tier===3?'大运宝箱！':'普通宝箱';
   const tierColor=r.tier===5?'#f9ca24':r.tier===3?'#a29bfe':'#74b9ff';
   ctx.font='bold 22px Courier New';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle=tierColor;ctx.fillText(tierLabel,CW/2,100);
+  ctx.fillStyle=tierColor;ctx.fillText(tierLabel,CW/2,250);
 
   // 轮盘格子
   const cardW=100, cardH=70, gap=12;
@@ -5345,7 +4560,7 @@ function drawRoulette(){
     ctx.beginPath();ctx.roundRect(-cardW/2,-cardH/2,cardW,cardH,10);ctx.fill();ctx.stroke();
     // 图标
     if(progress>0.3){
-      drawSkillIcon(pick.icon,0,-8,28);
+      PixelIcons.draw(ctx,pick.icon,0,-8,32);
       ctx.font=`bold 10px Courier New`;ctx.fillStyle='#fff';
       ctx.fillText(pick.name,0,18);
     } else {
@@ -5356,7 +4571,7 @@ function drawRoulette(){
     // 进度完成后显示升级提示
     if(progress>=1){
       ctx.font='bold 11px monospace';ctx.fillStyle=tierColor;
-      ctx.fillText('↑ +1',0,30);
+      ctx.fillText('+1',0,30);
     }
     ctx.restore();
   });
@@ -5370,16 +4585,12 @@ function drawRoulette(){
   // 提示文字
   if(progress>=1){
     ctx.font='bold 14px Courier New';ctx.textAlign='center';ctx.fillStyle='#fff';
-    ctx.fillText('✅ 升级完成！',CW/2,CH-55);
+    ctx.fillText('升级完成！',CW/2,CH-55);
   } else {
     const dots='.'.repeat(Math.floor(shockRingTime*4)%4);
     ctx.font='12px Courier New';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.5)';
     ctx.fillText(`抽奖中${dots}`,CW/2,CH-55);
   }
-}
-
-function drawMinimap(){
-  drawTacticalRadar();
 }
 
 // ── GAME LOOP ──
@@ -5404,7 +4615,7 @@ function gameLoop(ts){
       if(pendingChapterBoss==='final'){finishChapterMission();feedback.accumulator=0;break;}
       updateGems(dt); updateFragPickups(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
-      updateParticles(dt); updateShockwaves(dt); updateArena(dt); updateBossDropItems(dt); updateEquipDrops(dt); updateTorches(dt); updateHiddenPassives(dt);
+      updateParticles(dt); updateShockwaves(dt); PixelBattle.update(dt); BossSkills.update(dt); updateArena(dt); updateBossDropItems(dt); updateEquipDrops(dt); updateTorches(dt); updateHiddenPassives(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
       updateChestDrops(dt);
       if(gState==='play') updateSpawner(dt);
@@ -5460,7 +4671,7 @@ function startMission(type){
 }
 
 function startGame(){
-  resetFeedback();clearControls();
+  resetFeedback();PixelBattle.reset();BossSkills.reset();clearControls();
   Audio.stopBGM();
   document.getElementById('pauseScreen').style.display='none';
   document.getElementById('resultsScreen').style.display='none';
@@ -5541,7 +4752,7 @@ function endRun(completed){
     <div class="stat-item">获得金币 <span>${runGold}</span></div>`;
   const lootEl=document.getElementById('resultLoot'); lootEl.innerHTML='';
   const fc=document.createElement('div'); fc.className='loot-chip new';
-  fc.innerHTML=`🔩 金属碎片 ×${runFragments}`; lootEl.appendChild(fc);
+  fc.innerHTML=`${PixelIcons.html('shard',16)} 金属碎片 ×${runFragments}`; lootEl.appendChild(fc);
   appendUpgradeLootResults(lootEl);
   if(currentMission==='dungeon'&&completed){
     const bonus=document.createElement('div');bonus.className='loot-chip dungeon-bonus';
@@ -5551,14 +4762,14 @@ function endRun(completed){
   if(runEquips.length>0){
     const eqHeader=document.createElement('div');
     eqHeader.style.cssText='color:#f9ca24;font-size:11px;font-weight:bold;width:100%;text-align:center;margin-top:6px;';
-    eqHeader.textContent='⚔️ 装备战利品';
+    eqHeader.textContent='装备战利品';
     lootEl.appendChild(eqHeader);
     runEquips.forEach(eq=>{
       const rarDef=EQUIP_RARITIES[eq.rarity];
       const chip=document.createElement('div');
       chip.className='loot-chip';
       chip.style.borderColor=rarDef.color;
-      chip.innerHTML=`${eq.icon} <span style="color:${rarDef.color}">${eq.name}</span>`;
+      chip.innerHTML=`${equipmentIcon(eq.slotType)} <span style="color:${rarDef.color}">${eq.name}</span>`;
       lootEl.appendChild(chip);
     });
   }
@@ -5731,6 +4942,8 @@ const Audio = (() => {
   return {
     init,
     setMuted(muted){if(masterGain)masterGain.gain.setTargetAtTime(muted?0:.38,ctx.currentTime,.03);},
+    bossWarn(){if(!ctx)return;const t=ctx.currentTime;playOsc(196,'sawtooth',t,.16,.12);playOsc(147,'sawtooth',t+.15,.26,.14);},
+    bossSlam(){if(!ctx)return;const t=ctx.currentTime;playNoise(t,.22,.2,140);playOsc(72,'sine',t,.26,.3);},
     dash(){if(!ctx)return;playNoise(ctx.currentTime,.12,.12,1600);playOsc(360,'sine',ctx.currentTime,.08,.12);},
     startBGM() {
       init();
@@ -5883,8 +5096,11 @@ document.addEventListener('click',      ()=>Audio.init(), {once:true});
   }, {passive:true});
 })();
 
+PixelIcons.hydrate();
+PixelActors.hydrate();
 renderLobby();
 initializePolish();
+PixelBattle.startTrial();
 </script>
 </body>
 </html>

@@ -107,10 +107,10 @@ function artPine(c,x,y,size,color,light){
   }
 }
 const SCENE_PALETTES={
-  normal:{base:'#233875',patch:'#1b2d5e',tuftLight:'#3653a3',tuftDark:'#192957',cliff:'#191d32',cliffShadow:'#101321',lip:'#2b448c',bgTop:'#1378c7',bgMid:'#1d91e8',bgBot:'#1270bd',dot:'#0e5fa3'},
-  hard:{base:'#8c4b3e',patch:'#6e382d',tuftLight:'#b06252',tuftDark:'#592b22',cliff:'#42211b',cliffShadow:'#2b1410',lip:'#a35a4b',bgTop:'#1378c7',bgMid:'#1d91e8',bgBot:'#1270bd',dot:'#0e5fa3'},
-  boss:{base:'#34588c',patch:'#284570',tuftLight:'#4c76b3',tuftDark:'#1e3659',cliff:'#1b2e4d',cliffShadow:'#111e33',lip:'#436ca6',bgTop:'#1378c7',bgMid:'#1d91e8',bgBot:'#1270bd',dot:'#0e5fa3'},
-  dungeon:{base:'#3a3066',patch:'#2c2450',tuftLight:'#54478f',tuftDark:'#221b40',cliff:'#1f183b',cliffShadow:'#140f26',lip:'#4c3f82',bgTop:'#1378c7',bgMid:'#1d91e8',bgBot:'#1270bd',dot:'#0e5fa3'},
+  normal:{base:'#668d39',patch:'#52762c',tuftLight:'#769e46',tuftDark:'#587d2e',cliff:'#614021',cliffShadow:'#462d16',lip:'#4b6c28',bgTop:'#ea850e',bgMid:'#f6a221',bgBot:'#d46d08',dot:'#df7407'},
+  hard:{base:'#c99b52',patch:'#b18139',tuftLight:'#d9af68',tuftDark:'#9c6e2b',cliff:'#7d4e24',cliffShadow:'#593617',lip:'#9a6c28',bgTop:'#d95c26',bgMid:'#ee8331',bgBot:'#b84318',dot:'#c44b1b'},
+  boss:{base:'#7aa2c2',patch:'#628bab',tuftLight:'#95bddc',tuftDark:'#537a98',cliff:'#3f617d',cliffShadow:'#2c465c',lip:'#527998',bgTop:'#2868b8',bgMid:'#438be0',bgBot:'#1d4d8f',dot:'#21569c'},
+  dungeon:{base:'#52637c',patch:'#405067',tuftLight:'#677b96',tuftDark:'#364357',cliff:'#323d4f',cliffShadow:'#222a37',lip:'#3b495e',bgTop:'#3b4366',bgMid:'#525d8a',bgBot:'#282f4a',dot:'#313959'},
 };
 function getScenePalette(id=currentMission){
   return SCENE_PALETTES[id]||SCENE_PALETTES.normal;
@@ -243,42 +243,33 @@ function drawDioramaIsland(c,mission,offsetY=0){
     drawGrassTuft(c,gx,py+15,.85,pal.base,3);
   }
 
-  // Graveyard tombstone cross + gift box + two cartoon office zombies (matching lobby_00_10s.jpg)
-  c.save();c.strokeStyle=outline;c.lineWidth=3.6;c.lineJoin='round';c.lineCap='round';
-  // Stone cross tombstone on the right
-  c.fillStyle='#5c7893';
-  c.beginPath();c.roundRect(256,258,34,14,4);c.fill();c.stroke();
-  c.fillStyle='#8cb1cf';
-  c.beginPath();c.roundRect(267,208,12,52,3);c.fill();c.stroke();
-  c.beginPath();c.roundRect(255,221,36,11,3);c.fill();c.stroke();
-  // Gift box at bottom-right corner of the island
-  c.fillStyle='#4a5568';c.beginPath();c.roundRect(274,296,24,20,3);c.fill();c.stroke();
-  c.fillStyle='#cbd5e0';c.fillRect(284,296,4,20);c.fillRect(274,304,24,4);
-
-  // Back zombie (office shirt & tie zombie)
-  const drawMiniZombie=(zx,zy,dressColor,hairColor,isGirl)=>{
-    c.save();c.translate(zx,zy);
-    c.fillStyle='#00000038';c.beginPath();c.ellipse(0,26,16,6,0,0,Math.PI*2);c.fill();
-    c.fillStyle=dressColor;c.beginPath();c.roundRect(-12,4,24,19,5);c.fill();c.stroke();
-    if(!isGirl){c.fillStyle='#e74c3c';c.fillRect(-2,6,4,11);}
-    c.fillStyle='#78b833';c.beginPath();c.roundRect(-15,-18,30,24,8);c.fill();c.stroke();
-    if(isGirl){
-      c.fillStyle=hairColor;
-      c.beginPath();c.arc(-16,-14,7,0,Math.PI*2);c.fill();c.stroke();
-      c.beginPath();c.roundRect(-15,-21,30,9,4);c.fill();c.stroke();
-    }else{
-      c.fillStyle='#2d3436';c.beginPath();c.roundRect(-14,-21,28,7,3);c.fill();c.stroke();
-    }
-    for(const ex of [-6,6]){
-      artCircle(c,ex,-6,4.5,outline);
-      artCircle(c,ex,-6,3.2,'#fff');
-      artCircle(c,ex,-6,1.3,outline);
-    }
-    c.fillStyle='#3b1e1e';c.beginPath();c.roundRect(-6,1,12,5,2);c.fill();c.stroke();
+  // Cute cartoon winged bat/monster above the pit (matching 出击主界面.png)
+  c.save();c.translate(238,258);c.lineJoin='round';c.lineCap='round';
+  const wing=(dir)=>{
+    c.save();c.scale(dir,1);
+    artPoly(c,[[18,-6],[42,-22],[50,-2],[46,12],[34,6],[26,12],[18,8]],'#d95473',outline);
+    c.strokeStyle=outline;c.lineWidth=4.2;c.stroke();
     c.restore();
   };
-  drawMiniZombie(218,214,'#dfe6e9','#4a3525',false);
-  drawMiniZombie(138,262,'#d63031','#b8621b',true);
+  wing(-1);wing(1);
+  for(const dir of [-1,1]){
+    c.save();c.scale(dir,1);
+    artPoly(c,[[7,-20],[18,-42],[24,-14]],'#2f2d30',outline);
+    c.strokeStyle=outline;c.lineWidth=4.2;c.stroke();
+    artPoly(c,[[11,-21],[17,-34],[20,-17]],'#d95473');
+    c.restore();
+  }
+  c.fillStyle='#2f2d30';c.strokeStyle=outline;c.lineWidth=4.5;
+  c.beginPath();c.roundRect(-24,-22,48,46,21);c.fill();c.stroke();
+  for(const ex of [-8,8]){
+    artCircle(c,ex,-6,7.5,outline);
+    artCircle(c,ex,-6,5.8,'#dcecf7');
+    artCircle(c,ex+(ex<0?1:-1),-6,1.8,outline);
+  }
+  c.fillStyle='#c9302c';c.strokeStyle=outline;c.lineWidth=3;
+  c.beginPath();c.arc(0,4,11,0.12,Math.PI-0.12);c.closePath();c.fill();c.stroke();
+  artPoly(c,[[-8,5],[-4,13],[-1,5]],'#fff');
+  artPoly(c,[[1,5],[4,13],[8,5]],'#fff');
   c.restore();
   c.restore();
 }
@@ -294,22 +285,27 @@ function drawChapterSelectIsland(c,W,H,mission){
 function drawMissionIllustration(c,W,H,mission){
   c.save();c.scale(W/390,H/760);
   const sky=c.createLinearGradient(0,0,0,760);
-  sky.addColorStop(0,'#1378c7');sky.addColorStop(.5,'#1d91e8');sky.addColorStop(1,'#116bb5');
+  sky.addColorStop(0,'#ec8a0e');sky.addColorStop(.5,'#f7a422');sky.addColorStop(1,'#e9850c');
   c.fillStyle=sky;c.fillRect(0,0,390,760);
-  // Faint tilted cartoon Punko head watermarks in the sky-blue background (matching lobby_00_10s.jpg)
-  c.save();c.fillStyle='rgba(255,255,255,0.06)';
-  for(let r=0;r<6;r++){
-    for(let col=0;col<4;col++){
-      const wx=42+col*102+(r%2)*44,wy=70+r*118;
-      c.save();c.translate(wx,wy);c.rotate(-.22);
-      c.beginPath();
-      c.roundRect(-22,-18,44,38,12);
-      c.arc(-10,-22,6,0,Math.PI*2);
-      c.arc(0,-25,7,0,Math.PI*2);
-      c.arc(10,-22,6,0,Math.PI*2);
-      c.fill();
-      c.restore();
+  // Subtle halftone dots at top and bottom, matching 出击主界面.png.
+  for(let row=0;row<11;row++){
+    const rTop=3.4-row*.25,yTop=58+row*11,yBot=748-row*11;
+    for(let col=0;col<34;col++){
+      const x=(col*12+(row%2)*6)%396;
+      artCircle(c,x,yTop,Math.max(.8,rTop),'#d96e0555');
+      artCircle(c,x,yBot,Math.max(.8,rTop),'#d96e0555');
     }
+  }
+  // Faint tilted cartoon block watermarks in the background.
+  c.save();c.fillStyle='#00000009';
+  for(const [wx,wy,rot] of [[106,270,-.28],[286,210,-.24],[72,510,-.26],[316,490,-.22],[190,640,-.25]]){
+    c.save();c.translate(wx,wy);c.rotate(rot);
+    c.beginPath();
+    c.roundRect(-34,-30,68,60,14);
+    c.rect(-19,-8,12,12);
+    c.rect(7,-8,12,12);
+    c.fill('evenodd');
+    c.restore();
   }
   c.restore();
 

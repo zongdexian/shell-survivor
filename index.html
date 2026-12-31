@@ -727,9 +727,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 }
 .pause-stat span{color:#f9ca24;font-weight:bold;}
 </style>
-<link rel="stylesheet" href="polish.css?v=lock-tabs-1">
-<link rel="stylesheet" href="loadout.css?v=survivor-ui-1">
-<link rel="stylesheet" href="smithy.css?v=loot-2">
+<link rel="stylesheet" href="polish.css?v=punko-1">
+<link rel="stylesheet" href="loadout.css?v=punko-1">
+<link rel="stylesheet" href="smithy.css?v=punko-1">
+<link rel="stylesheet" href="punko.css?v=punko-1">
 </head>
 <body>
 <div id="app">
@@ -1016,131 +1017,175 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
   <div id="equipModal" role="dialog" aria-modal="true" aria-label="装备详情"><div class="modal-card" id="equipModalCard"></div></div>
   <div id="synthesisModal" role="dialog" aria-modal="true" aria-labelledby="synthesisTitle" hidden><div class="modal-card synthesis-card" id="synthesisCard"></div></div>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Nav (五页签全部解锁，对齐录屏底部导航) -->
   <div id="bottomNav">
-    <button class="nav-btn locked" onclick="switchTab('shop')" id="nav-shop" aria-label="商店（未开放）">
+    <button class="nav-btn" onclick="switchTab('shop')" id="nav-shop" aria-label="商店">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
+        <svg viewBox="0 0 56 56" width="38" height="38">
           <rect x="11" y="24" width="34" height="22" rx="3" fill="#638756" stroke="#151515" stroke-width="3"/>
           <rect x="8" y="42" width="40" height="6" rx="2" fill="#7c8799" stroke="#151515" stroke-width="2.6"/>
           <rect x="18" y="30" width="20" height="10" rx="2" fill="#a8eefc" stroke="#151515" stroke-width="2.2"/>
-          <path d="M8 14h40l3 11H5Z" fill="#ff8914" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M8 14h40l3 11H5Z" fill="#e83838" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
           <path d="M16 14h8v11h-8zm16 0h8v11h-8z" fill="#fff" stroke="#151515" stroke-width="2.4"/>
         </svg>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
-      </span>
+      <span class="nav-sub-txt">商店</span>
+      <i class="red-bang">!</i>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('character')" id="nav-character" aria-label="装备（未开放）">
+    <button class="nav-btn" onclick="switchTab('character')" id="nav-character" aria-label="角色装备">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <path d="M16 10h24l-5 14H21Z" fill="#7d8ea3" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M14 22 28 16l14 6v14c0 9-14 15-14 15S14 45 14 36Z" fill="#d9e4f0" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M19 25 28 21l9 4v10c0 6-9 10-9 10s-9-4-9-10Z" fill="#189aff" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/>
-          <polygon points="28,25 30,30 35,32 30,34 28,39 26,34 21,32 26,30" fill="#fff"/>
+        <svg viewBox="0 0 56 56" width="38" height="38">
+          <path d="M12 20h32l-4 10H20Z" fill="#99aab8" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="22" y="30" width="12" height="10" fill="#6c7a89" stroke="#151515" stroke-width="3"/>
+          <rect x="14" y="40" width="28" height="7" rx="2" fill="#7f8c8d" stroke="#151515" stroke-width="3"/>
         </svg>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
-      </span>
+      <span class="nav-sub-txt">角色</span>
+      <i class="red-bang">!</i>
     </button>
     <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission" aria-label="战斗">
       <span class="nav-icon nav-battle-emblem">
         <svg viewBox="0 0 88 76" width="68" height="58">
-          <!-- 交叉双剑 -->
-          <path d="M16 8 68 60m0-52L16 60" stroke="#151515" stroke-width="11" stroke-linecap="round"/>
-          <path d="M18 10 66 58M66 10 18 58" stroke="#99aab8" stroke-width="6" stroke-linecap="round"/>
-          <rect x="13" y="5" width="12" height="8" rx="2" transform="rotate(45 19 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
-          <rect x="63" y="5" width="12" height="8" rx="2" transform="rotate(-45 69 9)" fill="#a8561e" stroke="#151515" stroke-width="2.5"/>
-          <!-- 中央大金星 -->
-          <polygon points="44,10 53,27 72,29 58,42 62,60 44,51 26,60 30,42 16,29 35,27" fill="#ffd91a" stroke="#151515" stroke-width="3.6" stroke-linejoin="round"/>
-          <polygon points="44,14 51,28 66,30 55,40 58,54 44,47" fill="#f5ad00"/>
+          <!-- 录屏三张彩色卡牌扇面 + 中央大金星 -->
+          <rect x="12" y="10" width="22" height="30" rx="3" transform="rotate(-18 23 25)" fill="#29b6f6" stroke="#151515" stroke-width="3"/>
+          <rect x="33" y="6" width="22" height="30" rx="3" fill="#e83838" stroke="#151515" stroke-width="3"/>
+          <rect x="54" y="10" width="22" height="30" rx="3" transform="rotate(18 65 25)" fill="#ffd61a" stroke="#151515" stroke-width="3"/>
+          <polygon points="44,14 53,31 72,33 58,46 62,64 44,55 26,64 30,46 16,33 35,31" fill="#ffd91a" stroke="#151515" stroke-width="3.6" stroke-linejoin="round"/>
+          <polygon points="44,18 51,32 66,34 55,44 58,58 44,51" fill="#f5ad00"/>
         </svg>
       </span>
       <span class="nav-battle-txt">战斗</span>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('agent')" id="nav-agent" aria-label="强化（未开放）">
+    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent" aria-label="强化">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <circle cx="28" cy="28" r="19" fill="#2388f5" stroke="#151515" stroke-width="3"/>
-          <path d="M13 18a19 19 0 0 1 30 0c-6 6-24 6-30 0Z" fill="#e83838" stroke="#151515" stroke-width="2.4"/>
-          <polygon points="28,17 31,24 38,25 33,30 34,37 28,33 22,37 23,30 18,25 25,24" fill="#e6effa" stroke="#151515" stroke-width="2.2" stroke-linejoin="round"/>
+        <svg viewBox="0 0 56 56" width="38" height="38">
+          <rect x="10" y="20" width="8" height="16" rx="3" fill="#7f8c8d" stroke="#151515" stroke-width="2.8"/>
+          <rect x="38" y="20" width="8" height="16" rx="3" fill="#7f8c8d" stroke="#151515" stroke-width="2.8"/>
+          <rect x="16" y="25" width="24" height="6" fill="#bdc3c7" stroke="#151515" stroke-width="2.6"/>
         </svg>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
-      </span>
+      <span class="nav-sub-txt">强化</span>
     </button>
-    <button class="nav-btn locked" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="挑战（未开放）">
+    <button class="nav-btn" onclick="switchTab('dungeon')" id="nav-dungeon" aria-label="副本">
       <span class="nav-icon">
-        <svg viewBox="0 0 56 56" width="42" height="42">
-          <g transform="rotate(-38 28 28)">
-            <rect x="17" y="8" width="22" height="40" rx="5" fill="#6ae826" stroke="#151515" stroke-width="3"/>
-            <rect x="15" y="7" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
-            <rect x="15" y="41" width="26" height="8" rx="3" fill="#8898ad" stroke="#151515" stroke-width="2.8"/>
-            <path d="M22 20c5 4 7 12 12 16m0-16c-5 4-7 12-12 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
+        <svg viewBox="0 0 56 56" width="38" height="38">
+          <path d="M14 28a14 14 0 0 1 28 0v10a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#f5e6d3" stroke="#151515" stroke-width="3"/>
+          <path d="M19 30l4 4m0-4-4 4m14-4 4 4m0-4-4 4" stroke="#151515" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="nav-lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="#ffc917" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.6" fill="#151515"/></svg>
-      </span>
+      <span class="nav-sub-txt">副本</span>
     </button>
   </div>
 </div>
 
-<!-- ===================== GAME SCREEN ===================== -->
+<!-- ===================== GAME SCREEN (PUNKO.IO 竖版城墙卡牌塔防) ===================== -->
 <div class="screen" id="gameScreen">
   <canvas id="gameCanvas" width="390" height="844"></canvas>
   <div id="gameUI">
-    <!-- 左上角暂停按钮 -->
-    <button id="pauseBtn" aria-label="暂停游戏" onclick="togglePause()">
-      <span class="pause-bars"><i></i><i></i></span>
-    </button>
+    <!-- 第一排顶栏：左骷髅击败数 · 中计时器 · 右金币 -->
+    <div id="pkTopHeader">
+      <div class="pk-top-pill kill-chip">
+        <span class="pk-pill-ico" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22"><path d="M5 14a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" fill="#f5e6d3" stroke="#111" stroke-width="2.2"/><path d="M9 14l3 3m0-3-3 3m7-3 3 3m0-3-3 3" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span id="combatKills">0</span>
+      </div>
 
-    <!-- 顶部正中计时器 -->
-    <div id="timerBadge"><div id="timerVal">00:00</div><div id="timerLbl"></div></div>
+      <div id="pkTimerBox">
+        <div id="timerVal">00:00</div>
+        <div id="pkWaveSub">第 1 / 15 波</div>
+      </div>
 
-    <!-- 右上角金币与击败数 -->
-    <div id="hudTop">
-      <div id="hudLeft"></div>
-      <div id="hudCenter"></div>
-      <div id="hudRight">
-        <div class="rr-chip gold-chip">
-          <span class="rr-chip-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#ffd41a" stroke="#151515" stroke-width="2.2"/><circle cx="12" cy="12" r="6" fill="#eba007"/></svg>
-          </span>
-          <span id="irGold">0</span>
-        </div>
-        <div class="rr-chip kill-chip">
-          <span class="rr-chip-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="4" fill="#7ca86e" stroke="#151515" stroke-width="2.2"/><path d="M6 10l4 4m0-4-4 4m8-4 4 4m0-4-4 4" stroke="#151515" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <span id="combatKills">0</span>
-        </div>
+      <div class="pk-top-pill gold-chip">
+        <span class="pk-pill-ico" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22"><circle cx="14" cy="14" r="10" fill="#ffd41a" stroke="#111" stroke-width="2.2"/><circle cx="14" cy="14" r="6" fill="#eba007"/></svg>
+        </span>
+        <span id="irGold">0</span>
+        <span class="pk-gold-float" id="pkGoldFloat">+25</span>
       </div>
     </div>
 
-    <!-- 全宽经验条 + 左下 LV.1 梯形标签 + 中央宝箱挂饰 -->
-    <div id="hudBars">
-      <div class="bar-full-row">
-        <div id="xpBar" style="width:0%"></div>
+    <!-- 第二排：左等级徽章+经验条(或头目血条)，右加速+暂停按钮 -->
+    <div id="pkSecondRow">
+      <div id="pkLevelBarWrap">
+        <div id="lvBadge">1</div>
+        <div class="pk-xp-track">
+          <div id="xpBar" style="width:0%"></div>
+        </div>
       </div>
-      <div id="lvBadge">LV.1</div>
-      <div class="xp-chest-badge" aria-hidden="true">
-        <svg viewBox="0 0 44 38" width="36" height="31">
-          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#fff" stroke-width="4"/>
-          <rect x="4" y="6" width="36" height="27" rx="7" fill="#d88219" stroke="#151515" stroke-width="2.4"/>
-          <path d="M5 17h34" stroke="#151515" stroke-width="2.5"/>
-          <rect x="18" y="13" width="8" height="10" rx="3" fill="#ffd926" stroke="#151515" stroke-width="2.2"/>
-          <circle cx="22" cy="18" r="1.8" fill="#151515"/>
-        </svg>
+      <div class="pk-ctrl-btns">
+        <button class="pk-circle-btn" id="speedBtn" aria-label="切换战斗速度" onclick="toggleBattleSpeed()">
+          <svg viewBox="0 0 24 24" width="18" height="18"><polygon points="4,5 13,12 4,19" fill="#111"/><polygon points="12,5 21,12 12,19" fill="#111"/></svg>
+          <span class="speed-lbl">1x</span>
+          <i class="red-bang">!</i>
+        </button>
+        <button class="pk-circle-btn" id="pauseBtn" aria-label="暂停游戏" onclick="togglePause()">
+          <span class="pause-bars"><i></i><i></i></span>
+        </button>
       </div>
     </div>
 
-    <!-- 隐藏节点供 JS 读写数据 -->
+    <!-- 主角头顶黄色「升级」气泡按钮 -->
+    <button id="pkHeroUpgradeBubble" onclick="showNextLevelUp()">升级</button>
+
+    <!-- 头目来袭横幅预警 -->
+    <div id="pkBossAlert">
+      <svg class="pk-boss-skull" viewBox="0 0 80 72">
+        <path d="M16 26C6 18 6 6 16 10c4 2 6 8 6 12M64 26c10-8 10-20 0-16-4 2-6 8-6 12" fill="#b82535" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M18 36a22 20 0 0 1 44 0v16a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8Z" fill="#ffe6eb" stroke="#111" stroke-width="3.5"/>
+        <polygon points="26,38 36,42 28,48" fill="#a31d2d"/>
+        <polygon points="54,38 44,42 52,48" fill="#a31d2d"/>
+        <line x1="34" y1="54" x2="34" y2="60" stroke="#111" stroke-width="3"/>
+        <line x1="40" y1="54" x2="40" y2="60" stroke="#111" stroke-width="3"/>
+        <line x1="46" y1="54" x2="46" y2="60" stroke="#111" stroke-width="3"/>
+      </svg>
+      <div class="pk-boss-banner" id="pkBossAlertText">头目来了！！</div>
+    </div>
+
+    <!-- 城墙左侧道具按钮：烤肉回血 & 魔能药水 -->
+    <div id="pkWallItems">
+      <button class="pk-item-btn" id="pkMeatBtn" onclick="useWallMeat()" aria-label="使用烤肉恢复城墙生命">
+        <span>🍗</span>
+        <b class="pk-item-cnt" id="pkMeatCnt">x1</b>
+      </button>
+      <button class="pk-item-btn" id="pkPotionBtn" onclick="useWallPotion()" aria-label="使用魔能药水恢复魔能">
+        <span>🧪</span>
+        <b class="pk-item-cnt" id="pkPotionCnt">x1</b>
+      </button>
+    </div>
+
+    <!-- 底部卡牌手牌栏 + 城墙护盾条 + 20格紫色魔能条 -->
+    <div id="pkBottomDeck">
+      <div id="pkHandRow"></div>
+      <div id="pkShieldRow">
+        <div class="pk-shield-Multi" id="pkManaMulti">X 1.2</div>
+        <div class="pk-shield-bar-wrap">
+          <div class="pk-shield-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 30" width="24" height="26"><path d="M14 2 25 7v9c0 7-11 12-11 12S3 23 3 16V7Z" fill="#ffd41a" stroke="#111" stroke-width="2.4"/><path d="M14 5v20c5-3 8-6 8-10V9Z" fill="#e69b06"/></svg>
+          </div>
+          <div id="pkWallHpFill" style="width:100%"></div>
+          <div id="pkWallHpText">100 / 100</div>
+        </div>
+        <button id="pkAutoPlaceBtn" onclick="toggleAutoPlace()" title="智能布防" aria-label="切换智能布防">🔀</button>
+      </div>
+      <div id="pkManaRow">
+        <div class="pk-mana-drop">
+          <svg viewBox="0 0 56 62">
+            <path d="M28 3 45 24h-7l-10-12-10 12h-7Z" fill="#69e81c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M28 12C15 28 9 36 9 45a19 19 0 0 0 38 0c0-9-6-17-19-33Z" fill="#b825e6" stroke="#111" stroke-width="3"/>
+            <path d="M16 44a12 12 0 0 0 24 0c0-4-2-8-6-14-5 4-12 6-18 14Z" fill="#ff78f0"/>
+          </svg>
+          <span id="pkManaVal">8</span>
+        </div>
+        <div id="pkManaSegments"></div>
+      </div>
+    </div>
+
+    <!-- 隐藏节点供兼容逻辑读写数据 -->
     <div style="display:none">
+      <div id="timerBadge"><div id="timerLbl"></div></div>
+      <div id="hudTop"><div id="hudLeft"></div><div id="hudCenter"></div><div id="hudRight"></div></div>
+      <div id="hudBars"></div>
       <span id="irFragments">0</span>
       <span id="irFragments2"></span>
       <div id="hpBar" style="width:100%"></div>
@@ -1156,7 +1201,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
     <!-- Weapon bar -->
     <div id="weaponBar"></div>
-    <!-- Joystick -->
+    <!-- Battlefield Touch / Click Area -->
     <div id="joystickArea">
       <div id="joystickBase"><div id="joystickKnob"></div></div>
     </div>
@@ -1165,56 +1210,33 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <div class="wave-title" id="waveAnnTitle">第 1 波</div>
       <div class="wave-sub"   id="waveAnnSub">敌人来袭！</div>
     </div>
-    <!-- Level-up overlay (完全对应 技能选择界面.png) -->
+    <!-- Level-up overlay (完全对应录屏 紫色「升级」丝带 + 3张卡牌 + 刷新 + 双排12格「卡组」) -->
     <div id="levelupScreen" style="display:none;">
-      <div class="lu-rainbow-beam" aria-hidden="true"></div>
       <div class="lu-ribbon-hdr">
         <div class="lu-ribbon-tail left"></div>
         <div class="lu-ribbon-body">
-          <h3>技能选择</h3>
+          <h3>升级</h3>
         </div>
         <div class="lu-ribbon-tail right"></div>
-      </div>
-
-      <!-- 已选武器与被动双斜切槽位栏 -->
-      <div class="lu-inv-row" id="luInventoryBar">
-        <div class="lu-tray weapons-tray">
-          <div class="lu-tray-cap weapon-cap" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="20" height="20">
-              <circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="14" cy="14" r="2.5" fill="#fff"/>
-              <path d="M14 2v5m0 14v5M2 14h5m14 0h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="lu-tray-slots" id="luWeaponSlots"></div>
-        </div>
-        <div class="lu-tray passives-tray">
-          <div class="lu-tray-slots" id="luPassiveSlots"></div>
-          <div class="lu-tray-cap passive-cap" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="20" height="20">
-              <rect x="4" y="4" width="20" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/>
-              <path d="M9 14h5v-5m0 5 5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="14" cy="9" r="2" fill="#fff"/>
-              <circle cx="19" cy="19" r="2" fill="#fff"/>
-            </svg>
-          </div>
-        </div>
       </div>
 
       <!-- 三列竖向技能卡片 -->
       <div class="lu-cards-scroll" id="cardsRow"></div>
 
-      <!-- 底部提示与黄色刷新按钮 -->
-      <div class="lu-footer">
-        <div class="lu-prompt">从上方选择一个技能进行学习</div>
+      <!-- 黄色刷新按钮 -->
+      <div class="lu-footer" style="margin-top:12px">
         <button class="lu-refresh-btn" id="luRefreshBtn" onclick="refreshLevelUpCards()">
-          <span>刷新</span>
+          <span>🔄 刷新</span>
         </button>
         <div class="lu-refresh-count" id="luRefreshCount">剩余刷新次数：1</div>
       </div>
 
+      <!-- 底部 12 格卡组预览 -->
+      <div class="pk-deck-preview" id="pkDeckPreview"></div>
+
       <!-- 兼容旧节点 -->
       <div style="display:none">
+        <div id="luInventoryBar"><div id="luWeaponSlots"></div><div id="luPassiveSlots"></div></div>
         <div id="levelupQueue"></div>
         <div id="luXpBar"></div>
       </div>
@@ -1224,24 +1246,33 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
       <div class="pause-title">⏸ 暂停</div>
       <div class="pause-subtitle">游戏已暂停</div>
       <div class="pause-stats">
-        <div class="pause-stat">当前波次 <span id="pauseWave">1 / 50</span></div>
+        <div class="pause-stat">当前波次 <span id="pauseWave">1 / 15</span></div>
         <div class="pause-stat">击杀数   <span id="pauseKills">0</span></div>
         <div class="pause-stat">玩家等级 <span id="pauseLevel">1</span></div>
         <div class="pause-stat">已用时间 <span id="pauseTimer">-</span></div>
       </div>
       <div class="comfort-settings"><button id="soundToggle" onclick="toggleSound()" aria-pressed="true">声音 开</button><button id="motionToggle" onclick="toggleMotion()" aria-pressed="true">震动 开</button></div>
-      <p class="pause-controls">WASD / 方向键移动 · 空格冲刺 · Esc 暂停<br>手机：拖动移动，另一只手点击冲刺</p>
+      <p class="pause-controls">拖拽或点击底部卡牌放置到绿色网格 · 自动攻击<br>左侧可点击烤肉回血、点击魔能药水回魔</p>
       <button class="g-btn" onclick="togglePause()">继续行动 →</button>
       <button class="g-btn secondary" style="margin-top:6px;" onclick="abandonAndReturn()">返回基地</button>
     </div>
-    <!-- Results overlay -->
+    <!-- Results overlay (完全对应录屏 extra_14_472s.jpg 「胜利 · 干得漂亮！」结算弹窗) -->
     <div class="g-overlay" id="resultsScreen" style="display:none;">
-      <div id="resultTitle" class="g-title">任务结束</div>
-      <div class="stats-2col" id="resultStats"></div>
-      <div style="color:#f9ca24;font-size:12px;font-weight:bold;margin-bottom:8px;">本局战利品</div>
-      <div class="loot-scroll" id="resultLoot"></div>
-      <button class="g-btn" onclick="extractAndReturn()">提取并返回基地</button>
-      <button class="g-btn secondary" onclick="abandonAndReturn()">放弃物资</button>
+      <div class="pk-result-card">
+        <div class="pk-result-ribbon" id="resultTitle">胜利</div>
+        <div class="pk-result-chapter" id="pkResultChapter">第1章</div>
+        <div class="pk-result-headline" id="pkResultHeadline">干得漂亮!</div>
+        <div class="pk-result-prog-wrap">
+          <div class="pk-result-prog-fill" id="pkResultProgFill" style="width:100%"></div>
+        </div>
+        <div class="pk-result-pills">
+          <div class="pk-result-pill">时长: <b id="pkResultTime">04:57</b></div>
+          <div class="pk-result-pill">💀 <span id="pkResultKills">0</span></div>
+        </div>
+        <div class="pk-result-loot-box" id="resultLoot"></div>
+        <div id="resultStats" style="display:none"></div>
+      </div>
+      <button class="pk-confirm-btn" onclick="extractAndReturn()">确认</button>
     </div>
   </div>
 </div>
@@ -1249,9 +1280,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="polish.js?v=monsters-1"></script>
-<script src="loadout.js?v=forge-1"></script>
-<script src="smithy.js?v=loot-2"></script>
+<script src="polish.js?v=punko-1"></script>
+<script src="loadout.js?v=punko-1"></script>
+<script src="smithy.js?v=punko-1"></script>
+<script src="punko.js?v=punko-1"></script>
 <script>
 'use strict';
 // ============================================================
@@ -1413,15 +1445,17 @@ const SHOP_ITEMS = [
 
 // ── Lobby UI ──
 function switchTab(tab){
-  if(tab!=='mission'){
-    showToast('🔒 该功能暂未开放');
-    return;
-  }
   document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  document.getElementById('nav-'+tab).classList.add('active');
-  renderMissionTab();
+  const page=document.getElementById('tab-'+tab);
+  const btn=document.getElementById('nav-'+tab);
+  if(page) page.classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(tab==='mission')   renderMissionTab();
+  if(tab==='character') renderCharacterTab();
+  if(tab==='agent')     renderAgentTab();
+  if(tab==='dungeon')   renderDungeonTab();
+  if(tab==='shop')      renderShopTab();
 }
 
 // ── 角色/装备 Tab ──
@@ -1560,31 +1594,31 @@ function showToast(msg){
 // ── 关卡定义 ──
 const MISSIONS = [
   {
-    id:'normal', name:'6.城郊绿地', icon:'🌿',
-    bestTime:'14分 35秒',
-    desc:'这里已经距离城市很远了，一些城市中不常见的生物也没能幸免......',
+    id:'normal', name:'1. 办公室墓地', icon:'🪦',
+    bestTime:'04:54',
+    desc:'这片墓地里，不死打工人依然渴望咖啡，而他们亡灵老板企图暗中突袭锡安。',
     diff:'普通难度', diffClass:'diff-normal',
-    bg:{ sky:'#4a7c3f', ground:'#2d5a27', accent:'#6aaa5a' },
+    bg:{ sky:'#1378c7', ground:'#233875', accent:'#3653a3' },
     char:'🧑‍✈️',
     rewards:['🔩 金属碎片','⚔️ 装备'],
     req:0, reqText:'',
   },
   {
-    id:'hard', name:'7.荒漠沙丘', icon:'🏜️',
-    bestTime:'09分 20秒',
-    desc:'烈日炙烤着荒芜的沙丘，潜伏在黄沙下的变异虫群正在苏醒......',
+    id:'hard', name:'2. 岩浆十字', icon:'🌋',
+    bestTime:'04:12',
+    desc:'滚烫的熔岩裂缝横贯荒原，狂暴的远古巨兽正在火光中咆哮苏醒。',
     diff:'精英难度', diffClass:'diff-hard',
-    bg:{ sky:'#c4903a', ground:'#8b6020', accent:'#e6b050' },
+    bg:{ sky:'#1378c7', ground:'#8c4b3e', accent:'#b06252' },
     char:'🧑‍✈️',
     rewards:['🔩 更多碎片','⚔️ 稀有装备↑'],
     req:100, reqText:'累计击杀 100 敌人解锁',
   },
   {
-    id:'boss', name:'8.极寒冰原', icon:'🧊',
-    bestTime:'06分 15秒',
-    desc:'暴风雪封锁了整片冰原，唯有最强特工才能突破凛冬领主的防线......',
+    id:'boss', name:'3. 凛冬冰原', icon:'🧊',
+    bestTime:'03:45',
+    desc:'暴风雪封锁了整片墓园，唯有最强朋柯小队才能突破凛冬领主的防线。',
     diff:'地狱难度', diffClass:'diff-boss',
-    bg:{ sky:'#2a4a8a', ground:'#1a3060', accent:'#4a80d0' },
+    bg:{ sky:'#1378c7', ground:'#34588c', accent:'#4c76b3' },
     char:'🧑‍✈️',
     rewards:['🌟 传说装备','🔩 极大量碎片'],
     req:500, reqText:'累计击杀 500 敌人解锁',
@@ -3125,10 +3159,9 @@ function spawnBoss(tier='standard'){
   arena.r       = ARENA_RADIUS * 2.5;
   arena.targetR = ARENA_RADIUS;
 
-  // 3. 在竞技场边缘刷出boss，记录uid
-  const a=rng(0,TAU);
-  const bx=clamp(arena.cx+Math.cos(a)*(ARENA_RADIUS*0.7),100,WORLD_W-100);
-  const by=clamp(arena.cy+Math.sin(a)*(ARENA_RADIUS*0.7),100,WORLD_H-100);
+  // 3. 在墓地战场上沿刷出boss，记录uid并弹出「头目来了！！」预警
+  const bx=clamp(arena.cx+rng(-68,68),100,WORLD_W-100);
+  const by=clamp(arena.cy-335,100,WORLD_H-100);
   const boss=spawnEnemy('boss',bx,by);
   if(!boss){arena.active=false;arena.bossUid=-1;return;}
   boss.bossTier=tier;
@@ -3142,6 +3175,12 @@ function spawnBoss(tier='standard'){
     boss.name=getMissionRules().finalName;boss.maxHp*=1.45;boss.hp=boss.maxHp;
   }
   arena.bossUid=boss.uid;
+  const alertEl=document.getElementById('pkBossAlert');
+  if(alertEl){
+    const txtEl=document.getElementById('pkBossAlertText');
+    if(txtEl) txtEl.textContent=tier==='final'?'最终头目来了！！':'头目来了！！';
+    alertEl.classList.remove('show');void alertEl.offsetWidth;alertEl.classList.add('show');
+  }
   return boss;
 }
 
@@ -4163,8 +4202,16 @@ function dealDmg(e,dmg){
       const fragDist  = rng(14, 24);
       spawnFragPickup(e.x + Math.cos(fragAngle)*fragDist, e.y + Math.sin(fragAngle)*fragDist, fd);
     }
-    dropEnemyEquipment(e);
-    spawnParticles(e.x,e.y,e.color,e.isBoss?28:10,110,.55);
+     dropEnemyEquipment(e);
+     if(typeof pkState!=='undefined'){
+       const gf=document.getElementById('pkGoldFloat');
+       if(gf){gf.textContent='+'+(e.isBoss?100:4);gf.classList.add('show');clearTimeout(gf._t);gf._t=setTimeout(()=>gf.classList.remove('show'),520);}
+       const dropChance=e.isBoss?1.0:(0.06+(pkState.itemDropBonus||0));
+       if(Math.random()<dropChance && pkState.fieldItems.length<6){
+         pkState.fieldItems.push({x:e.x+rng(-14,14),y:e.y,kind:Math.random()<0.55?'potion':'meat',age:0});
+       }
+     }
+     spawnParticles(e.x,e.y,e.color,e.isBoss?28:10,110,.55);
     if(e.chapterBoss) pendingChapterBoss=e.bossTier;
   }
 }
@@ -4380,43 +4427,42 @@ function renderLevelUpCards(cards){
   row.innerHTML = '';
   cards.forEach(upg=>{
     const el = document.createElement('div');
-    const rClass = `rarity-${upg.rarity}`;
-    const isSuper = upg.type==='super';
-    const isPassive = upg.type==='passive';
-    const existingWeapon = upg.type==='weapon' ? player.weapons.find(w=>w.defId===upg.weaponId) : null;
-    const currentLv = isSuper ? 5 : isPassive ? (playerPassives[upg.passiveId]||0) : (existingWeapon ? existingWeapon.level : 0);
-    const isNew = !isSuper && currentLv === 0;
-    const targetStars = isSuper ? 5 : Math.min(5, currentLv + 1);
+    const isRune = upg.kind === 'rune' || upg.type === 'passive';
+    const targetStars = Math.min(5, upg.stars || 1);
+    const starsStr = '★'.repeat(targetStars);
 
-    el.className = `card ${rClass}${isSuper?' card-super':''}${isPassive?' card-passive':' card-weapon'}`;
+    el.className = `card ${isRune ? 'card-passive' : 'card-weapon'}`;
 
-    let starsHtml = '';
-    for(let s=1; s<=5; s++){
-      const on = s <= targetStars;
-      starsHtml += `<span class="lu-star ${on?'on':'off'}${isSuper?' super-star':''}">★</span>`;
-    }
-
-    const watermarkSvg = isPassive
-      ? `<svg class="card-watermark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 6v10m0 32v10M6 32h10m32 0h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`
-      : `<svg class="card-watermark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 6v10m0 32v10M6 32h10m32 0h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`;
+    const portraitHtml = isRune
+      ? `<div class="pk-upg-portrait">
+           <div class="pk-upg-portrait-art">${pkCardSvg(upg.id, 46)}</div>
+           <div class="pk-upg-portrait-wall"><span class="pk-card-stars">${starsStr}</span></div>
+         </div>`
+      : `<div class="pk-upg-portrait">
+           <div class="pk-upg-portrait-art">${pkCardSvg(upg.id, 46)}</div>
+           <div class="pk-upg-portrait-wall">
+             <span class="pk-card-stars">${starsStr}</span>
+             <div class="pk-upg-cost-drop">${upg.cost || 4}</div>
+           </div>
+         </div>`;
 
     el.innerHTML=`
-      ${isNew ? '<div class="card-new-badge">新!</div>' : ''}
+      ${upg.isNew ? '<div class="card-new-badge">新!</div>' : ''}
       <div class="card-hdr">
         <div class="card-name">${upg.name}</div>
       </div>
       <div class="card-body">
-        <div class="card-icon">${skillIconHTML(upg.icon)}</div>
+        ${portraitHtml}
         <div class="card-desc">${upg.desc}</div>
-        ${watermarkSvg}
-      </div>
-      <div class="card-stars">${starsHtml}</div>`;
+        ${isRune ? `<div class="pk-upg-evo">EVO: <span>${upg.evoIcon || '⚡'}</span></div>` : ''}
+      </div>`;
 
     function pickThis(ev){
       if(ev && ev.cancelable) ev.preventDefault();
       if(_pickingUpgrade) return;
       _pickingUpgrade = true;
-      applyUpgrade(upg);
+      if(upg.kind) applyPunkoUpgrade(upg);
+      else applyUpgrade(upg);
       document.getElementById('levelupScreen').style.display='none';
       gState='play';
       showNextLevelUp();
@@ -4439,7 +4485,7 @@ function refreshLevelUpCards(){
   if(gState!=='levelup' || skillRefreshesLeft<=0) return;
   skillRefreshesLeft--;
   Audio.pickup();
-  renderLevelUpCards(pickUpgrades(3));
+  renderLevelUpCards(typeof pickPunkoUpgrades==='function' ? pickPunkoUpgrades(3) : pickUpgrades(3));
   updateLevelUpRefreshUI();
 }
 
@@ -4448,6 +4494,7 @@ function showNextLevelUp(){
     levelUpActive=false;
     if(gState==='levelup') gState='play';
     document.getElementById('levelupScreen').style.display='none';
+    updatePunkoBattleHUD();
     return;
   }
   _pickingUpgrade = false;
@@ -4460,7 +4507,8 @@ function showNextLevelUp(){
   if(luXp) luXp.style.width=xpPct+'%';
 
   renderLevelUpInventory();
-  renderLevelUpCards(pickUpgrades(3));
+  if(typeof renderPunkoDeckPreview==='function') renderPunkoDeckPreview();
+  renderLevelUpCards(typeof pickPunkoUpgrades==='function' ? pickPunkoUpgrades(3) : pickUpgrades(3));
   updateLevelUpRefreshUI();
   document.getElementById('levelupScreen').style.display='flex';
 }
@@ -4470,40 +4518,17 @@ function updateShockwaves(delta){for(let i=shockwaves.length-1;i>=0;i--){const s
 
 function updateArena(delta){
   if(!arena.active) return;
-  // 半径动画收缩
   if(arena.r > arena.targetR){
     arena.r = Math.max(arena.targetR, arena.r - ARENA_SHRINK_SPEED*delta);
   }
-  // 把玩家限制在圆形竞技场内
-  const dx=player.x-arena.cx, dy=player.y-arena.cy;
-  const pd=Math.hypot(dx,dy);
-  const maxR=arena.r - player.r - 4;
-  if(pd > maxR && maxR>0){
-    player.x=arena.cx+dx/pd*maxR;
-    player.y=arena.cy+dy/pd*maxR;
-    player.vx*=0.3; player.vy*=0.3;
-  }
-  // boss也限制在竞技场内
-  enemies.forEach(e=>{
-    if(!e.isBoss) return;
-    const ex=e.x-arena.cx, ey=e.y-arena.cy;
-    const ed=Math.hypot(ex,ey);
-    const emaxR=arena.r - e.r - 4;
-    if(ed > emaxR && emaxR>0){
-      e.x=arena.cx+ex/ed*emaxR;
-      e.y=arena.cy+ey/ed*emaxR;
-    }
-  });
 }
 
 function getWavePool(){
   const t=gameTime;
-  const p=['bat','bat','bat','ghost','zombie'];
-  if(t>120)  p.push('skeleton','skeleton');
-  if(t>300)  p.push('wolf');
-  if(t>600)  p.push('armor','witch');
-  if(t>900)  p.push('dragon','armor');
-  if(t>1200) p.push('wolf','witch','dragon');
+  const p=['zombie','zombie','bat','ghost','skeleton'];
+  if(t>60)   p.push('skeleton','wolf');
+  if(t>120)  p.push('armor','witch');
+  if(t>240)  p.push('dragon','armor');
   if(currentMission==='hard') p.push('armor','witch');
   if(currentMission==='boss') p.push('dragon','witch','wolf','armor');
   return p;
@@ -4511,19 +4536,10 @@ function getWavePool(){
 function spawnWaveEnemy(){
   const pool=getWavePool();
   const type=pool[rngI(0,pool.length-1)];
-  // 尝试找一个不在树木内的刷新点（最多10次）
-  for(let attempt=0;attempt<10;attempt++){
-    const point=spawnOutsideView();
-    const ex=point.x;
-    const ey=point.y;
-    if(!isInTree(ex,ey)){
-      spawnEnemy(type,ex,ey);
-      return;
-    }
-  }
-  // 10次都碰树就直接生成（不卡死）
-  const fallback=spawnOutsideView();
-  spawnEnemy(type,fallback.x,fallback.y);
+  const g=typeof pkGridOrigin==='function'?pkGridOrigin():{left:player.x-140,totalW:280,top:player.y-350};
+  const ex=g.left+18+Math.random()*(g.totalW-36);
+  const ey=g.top-rng(18,52);
+  spawnEnemy(type,ex,ey);
 }
 
 // 穿屏报刷新（每5分钟一次）
@@ -4550,7 +4566,9 @@ function trySweepSpawn(){
 }
 
 function finishChapterMission(){
-  if(!getMissionRules().chapter||pendingChapterBoss!=='final'||gState!=='play') return;
+  if(!getMissionRules().chapter||pendingChapterBoss!=='final'||gState==='results'||gState==='lobby') return;
+  levelUpActive=false;levelUpQueue=0;
+  document.getElementById('levelupScreen').style.display='none';
   // The final victory screen opens immediately, so secure the remaining loot first.
   for(const f of fragPickups) runFragments+=Math.round(f.amount*playerStats.gold);
   for(const e of equipDrops) runEquips.push(e.eq);
@@ -4646,10 +4664,11 @@ function updateHUD(){
   document.getElementById('xpBar').style.width=xpP+'%';
   document.getElementById('hpVal').textContent=Math.ceil(player.hp);
   document.getElementById('hpMax').textContent=player.maxHp;
-  document.getElementById('lvBadge').textContent='LV.'+player.level;
+  document.getElementById('lvBadge').textContent=String(player.level);
   const elapsed=Math.floor(gameTime);
   document.getElementById('timerVal').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
   updateCombatHUD();
+  if(typeof updatePunkoBattleHUD==='function') updatePunkoBattleHUD();
 }
 function updateWeaponUI(){
   const bar = document.getElementById('weaponBar');
@@ -4713,14 +4732,17 @@ function render(){
   ctx.scale(camZoom, camZoom);
   ctx.translate(-cam.x, -cam.y);
 
-  // ── 无限循环地图背景 ──
-  // 瓦片以像素坐标无限铺设，只绘制视野内的部分
+  // ── 无限循环地图背景 / 朋柯墓地 5×6 塔防棋盘 ──
   const viewX0=cam.x-CW/2/camZoom-TILE_SIZE, viewY0=cam.y-CH/2/camZoom-TILE_SIZE;
   const viewX1=cam.x+CW/2/camZoom+TILE_SIZE, viewY1=cam.y+CH/2/camZoom+TILE_SIZE;
-  const tx0=Math.floor(viewX0/TILE_SIZE), tx1=Math.ceil(viewX1/TILE_SIZE);
-  const ty0=Math.floor(viewY0/TILE_SIZE), ty1=Math.ceil(viewY1/TILE_SIZE);
-  for(let tx=tx0;tx<=tx1;tx++) for(let ty=ty0;ty<=ty1;ty++){
-    drawGroundTile(tx,ty);
+  if(typeof drawPunkoBattlefield==='function'){
+    drawPunkoBattlefield();
+  }else{
+    const tx0=Math.floor(viewX0/TILE_SIZE), tx1=Math.ceil(viewX1/TILE_SIZE);
+    const ty0=Math.floor(viewY0/TILE_SIZE), ty1=Math.ceil(viewY1/TILE_SIZE);
+    for(let tx=tx0;tx<=tx1;tx++) for(let ty=ty0;ty<=ty1;ty++){
+      drawGroundTile(tx,ty);
+    }
   }
   // Boss 竞技场有边界，其他模式无边界不画围墙
 
@@ -4751,113 +4773,23 @@ function render(){
 
   // deco
   const vx0=cam.x-CW/2/camZoom-96, vx1=cam.x+CW/2/camZoom+96, vy0=cam.y-CH/2/camZoom-96, vy1=cam.y+CH/2/camZoom+96;
-  decorations.forEach(d=>{
-    if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
-    drawSceneryProp(d);
-  });
-
-  // ── 火台渲染 ──
-  torches.forEach(t=>{
-    if(!t.alive) return;
-    if(t.x<vx0-20||t.x>vx1+20||t.y<vy0-20||t.y>vy1+20) return;
-    ctx.save(); ctx.translate(t.x,t.y);
-    // 地面光晕
-    const glow=ctx.createRadialGradient(0,0,0,0,0,t.r*3.5);
-    glow.addColorStop(0,'rgba(255,150,0,0.25)');
-    glow.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,t.r*3.5,0,TAU);ctx.fillStyle=glow;ctx.fill();
-    // 火台柱子
-    ctx.fillStyle='#5a3820';
-    ctx.beginPath();ctx.roundRect(-t.r*0.35,-t.r*0.8,t.r*0.7,t.r*2.2,2);ctx.fill();
-    // 顶部托盘
-    ctx.fillStyle='#7a4830';
-    ctx.beginPath();ctx.ellipse(0,-t.r*0.8,t.r*0.6,t.r*0.18,0,0,TAU);ctx.fill();
-    // 火焰（多层叠加）
-    const ft=t.flameTime;
-    const fh=t.flameH;
-    // 外层橙色火焰
-    for(let fi=0;fi<3;fi++){
-      const fx=Math.sin(ft*2.1+fi*2.1)*t.r*0.22;
-      const fscale=0.7+Math.sin(ft*3+fi*1.3)*0.3;
-      const fgrad=ctx.createRadialGradient(fx,-t.r*1.2,0,fx,-t.r*1.2,fh*fscale*0.6);
-      fgrad.addColorStop(0,'rgba(255,220,50,0.9)');
-      fgrad.addColorStop(0.5,'rgba(255,100,0,0.7)');
-      fgrad.addColorStop(1,'transparent');
-      ctx.beginPath();
-      ctx.moveTo(fx-t.r*0.28*fscale,-t.r*0.8);
-      ctx.quadraticCurveTo(fx+t.r*0.15*fscale,-t.r*(1.2+fh*0.06*fscale),fx,-t.r*(0.8+fh*0.12*fscale));
-      ctx.quadraticCurveTo(fx-t.r*0.15*fscale,-t.r*(1.2+fh*0.06*fscale),fx+t.r*0.28*fscale,-t.r*0.8);
-      ctx.closePath();
-      ctx.fillStyle=fgrad;ctx.fill();
-    }
-    // 内层白亮核心
-    const cgrad=ctx.createRadialGradient(0,-t.r*1.0,0,0,-t.r*1.0,t.r*0.3);
-    cgrad.addColorStop(0,'rgba(255,255,200,0.95)');
-    cgrad.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,-t.r*1.0,t.r*0.3,0,TAU);ctx.fillStyle=cgrad;ctx.fill();
-    ctx.restore();
-  });
-
-  // ── 火台掉落物渲染 ──
-  torchDrops.forEach(d=>{
-    if(d.x<vx0-20||d.x>vx1+20||d.y<vy0-20||d.y>vy1+20) return;
-    const bob = d.landed ? Math.sin(d.bobTime)*3 : 0;
-    ctx.save(); ctx.translate(d.x, d.y+bob);
-    // 光晕
-    const glowColor = d.def.type==='coin'?'#f9ca24':d.def.type==='heal'?'#2ecc71':'#a29bfe';
-    const dgl=ctx.createRadialGradient(0,0,0,0,0,18);
-    dgl.addColorStop(0,glowColor+'66');dgl.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,18,0,TAU);ctx.fillStyle=dgl;ctx.fill();
-    // emoji
-    ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(d.def.icon,0,1);
-    // 飞行中的阴影轨迹
-    if(!d.landed){
-      ctx.beginPath();ctx.arc(0,0,8,0,TAU);
-      ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fill();
-    }
-    ctx.restore();
-  });
+  if(typeof drawPunkoBattlefield!=='function'){
+    decorations.forEach(d=>{
+      if(d.x<vx0||d.x>vx1||d.y<vy0||d.y>vy1) return;
+      drawSceneryProp(d);
+    });
+  }
 
   // 时间冻结特效：全屏蓝色闪烁
   if(freezeActive>0){
     const ft2=Math.sin(shockRingTime*12)*0.5+0.5;
     ctx.fillStyle=`rgba(116,185,255,${ft2*0.08})`;
     ctx.fillRect(cam.x-CW/2,cam.y-CH/2,CW,CH);
-    // 冰晶粒子效果（每帧随机几个）
     if(Math.random()<0.4){
       const ix=cam.x+rng(-CW/2,CW/2), iy=cam.y+rng(-CH/2,CH/2);
       spawnParticles(ix,iy,'#74b9ff',2,40,.3);
     }
   }
-
-  // ── 隐藏被动道具渲染（固定坐标，发光待拾取）──
-  hiddenPassivePickups.forEach(h=>{
-    if(h.collected) return;
-    if(h.x<vx0||h.x>vx1||h.y<vy0||h.y>vy1) return;
-    const bob=Math.sin(h.bobTime)*4;
-    ctx.save(); ctx.translate(h.x, h.y+bob);
-    // 外层发光
-    const hg=ctx.createRadialGradient(0,0,0,0,0,h.r*3);
-    hg.addColorStop(0,'rgba(249,202,36,0.5)');
-    hg.addColorStop(0.5,'rgba(249,202,36,0.2)');
-    hg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(0,0,h.r*3,0,TAU);ctx.fillStyle=hg;ctx.fill();
-    // 旋转光圈
-    ctx.rotate(h.bobTime*0.5);
-    ctx.strokeStyle='rgba(249,202,36,0.6)';ctx.lineWidth=2;
-    ctx.setLineDash([6,5]);
-    ctx.beginPath();ctx.arc(0,0,h.r*1.6,0,TAU);ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.rotate(-h.bobTime*0.5);
-    // 图标
-    ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(h.def.icon,0,1);
-    // 名称
-    ctx.font='bold 9px monospace';ctx.fillStyle='#f9ca24';
-    ctx.fillText(h.def.name,0,h.r+10);
-    ctx.restore();
-  });
 
   // frag pickups
   fragPickups.forEach(f=>{
@@ -5255,6 +5187,7 @@ function render(){
     if(e.x<vx0-50||e.x>vx1+50||e.y<vy0-50||e.y>vy1+50) return;
     if(e.isBoss)drawBoss(e);else drawEnemyBasic(e);
   });
+  if(typeof drawPunkoForegroundFX==='function') drawPunkoForegroundFX();
   drawCombatWorldFX();
   // player
   {
@@ -5264,7 +5197,7 @@ function render(){
     ctx.beginPath();
     ctx.ellipse(0,p.r*0.55,p.r*0.95,p.r*0.28,0,0,TAU);
     ctx.fillStyle='rgba(0,0,0,.40)'; ctx.fill();
-    // 脚下血条（参考 战斗界面.png 的黑框亮绿血条）
+    // 脚下血条
     drawPlayerGround();
     const bw=38, bh=5.5, by=p.r+7;
     const pct=clamp(p.hp/p.maxHp,0,1);
@@ -5304,7 +5237,6 @@ function render(){
   }
   ctx.restore();
   drawCombatScreenFX();
-  drawMinimap();
   drawRoulette();
 }
 
@@ -5386,7 +5318,8 @@ function drawMinimap(){
 function gameLoop(ts){
   if(gState==='lobby'){animFrame=0;return;}
   if(!lastTs) lastTs=ts;
-  const elapsed=Math.min((ts-lastTs)/1000,.1); lastTs=ts;
+  const spdMult=(typeof pkState!=='undefined'&&pkState.battleSpeed)||1;
+  const elapsed=Math.min((ts-lastTs)/1000,.1)*spdMult; lastTs=ts;
   feedback.accumulator+=elapsed;
   while(feedback.accumulator>=1/60){
     feedback.accumulator-=1/60;dt=1/60;
@@ -5394,7 +5327,8 @@ function gameLoop(ts){
     if(gState==='play'){
       updateFeedback(dt);
       gameTime+=dt;
-      updatePlayer(dt); updateTiling(); updateCameraZoom(dt); updateWeapons(dt); updateBullets(dt);
+      updatePlayer(dt); updateTiling(); updateWeapons(dt); updateBullets(dt);
+      if(typeof updatePunkoBattle==='function') updatePunkoBattle(dt);
       if(gState!=='play'){feedback.accumulator=0;break;}
       shockRingTime+=dt;
       updateBibleOrbs(dt); updateGarlicAura(dt); updateHolyWater(dt); updateLightning(dt); updateBirds(dt);
@@ -5507,7 +5441,9 @@ function startGame(){
   if(save.shopPurchased['startRegen'])   player.hpRegen+=2;
   player.weapons.push(createWeapon('wand')); // 初始武器：魔杖
   cam.x=player.x; cam.y=player.y;
-  genMap(); updateHUD(); updateWeaponUI();
+  genMap();
+  if(typeof initPunkoBattle==='function'){initPunkoBattle();bindPunkoBattleInput();}
+  updateHUD(); updateWeaponUI();
   document.getElementById('waveVal').textContent=1;
   document.getElementById('irFragments').textContent=0;
   document.getElementById('irGold').textContent=0;
@@ -5529,7 +5465,17 @@ function endRun(completed){
   const timeStr=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
   const rt=document.getElementById('resultTitle');
   rt.textContent=completed?'任务完成！':'战斗结束';
-  rt.className=completed?'g-title':'g-subtitle';
+  const chEl=document.getElementById('pkResultChapter');
+  if(chEl) chEl.textContent=currentMission==='dungeon'?'月蚀遗迹':`第${currentMissionIdx+1}章`;
+  const hlEl=document.getElementById('pkResultHeadline');
+  if(hlEl) hlEl.textContent=completed?'干得漂亮!':'再接再厉!';
+  const progEl=document.getElementById('pkResultProgFill');
+  if(progEl) progEl.style.width=clamp(wave/getMissionRules().maxWaves*100,8,100)+'%';
+  const tmEl=document.getElementById('pkResultTime');
+  if(tmEl) tmEl.textContent=timeStr;
+  const klEl=document.getElementById('pkResultKills');
+  if(klEl) klEl.textContent=String(killCount);
+
   document.getElementById('resultStats').innerHTML=`
     <div class="stat-item">生存时间 <span>${timeStr}</span></div>
     <div class="stat-item">击杀数 <span>${killCount}</span></div>
@@ -5539,28 +5485,30 @@ function endRun(completed){
     <div class="stat-item">总伤害 <span>${Math.round(totalDmgDealt).toLocaleString()}</span></div>
     <div class="stat-item">收集碎片 <span>${runFragments}</span></div>
     <div class="stat-item">获得金币 <span>${runGold}</span></div>`;
+
   const lootEl=document.getElementById('resultLoot'); lootEl.innerHTML='';
-  const fc=document.createElement('div'); fc.className='loot-chip new';
-  fc.innerHTML=`🔩 金属碎片 ×${runFragments}`; lootEl.appendChild(fc);
-  appendUpgradeLootResults(lootEl);
-  if(currentMission==='dungeon'&&completed){
-    const bonus=document.createElement('div');bonus.className='loot-chip dungeon-bonus';
-    bonus.textContent='副本奖励已计入：60 碎片、200 金币、稀有装备 × 1、六类图纸各 × 2';lootEl.appendChild(bonus);
+  const addTile=(html,qtyTxt,cls='')=>{
+    const tile=document.createElement('div');
+    tile.className='pk-loot-tile '+cls;
+    tile.innerHTML=`${html}<span class="qty">${qtyTxt}</span>`;
+    lootEl.appendChild(tile);
+  };
+  addTile('<span style="font-size:13px;font-weight:900;color:#69e81c;text-shadow:-1px -1px 0 #111,1px 1px 0 #111">EXP</span>','x'+Math.max(20,killCount*2),'blue-tile');
+  addTile('<span style="font-size:24px">🪙</span>','x'+formatResourceCount(runGold),'blue-tile');
+  if(runFragments>0){
+    addTile('<span style="font-size:22px">🔩</span>','x'+runFragments,'blue-tile');
   }
-  // 装备战利品
-  if(runEquips.length>0){
-    const eqHeader=document.createElement('div');
-    eqHeader.style.cssText='color:#f9ca24;font-size:11px;font-weight:bold;width:100%;text-align:center;margin-top:6px;';
-    eqHeader.textContent='⚔️ 装备战利品';
-    lootEl.appendChild(eqHeader);
-    runEquips.forEach(eq=>{
-      const rarDef=EQUIP_RARITIES[eq.rarity];
-      const chip=document.createElement('div');
-      chip.className='loot-chip';
-      chip.style.borderColor=rarDef.color;
-      chip.innerHTML=`${eq.icon} <span style="color:${rarDef.color}">${eq.name}</span>`;
-      lootEl.appendChild(chip);
-    });
+  runEquips.forEach(eq=>{
+    const rarDef=EQUIP_RARITIES[eq.rarity];
+    const tile=document.createElement('div');
+    tile.className='pk-loot-tile';
+    tile.style.borderColor=rarDef.color;
+    tile.innerHTML=`${equipmentIcon(eq.slotType)}<span class="qty" style="color:${rarDef.color}">${rarDef.name}</span>`;
+    lootEl.appendChild(tile);
+  });
+  for(const [slot,name] of Object.entries(UPGRADE_MATERIAL_NAMES)){
+    if(runUpgradeMaterials[slot]<=0) continue;
+    addTile(`<span class="blueprint-icon">${equipmentIcon(slot)}</span><span style="display:none">${name}</span>`,'x'+runUpgradeMaterials[slot]);
   }
   document.getElementById('resultsScreen').style.display='flex';
   render();
